@@ -1,0 +1,221 @@
+.deck-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.deck-column {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: center;
+}
+
+.swipe-card {
+  --dx: 0;
+  --dy: 0;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+  min-block-size: 38rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  /* none (not pan-y): an upward drag is a "super like", so the card must own vertical moves too.
+     The page still scrolls when the finger starts outside the card. */
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  transform: translate(calc(var(--dx) * 1px), calc(min(var(--dy), 0) * 1px)) rotate(calc(var(--dx) * 0.05deg));
+  transition: transform 220ms ease;
+}
+
+.swipe-card.dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.swipe-card img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.card-body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-3);
+}
+
+.card-body h2 {
+  font-size: 1.35rem;
+}
+
+.age {
+  font-weight: 400;
+  color: var(--color-muted);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.tags li {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: 0.85rem;
+}
+
+.empty-card,
+.skeleton-card {
+  place-content: center;
+  text-align: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  cursor: default;
+}
+
+.skeleton-card {
+  display: block;
+  background: var(--color-skeleton);
+  box-shadow: none;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  list-style: none;
+}
+
+.action {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid currentColor;
+}
+
+.action-nope {
+  color: var(--color-nope);
+}
+
+.action-super {
+  color: var(--color-super);
+}
+
+.action-like {
+  color: var(--color-like);
+}
+
+.action-undo {
+  color: var(--color-muted);
+}
+
+.hint {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.deck-panel {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.stats dt {
+  grid-row: 1;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.stats dd {
+  grid-row: 2;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.score-rule {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.announcer:empty {
+  display: none;
+}
+
+.announcer {
+  padding: var(--space-2) var(--space-3);
+  border-inline-start: 4px solid var(--color-accent);
+}
+
+.panel-title {
+  font-size: 1rem;
+}
+
+.history {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.history li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: calc(var(--radius) / 2);
+  border: 1px solid var(--color-border);
+}
+
+.history-right .points {
+  color: var(--color-like);
+}
+
+.history-left .points {
+  color: var(--color-nope);
+}
+
+.history-up .points {
+  color: var(--color-super);
+}
+
+.points {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .deck-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-card {
+    transition: none;
+  }
+}
