@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-11-26T17:05:34.172Z",
+  "sequence": [
+    "TanVuu",
+    "Himass",
+    "TanVuu",
+    "Himass",
+    "TanVuu"
+  ],
+  "shown": "TanVuu",
+  "log": [
+    {
+      "url": "/api/dossiers/tanvuu",
+      "status": "(canceled)",
+      "result": "net::ERR_ABORTED",
+      "ms": 156
+    },
+    {
+      "url": "/api/dossiers/himass",
+      "status": "(canceled)",
+      "result": "net::ERR_ABORTED",
+      "ms": 175
+    },
+    {
+      "url": "/api/dossiers/tanvuu",
+      "status": "(canceled)",
+      "result": "net::ERR_ABORTED",
+      "ms": 176
+    },
+    {
+      "url": "/api/dossiers/himass",
+      "status": "(canceled)",
+      "result": "net::ERR_ABORTED",
+      "ms": 175
+    },
+    {
+      "url": "/api/dossiers/tanvuu",
+      "status": 200,
+      "result": "finished",
+      "ms": 2029
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T16:54:34.094Z",
+  "generatedAt": "2026-11-26T17:05:34.936Z",
   "summary": [
     {
       "hw": "hw1",
@@ -14,6 +14,16 @@
     {
       "hw": "hw2",
       "route": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0,
+      "consoleIssues": []
+    },
+    {
+      "hw": "hw3",
+      "route": "/dossier/himass/appeal",
       "performance": 100,
       "accessibility": 100,
       "bestPractices": 100,
