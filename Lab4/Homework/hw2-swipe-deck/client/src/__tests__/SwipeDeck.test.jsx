@@ -4,7 +4,8 @@ import axe from 'axe-core';
 import SwipeDeck from '../deck/SwipeDeck.jsx';
 import { createFakeApi, PROFILES } from './fixtures.js';
 
-const topCardName = () => screen.getByRole('heading', { level: 2 }).textContent;
+// Card heading is "Name, age" — compare the name part only.
+const topCardName = () => screen.getByRole('heading', { level: 2 }).textContent.split(',')[0];
 const score = () => screen.getByTestId('score').textContent;
 
 function setup(api = createFakeApi()) {
@@ -109,8 +110,21 @@ describe('HW2 pointer listener', () => {
   });
 
   it('pointerup without a pointerdown does not throw', () => {
+    // React reports errors thrown inside event handlers via window `error` (reportError),
+    // so `fireEvent` itself never throws — listen for the error event instead.
+    const errors = [];
+    const onError = (event) => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    window.addEventListener('error', onError);
     const { api } = setup();
-    expect(() => fireEvent.pointerUp(card(), { clientX: 400, clientY: 100, pointerId: 1 })).not.toThrow();
+    try {
+      fireEvent.pointerUp(card(), { clientX: 400, clientY: 100, pointerId: 1 });
+    } finally {
+      window.removeEventListener('error', onError);
+    }
+    expect(errors).toEqual([]);
     expect(api.postSwipe).not.toHaveBeenCalled();
   });
 
