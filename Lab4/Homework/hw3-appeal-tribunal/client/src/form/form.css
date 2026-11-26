@@ -1,0 +1,109 @@
+.appeal-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.appeal-fieldset {
+  display: grid;
+  gap: var(--space-3);
+  border: none;
+}
+
+.appeal-fieldset legend {
+  font-weight: 700;
+  margin-block-end: var(--space-2);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input:not([type='checkbox']),
+.field textarea,
+.field select {
+  font: inherit;
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.field-checkbox {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+.field-checkbox input {
+  inline-size: 1.4rem;
+  block-size: 1.4rem;
+}
+
+.field-checkbox .field-hint,
+.field-checkbox .field-error {
+  grid-column: 1 / -1;
+}
+
+.field-hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.field-error,
+.form-error {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.inspector {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.data-list {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.data-row {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.data-row dt {
+  color: var(--color-muted);
+}
+
+.data-row dd {
+  color: var(--color-ok);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .data-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

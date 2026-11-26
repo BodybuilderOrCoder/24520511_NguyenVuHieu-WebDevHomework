@@ -33,7 +33,8 @@ describe('HW3 dossier routing (/dossier/:playerID)', () => {
     expect(facts.tagName).toBe('DL');
     expect(within(facts).getByText(team)).toBeInTheDocument();
     expect(within(facts).getByText(new RegExp(days))).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /dossier/i, current: 'page' })).toBeInTheDocument();
+    // The sidebar NavLink for this player is the active one.
+    expect(screen.getByRole('link', { name, current: 'page' })).toHaveAttribute('href', `/dossier/${id}`);
   });
 
   it('/dossier/unknown shows a 404 alert', async () => {
