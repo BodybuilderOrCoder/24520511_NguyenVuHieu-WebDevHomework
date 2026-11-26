@@ -611,8 +611,8 @@ repository-root/
 
 | WBS | Status | Commit / Notes |
 |---|---|---|
-| 0.1 Setup | ☐ | |
-| 1 HW1 Photo Gallery | ☐ | |
-| 2 HW2 Swipe Deck | ☐ | |
-| 3 HW3 Appeal Tribunal | ☐ | |
-| 4 QA & Submission | ☐ | |
+| 0.1 Setup | ☑ | `init(hw)`, `docs(hw)` — 5 packages, `.env.example` per server |
+| 1 HW1 Photo Gallery | ☑ | 21 tests · Lighthouse 100/100/100/100 · CLS 0 |
+| 2 HW2 Swipe Deck | ☑ | client 35 + server 16 tests · Lighthouse 100 · rollback verified |
+| 3 HW3 Appeal Tribunal | ☑ | client 62 + server 12 tests · Lighthouse 100 · Slow 3G: 4 canceled / 1 × 200 |
+| 4 QA & Submission | ☑ | `docs/evidence/`, `AI_FAILURE_AUDIT.md` (8 entries), `24520511_NguyenVuHieu.pdf` |

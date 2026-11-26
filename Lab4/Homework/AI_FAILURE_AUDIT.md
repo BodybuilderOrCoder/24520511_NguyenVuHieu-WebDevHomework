@@ -36,3 +36,12 @@ Every entry below was reproduced and verified during the homework (test output q
 - **Symptom:** the draft read `Date.now()` during render (`Math.max(now, Date.now() - 1000)`), breaking React's pure-render rule.
 - **How it was caught:** self-review against project rules (no failing test — recorded honestly as a review catch).
 - **Fix:** remaining time is derived only from the `now` state set by the timer.
+
+### AF-07 — Mobile matrix hid the flag column (HW3)
+- **Symptom:** at 375 px the 6-column table scrolled inside its wrapper, so "vs median" and the "Disproportionate" flag were off screen. No page-level horizontal scroll, so the automated overflow check passed.
+- **How it was caught:** reviewing `docs/evidence/hw3/mobile-375px.png` by eye, not by a test.
+- **Fix:** under 560 px each row becomes a card; the column name comes from `data-label` (`td::before`). Re-captured: every column is visible.
+
+### AF-08 — A comment broke the "0 effect hooks in the form tree" guard; `tabIndex` on a scroll wrapper (HW3)
+- **Symptom:** the guard test (`import.meta.glob(... '?raw')` + regex) failed on a *comment* in `AppealForm.jsx` that contained the word "useEffect"; Oxlint `jsx-a11y(no-noninteractive-tabindex)` flagged `tabIndex={0}` on the table wrapper.
+- **Fix:** reworded the comment (the code had no effect hook); removed `tabIndex` and kept a `<figure>` wrapper. 62/62 tests, lint 0.
