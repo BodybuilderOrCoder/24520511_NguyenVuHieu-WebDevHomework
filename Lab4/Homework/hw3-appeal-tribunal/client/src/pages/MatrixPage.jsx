@@ -46,11 +46,11 @@ export default function MatrixPage() {
                   <th scope="row">
                     <Link to={`/dossier/${row.playerID}`}>{row.displayName}</Link>
                   </th>
-                  <td>{row.totalSeverity}</td>
-                  <td>{row.sanctionDays}</td>
-                  <td>{fixed(row.ratio)}</td>
-                  <td>{percent(row.deviation)}</td>
-                  <td>
+                  <td data-label="Total severity">{row.totalSeverity}</td>
+                  <td data-label="Ban (days)">{row.sanctionDays}</td>
+                  <td data-label="Days / point">{fixed(row.ratio)}</td>
+                  <td data-label="vs median">{percent(row.deviation)}</td>
+                  <td data-label="Assessment">
                     <span className={row.disproportionate ? 'tag tag-danger' : 'tag tag-ok'}>
                       {row.disproportionate ? '⚠ Disproportionate' : '✓ Within range'}
                     </span>
