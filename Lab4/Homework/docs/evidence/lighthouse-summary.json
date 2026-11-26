@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-11-26T16:54:34.094Z",
+  "summary": [
+    {
+      "hw": "hw1",
+      "route": "/gallery",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0,
+      "consoleIssues": []
+    },
+    {
+      "hw": "hw2",
+      "route": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0,
+      "consoleIssues": []
+    }
+  ]
+}
