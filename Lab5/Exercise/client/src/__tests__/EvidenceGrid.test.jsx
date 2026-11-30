@@ -75,7 +75,7 @@ describe('EvidenceGrid — zero-effect derived pagination', () => {
 
   it('source has no useEffect and no useState("") (React 8 legacy bugs)', () => {
     const src = readFileSync(resolve('src/components/EvidenceGrid.jsx'), 'utf8');
-    expect(src).not.toMatch(/useEffect\s*\(|import[^;]*useEffect/);
+    expect(src).not.toMatch(/\buseEffect\s*\(|import[^;]*\buseEffect\b/);
     expect(src).not.toMatch(/useState\(\s*['"]{2}\s*\)/);
     expect(src).toMatch(/key=\{clip\._id\}/);
   });
