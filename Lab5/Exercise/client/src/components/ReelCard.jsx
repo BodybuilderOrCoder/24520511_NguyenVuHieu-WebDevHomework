@@ -78,7 +78,7 @@ export function ReelCard({ clip }) {
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
       >
-        <track kind="captions" src={clip.videoUrl.replace(/\.webm$/, '.vtt')} srcLang="en" label="English" default />
+        <track kind="captions" src={clip.videoUrl.replace(/\.webm$/, '.vtt')} srcLang="en" label="English" />
       </video>
       <div className="reel-overlay">
         <TelemetryTicker items={[`${clip.fps} fps`, `recoil ${clip.verticalRecoilDeg}°`, `sync ${clip.syncOffsetMs} ms`, clip.stage]} />
