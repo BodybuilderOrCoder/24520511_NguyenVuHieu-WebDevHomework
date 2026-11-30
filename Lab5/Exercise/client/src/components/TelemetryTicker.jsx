@@ -5,7 +5,8 @@
 export function TelemetryTicker({ items }) {
   const line = items.join('  •  ');
   return (
-    <p className="ticker" aria-label={line}>
+    <p className="ticker">
+      <span className="visually-hidden">{line}</span>
       <span className="ticker-track" aria-hidden="true">
         <span>{line}  •  </span>
         <span>{line}  •  </span>

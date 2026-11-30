@@ -5,7 +5,10 @@ import { ReelCard } from './ReelCard.jsx';
 export function ReelsFeed() {
   const { evidenceList } = useAppState();
   return (
-    <section className="reels-feed" role="feed" aria-label="Handcam reels" aria-busy="false">
+    <section className="reels-feed" role="feed" aria-labelledby="reels-heading" aria-busy="false">
+      <h2 id="reels-heading" className="visually-hidden">
+        Handcam reels
+      </h2>
       {evidenceList.map((clip) => (
         <ReelCard key={clip._id} clip={clip} />
       ))}
