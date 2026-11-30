@@ -29,7 +29,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 try {
   const page = await browser.newPage();
   await page.goto('about:blank');
-  for (const [i, clip] of CLIPS.entries()) {
+  for (const [i, spec] of CLIPS.entries()) {
     const base64 = await page.evaluate(
       async ({ clip, index, seconds }) => {
         const W = 360;
@@ -99,13 +99,13 @@ try {
         for (let k = 0; k < buf.length; k += 0x8000) bin += String.fromCharCode(...buf.subarray(k, k + 0x8000));
         return btoa(bin);
       },
-      { clip, index: i, seconds: SECONDS },
+      { clip: spec, index: i, seconds: SECONDS },
     );
     const name = `clip-${String(i + 1).padStart(2, '0')}`;
     writeFileSync(path.join(outDir, `${name}.webm`), Buffer.from(base64, 'base64'));
     writeFileSync(
       path.join(outDir, `${name}.vtt`),
-      `WEBVTT\n\n00:00:00.000 --> 00:00:0${SECONDS}.000\n[No audio] Synthetic handcam POV sample for ${clip.player === 'HIMASS' ? 'Himass' : 'TanVuu'}: crosshair and vertical recoil trace (~${clip.recoil}°).\n`,
+      `WEBVTT\n\n00:00:00.000 --> 00:00:0${SECONDS}.000\n[No audio] Synthetic handcam POV sample for ${spec.player === 'HIMASS' ? 'Himass' : 'TanVuu'}: crosshair and vertical recoil trace (~${spec.recoil}°).\n`,
     );
     console.log(`${name}.webm ${Math.round(Buffer.byteLength(base64, 'base64') / 1024)} KB`);
   }
