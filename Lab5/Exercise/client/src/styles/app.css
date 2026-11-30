@@ -2,6 +2,7 @@
    Ex 0.2 (React 7 legacy fix): no rigid 800px containers — 100dvh, clamp() and @container queries. */
 
 @import './reels.css';
+@import './chat.css';
 
 :root {
   --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
