@@ -1,9 +1,13 @@
 import { ChartNoAxesColumn, Clapperboard, MessagesSquare } from 'lucide-react';
+import { ConsentDialog } from './agent/ConsentDialog.jsx';
+import { ChatWorkspace } from './components/ChatWorkspace.jsx';
 import { EvidenceGrid } from './components/EvidenceGrid.jsx';
 import { ReelsFeed } from './components/ReelsFeed.jsx';
 import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { useAppDispatch, useAppState } from './context/appContexts.js';
 import { useEvidenceFeed } from './hooks/useEvidenceFeed.js';
+import { useEvidenceMcp } from './hooks/useEvidenceMcp.js';
+import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
 
 const TAB_LIST = [
   { id: 'evidence', label: 'Evidence', Icon: ChartNoAxesColumn },
@@ -15,6 +19,9 @@ export default function App() {
   const { theme, activeTab } = useAppState();
   const dispatch = useAppDispatch();
   const { loading, error, retry } = useEvidenceFeed();
+  // Agent tools stay registered on every tab (Ex 3.1 / 3.2); they are removed when App unmounts.
+  useEvidenceMcp();
+  useWebMcpChatTools();
 
   return (
     <>
@@ -51,11 +58,13 @@ export default function App() {
         )}
         {activeTab === 'evidence' && <EvidenceGrid />}
         {activeTab === 'reels' && <ReelsFeed />}
+        {activeTab === 'chat' && <ChatWorkspace />}
       </main>
 
       <footer className="app-footer">
         <p>UIT S3T Lab 5 exercise · sample telemetry for a classroom case study, not real match data.</p>
       </footer>
+      <ConsentDialog />
     </>
   );
 }
