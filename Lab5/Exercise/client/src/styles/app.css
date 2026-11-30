@@ -318,3 +318,19 @@ button:disabled {
   padding: var(--space-2) var(--space-4);
   border-radius: var(--radius);
 }
+
+/* Narrow screens: title + theme toggle share the first row, the tab bar takes the second. */
+@media (max-width: 40rem) {
+  .app-header .icon-button {
+    order: 1;
+  }
+
+  .tab-nav {
+    order: 2;
+    width: 100%;
+  }
+
+  .tab-nav button {
+    flex: 1;
+  }
+}
