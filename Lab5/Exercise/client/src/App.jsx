@@ -1,5 +1,6 @@
 import { ChartNoAxesColumn, Clapperboard, MessagesSquare } from 'lucide-react';
 import { EvidenceGrid } from './components/EvidenceGrid.jsx';
+import { ReelsFeed } from './components/ReelsFeed.jsx';
 import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { useAppDispatch, useAppState } from './context/appContexts.js';
 import { useEvidenceFeed } from './hooks/useEvidenceFeed.js';
@@ -49,6 +50,7 @@ export default function App() {
           </p>
         )}
         {activeTab === 'evidence' && <EvidenceGrid />}
+        {activeTab === 'reels' && <ReelsFeed />}
       </main>
 
       <footer className="app-footer">
