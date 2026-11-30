@@ -22,7 +22,9 @@ export function ReelCard({ clip }) {
         const video = videoRef.current;
         if (!video) return;
         if (entry.isIntersecting) {
-          video.play().catch(() => {
+          video.play().catch((err) => {
+            // AbortError = a pause() interrupted this play() during fast scrolling: do nothing.
+            if (err?.name !== 'NotAllowedError') return;
             // Unmuted autoplay blocked by the browser: retry muted instead of throwing.
             video.muted = true;
             setMuted(true);

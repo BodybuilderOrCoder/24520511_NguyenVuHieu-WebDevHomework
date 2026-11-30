@@ -68,6 +68,16 @@ describe('ReelCard — IntersectionObserver playback', () => {
     expect(screen.getByRole('button', { name: 'Mute' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('does not restart playback when pause() aborts a pending play() (fast scroll)', async () => {
+    play.mockRejectedValueOnce(new DOMException('interrupted by pause()', 'AbortError'));
+    renderCard();
+    observers[0].fire(true);
+    observers[0].fire(false);
+    await act(async () => {});
+    expect(play).toHaveBeenCalledTimes(1);
+    expect(document.querySelector('video').muted).toBe(false);
+  });
+
   it('disconnects the observer on unmount', () => {
     const { unmount } = renderCard();
     unmount();
