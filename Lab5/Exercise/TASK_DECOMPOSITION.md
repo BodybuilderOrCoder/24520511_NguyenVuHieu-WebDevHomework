@@ -39,12 +39,12 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 0.1 | Set up `Lab5/Exercise/` workspace | `client/` (React 19 + Vite) and `server/` (Express 5 + Mongoose 8) run locally; scripts documented | | [x] |
+| 0.1 | Set up `Lab5/Exercise/` workspace | `client/` (React 19 + Vite) and `server/` (Express 5 + Mongoose 8) run locally; scripts documented | [x] |
 | 0.2 | Copy Lab 4 baseline | FormContext, SwipeDeck and REST API copied in; Lab 4 folder unchanged — Configs reused (Oxlint, Vitest drive-letter wrapper, Supertest layout); Lab 4 components were not needed; Lab 4 untouched | [!] |
-| 0.3 | Record legacy bug list | `class=` typo, inverted `dataset.theme`, `useState("")` for arrays, redundant slicing effect, `likes: String`, Mongoose callbacks, `[messages]` socket leak, exposed client key, Firebase v8 ("freebase" typo) listed with file/slide reference | | [x] |
-| 0.4 | Record dead/EOL packages | `react-ticker`, MUI v4, Firebase v8, `styled-components`, `phosphor-react` and replacements noted | | [x] |
-| 0.5 | Create `.env.example` and `.gitignore` | `VITE_*` public keys only on client; server secrets via `process.env`; `.env` ignored | | [x] |
-| 0.6 | Create governance files | `project-rules.md`, this WBS and an empty `AI_FAILURE_AUDIT.md` exist | | [x] |
+| 0.3 | Record legacy bug list | `class=` typo, inverted `dataset.theme`, `useState("")` for arrays, redundant slicing effect, `likes: String`, Mongoose callbacks, `[messages]` socket leak, exposed client key, Firebase v8 ("freebase" typo) listed with file/slide reference | [x] |
+| 0.4 | Record dead/EOL packages | `react-ticker`, MUI v4, Firebase v8, `styled-components`, `phosphor-react` and replacements noted | [x] |
+| 0.5 | Create `.env.example` and `.gitignore` | `VITE_*` public keys only on client; server secrets via `process.env`; `.env` ignored | [x] |
+| 0.6 | Create governance files | `project-rules.md`, this WBS and an empty `AI_FAILURE_AUDIT.md` exist | [x] |
 
 ## 3. WBS — Part 0: State Architecture
 
@@ -54,11 +54,11 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 1.1 | Define state shape and action types | `{ theme, activeTab, activeRoom, evidenceList, filterTag, currentPage, pageSize, messages }` typed/documented | | [x] |
-| 1.2 | Implement pure `appReducer` | No side effects, no mutation, unknown action handled; unit tests for each action | | [x] |
-| 1.3 | Implement `AppProvider.jsx` with two contexts | State and dispatch in separate providers; `useAppState()` / `useAppDispatch()` hooks throw outside provider | | [x] |
-| 1.4 | Sync theme to DOM | `useEffect(() => { document.documentElement.dataset.theme = state.theme }, [state.theme])`; toggle direction correct | | [x] |
-| 1.5 | Fix legacy JSX bugs | `class=` → `className`; inverted theme toggle corrected | | [x] |
+| 1.1 | Define state shape and action types | `{ theme, activeTab, activeRoom, evidenceList, filterTag, currentPage, pageSize, messages }` typed/documented | [x] |
+| 1.2 | Implement pure `appReducer` | No side effects, no mutation, unknown action handled; unit tests for each action | [x] |
+| 1.3 | Implement `AppProvider.jsx` with two contexts | State and dispatch in separate providers; `useAppState()` / `useAppDispatch()` hooks throw outside provider | [x] |
+| 1.4 | Sync theme to DOM | `useEffect(() => { document.documentElement.dataset.theme = state.theme }, [state.theme])`; toggle direction correct | [x] |
+| 1.5 | Fix legacy JSX bugs | `class=` → `className`; inverted theme toggle corrected | [x] |
 | 1.6 | Verify render isolation | React DevTools Profiler: dispatch-only components (e.g. `ThemeToggle`) do not re-render on data/page change — screenshot saved — Proven by `AppProvider.test.jsx` (memo bail-out: icon renders 0 over 3 page changes). React DevTools Profiler cannot run headless; take the DevTools screenshot manually for the defense | [!] |
 
 ### Exercise 0.2 — Zero-Effect Pagination & Container Queries
@@ -67,12 +67,12 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 1.7 | Implement `EvidenceGrid.jsx` | `totalPages`, `filtered`, `visibleItems` computed during render (`useMemo` only where justified) | | [x] |
-| 1.8 | Remove redundant effects | Zero `useEffect` used for filtering/slicing; `useState([])` for arrays | | [x] |
-| 1.9 | Stable keys | Items keyed by `item._id`, never array index; zero console key warnings | | [x] |
-| 1.10 | Page bounds handling | Page clamps when filter shrinks list; `totalPages` ≥ 1 for empty list | | [x] |
-| 1.11 | Fix responsive layout | Remove rigid 800px container; use `100dvh`, `clamp()`, `@container` queries | | [x] |
-| 1.12 | Touch targets & a11y | Interactive controls ≥ 44×44px; native `<button>`; visible focus | | [x] |
+| 1.7 | Implement `EvidenceGrid.jsx` | `totalPages`, `filtered`, `visibleItems` computed during render (`useMemo` only where justified) | [x] |
+| 1.8 | Remove redundant effects | Zero `useEffect` used for filtering/slicing; `useState([])` for arrays | [x] |
+| 1.9 | Stable keys | Items keyed by `item._id`, never array index; zero console key warnings | [x] |
+| 1.10 | Page bounds handling | Page clamps when filter shrinks list; `totalPages` ≥ 1 for empty list | [x] |
+| 1.11 | Fix responsive layout | Remove rigid 800px container; use `100dvh`, `clamp()`, `@container` queries | [x] |
+| 1.12 | Touch targets & a11y | Interactive controls ≥ 44×44px; native `<button>`; visible focus | [x] |
 
 ## 4. WBS — Part 1: Short-Video Reels
 
@@ -82,13 +82,13 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 2.1 | Reels container layout | `height: 100dvh`, `scroll-snap-type: y mandatory`, `overflow-y: scroll` | | [x] |
-| 2.2 | Video sizing | `object-fit: cover`, 100% width/height; no layout shift (CLS 0 target) | | [x] |
-| 2.3 | `ReelCard.jsx` IntersectionObserver | `threshold: 0.75`; `play().catch()` guarded (fallback to muted); pause when offscreen | | [x] |
-| 2.4 | Observer cleanup | `observer.disconnect()` on unmount; no orphaned observers after list changes | | [x] |
-| 2.5 | Replace `react-ticker` and MUI v4 | CSS `@keyframes` marquee using `translate3d()`; semantic accessible buttons; packages removed from `package.json` | | [x] |
-| 2.6 | Reduced motion | `@media (prefers-reduced-motion: reduce)` stops ticker/animations | | [x] |
-| 2.7 | Verify playback behavior | Rapid scrolling leaves only the visible video playing (checked in DevTools / manual log) | | [x] |
+| 2.1 | Reels container layout | `height: 100dvh`, `scroll-snap-type: y mandatory`, `overflow-y: scroll` | [x] |
+| 2.2 | Video sizing | `object-fit: cover`, 100% width/height; no layout shift (CLS 0 target) | [x] |
+| 2.3 | `ReelCard.jsx` IntersectionObserver | `threshold: 0.75`; `play().catch()` guarded (fallback to muted); pause when offscreen | [x] |
+| 2.4 | Observer cleanup | `observer.disconnect()` on unmount; no orphaned observers after list changes | [x] |
+| 2.5 | Replace `react-ticker` and MUI v4 | CSS `@keyframes` marquee using `translate3d()`; semantic accessible buttons; packages removed from `package.json` | [x] |
+| 2.6 | Reduced motion | `@media (prefers-reduced-motion: reduce)` stops ticker/animations | [x] |
+| 2.7 | Verify playback behavior | Rapid scrolling leaves only the visible video playing (checked in DevTools / manual log) | [x] |
 
 ### Exercise 1.2 — Express 5 & Mongoose 8 Atomic `$inc`
 
@@ -96,11 +96,11 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 2.8 | Clean server bootstrap | No `useNewUrlParser` / `useUnifiedTopology`; `await mongoose.connect()`; URI from `process.env` | | [x] |
-| 2.9 | `EvidenceReel` schema | `title`, `videoUrl`, `fps`, `verticalRecoilDeg`, `endorsements: { type: Number, default: 0, min: 0 }`, `timestamps: true`; index `{ createdAt: -1, endorsements: -1 }` | | [x] |
-| 2.10 | Endorse route | `PATCH /api/v2/reels/:id/endorse` uses `findByIdAndUpdate(id, { $inc: { endorsements: 1 } }, { new: true, runValidators: true })` | | [x] |
-| 2.11 | Error handling | 404 when not found; invalid ObjectId → 400; async errors reach the Express 5 error handler | | [x] |
-| 2.12 | No read-modify-write | No `findById → ++ → save()` pattern anywhere | | [x] |
+| 2.8 | Clean server bootstrap | No `useNewUrlParser` / `useUnifiedTopology`; `await mongoose.connect()`; URI from `process.env` | [x] |
+| 2.9 | `EvidenceReel` schema | `title`, `videoUrl`, `fps`, `verticalRecoilDeg`, `endorsements: { type: Number, default: 0, min: 0 }`, `timestamps: true`; index `{ createdAt: -1, endorsements: -1 }` | [x] |
+| 2.10 | Endorse route | `PATCH /api/v2/reels/:id/endorse` uses `findByIdAndUpdate(id, { $inc: { endorsements: 1 } }, { new: true, runValidators: true })` | [x] |
+| 2.11 | Error handling | 404 when not found; invalid ObjectId → 400; async errors reach the Express 5 error handler | [x] |
+| 2.12 | No read-modify-write | No `findById → ++ → save()` pattern anywhere | [x] |
 | 2.13 | Concurrency test | N simultaneous PATCH requests increase count by exactly N (script + output saved) — Supertest 50 parallel -> +50; E2E `race-50.json` -> +50 | [x] |
 
 ## 5. WBS — Part 2: Real-Time Sync
@@ -111,11 +111,11 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 3.1 | Implement `useRealtimeRoom(roomId)` | Subscribe to `room-${roomId}`; incoming messages `dispatch({ type: 'APPEND_MESSAGE' })` | | [x] |
-| 3.2 | Correct dependencies | Effect depends only on `roomId` (+ stable `dispatch`); never on `messages` | | [x] |
-| 3.3 | Full teardown | `channel.unbind_all()`, `unsubscribe()`, `disconnect()` in cleanup | | [x] |
+| 3.1 | Implement `useRealtimeRoom(roomId)` | Subscribe to `room-${roomId}`; incoming messages `dispatch({ type: 'APPEND_MESSAGE' })` | [x] |
+| 3.2 | Correct dependencies | Effect depends only on `roomId` (+ stable `dispatch`); never on `messages` | [x] |
+| 3.3 | Full teardown | `channel.unbind_all()`, `unsubscribe()`, `disconnect()` in cleanup | [x] |
 | 3.4 | Remove exposed key | Keys from `import.meta.env.VITE_PUSHER_KEY` / `VITE_PUSHER_CLUSTER`; old key rotated if it was ever committed — No key was ever committed (`git log -p` scan clean), so nothing to rotate | [x] |
-| 3.5 | Firebase v10+ modular SDK | `initializeApp`, `getAuth`, `GoogleAuthProvider`, `signInWithPopup`; no `firebase.auth()` namespace calls | | [x] |
+| 3.5 | Firebase v10+ modular SDK | `initializeApp`, `getAuth`, `GoogleAuthProvider`, `signInWithPopup`; no `firebase.auth()` namespace calls | [x] |
 | 3.6 | Verify socket count | Chrome DevTools Network → WS: exactly 1 active connection across 20+ messages and a room switch (screenshot) — CDP `Network.webSocket*` capture: 1 created / 1 active across 20 messages (`docs/evidence/sprint3-chat/websocket-count.png`) | [x] |
 
 ### Exercise 2.2 — MongoDB Change Streams & Token-Verified API
@@ -124,13 +124,13 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 3.7 | `Message` schema | `roomId`, `senderUid`, `senderName`, `role`, `text`, `timestamps: true`; required fields validated | | [x] |
+| 3.7 | `Message` schema | `roomId`, `senderUid`, `senderName`, `role`, `text`, `timestamps: true`; required fields validated | [x] |
 | 3.8 | Replica set available | MongoDB runs as replica set / Atlas (Change Streams require it); documented in README — `npm run dev:memory` = single-node in-memory replica set | [x] |
-| 3.9 | Change Stream → Pusher | `Message.watch([{ $match: { operationType: 'insert' } }])`; trigger `room-${roomId}` with `_id.toString()`, `text`, `senderName`, `createdAt` | | [x] |
-| 3.10 | Stream resilience | `error` / `close` handled; stream restarts or server logs failure without crashing | | [x] |
-| 3.11 | `verifyFirebaseToken` middleware | `Authorization: Bearer <idToken>` verified with `firebase-admin`; missing/invalid → 401 | | [x] |
-| 3.12 | Protected write route | `POST` message route requires token; `senderUid` taken from verified token, not request body | | [x] |
-| 3.13 | Verify end-to-end | Two browser tabs: message posted in one appears in the other via stream, no polling | | [x] |
+| 3.9 | Change Stream → Pusher | `Message.watch([{ $match: { operationType: 'insert' } }])`; trigger `room-${roomId}` with `_id.toString()`, `text`, `senderName`, `createdAt` | [x] |
+| 3.10 | Stream resilience | `error` / `close` handled; stream restarts or server logs failure without crashing | [x] |
+| 3.11 | `verifyFirebaseToken` middleware | `Authorization: Bearer <idToken>` verified with `firebase-admin`; missing/invalid → 401 | [x] |
+| 3.12 | Protected write route | `POST` message route requires token; `senderUid` taken from verified token, not request body | [x] |
+| 3.13 | Verify end-to-end | Two browser tabs: message posted in one appears in the other via stream, no polling | [x] |
 
 ## 6. WBS — Part 3: Agentic Web (WebMCP)
 
@@ -140,10 +140,10 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 4.1 | Feature detection | `if (!('modelContext' in navigator)) return;` — app works normally without WebMCP | | [x] |
-| 4.2 | Implement `useEvidenceMcp.js` | Registers `searchEvidenceClips` with description, JSON schema for `{ player: string }`, read-only hint | | [x] |
-| 4.3 | Tool execution | Returns structured results from current state/API; validates `player` input | | [x] |
-| 4.4 | Lifecycle | `unregisterTool('searchEvidenceClips')` on unmount; no duplicate registration in StrictMode | | [x] |
+| 4.1 | Feature detection | `if (!('modelContext' in navigator)) return;` — app works normally without WebMCP | [x] |
+| 4.2 | Implement `useEvidenceMcp.js` | Registers `searchEvidenceClips` with description, JSON schema for `{ player: string }`, read-only hint | [x] |
+| 4.3 | Tool execution | Returns structured results from current state/API; validates `player` input | [x] |
+| 4.4 | Lifecycle | `unregisterTool('searchEvidenceClips')` on unmount; no duplicate registration in StrictMode | [x] |
 | 4.5 | Verify API shape | Field names (`parameters` vs `inputSchema`, `readOnlyHint` placement) checked against the WebMCP version used — Q3/Q4 resolved: `inputSchema` + `annotations.readOnlyHint`; `document.modelContext` then `navigator.modelContext` fallback | [x] |
 
 ### Exercise 3.2 — Human-in-the-Loop Consent, `llms.txt` & React 9 Refactor
@@ -152,21 +152,21 @@
 
 | WBS ID | Task / deliverable | Acceptance criteria | Status |
 |---|---|---|---|
-| 4.6 | Implement `sendSupportMessage` tool | Inputs `{ roomId, message }` validated (type, length, allowed room) | | [x] |
-| 4.7 | Consent gate | `requestUserInteraction` confirm shown **before** any network call; cancel throws and posts nothing | | [x] |
-| 4.8 | Injection defense | Chat/stream content treated as data: never rendered as HTML, never auto-executed as tool input; consent prompt shows exact text to be posted | | [x] |
-| 4.9 | Publish `public/llms.txt` | Project purpose, verified endpoints, rate limits and safety policy (mutations need consent) | | [x] |
-| 4.10 | `robots.txt` (awareness tier) | Crawler permissions documented | | [x] |
+| 4.6 | Implement `sendSupportMessage` tool | Inputs `{ roomId, message }` validated (type, length, allowed room) | [x] |
+| 4.7 | Consent gate | `requestUserInteraction` confirm shown **before** any network call; cancel throws and posts nothing | [x] |
+| 4.8 | Injection defense | Chat/stream content treated as data: never rendered as HTML, never auto-executed as tool input; consent prompt shows exact text to be posted | [x] |
+| 4.9 | Publish `public/llms.txt` | Project purpose, verified endpoints, rate limits and safety policy (mutations need consent) | [x] |
+| 4.10 | `robots.txt` (awareness tier) | Crawler permissions documented | [x] |
 | 4.11 | Replace legacy React 9 packages | `styled-components` → Tailwind/CSS Modules; `phosphor-react` → `lucide-react`; old packages removed — `styled-components` / `phosphor-react` never installed; icons use `lucide-react`. Styling is plain CSS files with tokens, NOT Tailwind / CSS Modules (no new dependency approved) | [!] |
-| 4.12 | Verify consent flow | Agent-initiated message halts until confirm; denied → no network request (Network panel evidence) | | [x] |
+| 4.12 | Verify consent flow | Agent-initiated message halts until confirm; denied → no network request (Network panel evidence) | [x] |
 
 ## 7. WBS — In-Class Sprints (integration)
 
 | WBS ID | Sprint | Integrated deliverable | Acceptance criteria | Status |
 |---|---|---|---|---|
-| 5.1 | Sprint 1 (40–75m) | #JusticeForHimassTanVuu Evidence Dashboard Shell: `AppProvider` + `EvidenceGrid` in responsive UI | ≥ 2 atomic Git commits; Profiler proves `ThemeToggle` never renders on page change | | [x] |
-| 5.2 | Sprint 2 (75–120m) | Handcam POV Reels + Atomic Petition Counter: `ReelCard` wired to `PATCH /api/v2/reels/:id/endorse` | Auto-pause during rapid scroll confirmed; simultaneous-click stress test shows exact count | | [x] |
-| 5.3 | Sprint 3 (120–155m) | Real-Time Agentic Chat Workspace: `useRealtimeRoom` + Firebase Auth + Change Streams + `sendSupportMessage` | Exactly 1 WS across 10+ messages; `aria-live="polite"` on message list; agent message requires approval | | [x] |
+| 5.1 | Sprint 1 (40–75m) | #JusticeForHimassTanVuu Evidence Dashboard Shell: `AppProvider` + `EvidenceGrid` in responsive UI | ≥ 2 atomic Git commits; Profiler proves `ThemeToggle` never renders on page change | [x] |
+| 5.2 | Sprint 2 (75–120m) | Handcam POV Reels + Atomic Petition Counter: `ReelCard` wired to `PATCH /api/v2/reels/:id/endorse` | Auto-pause during rapid scroll confirmed; simultaneous-click stress test shows exact count | [x] |
+| 5.3 | Sprint 3 (120–155m) | Real-Time Agentic Chat Workspace: `useRealtimeRoom` + Firebase Auth + Change Streams + `sendSupportMessage` | Exactly 1 WS across 10+ messages; `aria-live="polite"` on message list; agent message requires approval | [x] |
 
 ## 8. WBS — Live Defense & AI Failure Audit (Block 5)
 
@@ -178,8 +178,8 @@
 | 6.4 | Rehearse Challenge C — WebSocket stress | Fix dependency leak; `unbind_all()` in teardown; stable under 50 messages / 2s | [ ] |
 | 6.5 | Rehearse Challenge D — WebMCP consent guard | Add `mutateReelTelemetry` with consent gate and `unregisterTool` on unmount | [ ] |
 | 6.6 | Live fault injection readiness | Can diagnose an instructor-injected reducer/stream bug within 90 seconds | [ ] |
-| 6.7 | Write `AI_FAILURE_AUDIT.md` | Every real broken AI snippet logged: prompt, broken code, root cause, verified fix/diff; no fabricated entries | | [x] |
-| 6.8 | Check top-5 hallucination patterns | Reactive-loop WebSocket, Firebase v8 namespaces, Mongoose callbacks, dead UI packages, unguarded agent mutation — each searched for in code | | [x] |
+| 6.7 | Write `AI_FAILURE_AUDIT.md` | Every real broken AI snippet logged: prompt, broken code, root cause, verified fix/diff; no fabricated entries | [x] |
+| 6.8 | Check top-5 hallucination patterns | Reactive-loop WebSocket, Firebase v8 namespaces, Mongoose callbacks, dead UI packages, unguarded agent mutation — each searched for in code | [x] |
 
 ## 9. Integration, quality gates and delivery WBS
 
@@ -191,14 +191,14 @@
 
 | WBS ID | Task | Acceptance criteria | Status |
 |---|---|---|---|
-| 7.1 | Keep work isolated | All code inside `Lab5/Exercise/`; Lab 4 and Homework folders untouched | | [x] |
-| 7.2 | Build and run verification | `client` and `server` install, build and start from README instructions | | [x] |
-| 7.3 | Record actual results | Test output, DevTools screenshots and Profiler captures saved under `evidence/`; no invented numbers | | [x] |
-| 7.4 | Security review | No secrets in history (`git log -p` grep), token guard on writes, input validation, XSS-safe rendering, consent gate | | [x] |
-| 7.5 | Resource review | Observers, sockets, Change Streams and WebMCP tools all cleaned up | | [x] |
-| 7.6 | Accessibility review | WCAG 2.2 AA basics: 44×44px targets, 4.5:1 contrast, `aria-live`, keyboard access, reduced motion | | [x] |
-| 7.7 | Review documentation | README and `AI_FAILURE_AUDIT.md` reflect implemented behavior and limitations | | [x] |
-| 7.8 | Review staged changes | No `.env`, IDE settings, `node_modules` or unrelated files committed | | [x] |
+| 7.1 | Keep work isolated | All code inside `Lab5/Exercise/`; Lab 4 and Homework folders untouched | [x] |
+| 7.2 | Build and run verification | `client` and `server` install, build and start from README instructions | [x] |
+| 7.3 | Record actual results | Test output, DevTools screenshots and Profiler captures saved under `evidence/`; no invented numbers | [x] |
+| 7.4 | Security review | No secrets in history (`git log -p` grep), token guard on writes, input validation, XSS-safe rendering, consent gate | [x] |
+| 7.5 | Resource review | Observers, sockets, Change Streams and WebMCP tools all cleaned up | [x] |
+| 7.6 | Accessibility review | WCAG 2.2 AA basics: 44×44px targets, 4.5:1 contrast, `aria-live`, keyboard access, reduced motion | [x] |
+| 7.7 | Review documentation | README and `AI_FAILURE_AUDIT.md` reflect implemented behavior and limitations | [x] |
+| 7.8 | Review staged changes | No `.env`, IDE settings, `node_modules` or unrelated files committed | [x] |
 | 7.9 | Push and verify branch | Deliverables visible on the target GitHub branch (`lab-05-release` or as instructed) | [ ] |
 
 ## 10. Open questions / source inconsistencies
