@@ -34,9 +34,12 @@ export function useRealtimeRoom(roomId) {
     });
 
     return () => {
-      channel.unbind_all();
+      channel.unbind_all(); // synchronous: no handler can dispatch into the next room
       pusher.unsubscribe(channelName);
-      pusher.disconnect();
+      // pusher-js defers every socket send with setTimeout(0). Closing synchronously would make that
+      // queued pusher:unsubscribe frame hit a CLOSING socket ("WebSocket is already in CLOSING or
+      // CLOSED state"). Scheduling disconnect on the same queue flushes the frame first.
+      setTimeout(() => pusher.disconnect(), 0);
     };
   }, [roomId, dispatch]); // NO messages array here
 }

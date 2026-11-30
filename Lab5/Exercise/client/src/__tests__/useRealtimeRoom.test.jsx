@@ -68,6 +68,7 @@ describe('useRealtimeRoom — leak-free subscription', () => {
   });
 
   it('tears the old room down fully before subscribing to the new one', () => {
+    vi.useFakeTimers();
     render(
       <AppProvider>
         <Room />
@@ -78,19 +79,26 @@ describe('useRealtimeRoom — leak-free subscription', () => {
     act(() => screen.getByRole('button', { name: 'switch' }).click());
     expect(firstChannel.unbound).toBe(true);
     expect(first.unsubscribed).toEqual(['room-appeal-hub']);
+    // disconnect waits one macrotask so pusher-js can flush the deferred pusher:unsubscribe frame
+    expect(first.disconnected).toBe(false);
+    act(() => vi.runAllTimers());
     expect(first.disconnected).toBe(true);
+    vi.useRealTimers();
     expect(live()).toHaveLength(1);
     expect(live()[0].channels).toHaveProperty('room-hen-ho');
   });
 
   it('cleans up on unmount', () => {
+    vi.useFakeTimers();
     const { unmount } = render(
       <AppProvider>
         <Room />
       </AppProvider>,
     );
     unmount();
+    vi.runAllTimers();
     expect(live()).toHaveLength(0);
+    vi.useRealTimers();
   });
 
   it('reads keys from import.meta.env, not literals, and points pusher-js at the local relay when configured', () => {
