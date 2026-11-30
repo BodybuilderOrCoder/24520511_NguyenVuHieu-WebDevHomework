@@ -1,0 +1,294 @@
+/* Lab 5 — design tokens, reset and the Sprint 1 dashboard shell.
+   Ex 0.2 (React 7 legacy fix): no rigid 800px containers — 100dvh, clamp() and @container queries. */
+
+:root {
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+  --radius: 10px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --target: 44px; /* WCAG 2.2 AA touch target */
+  --header-h: 64px;
+  --content-max: 72rem;
+}
+
+/* Dark is the default theme; AppProvider writes data-theme on <html>. All pairs ≥ 4.5:1. */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #151c2f;
+  --surface-2: #1d2640;
+  --border: #2c375a;
+  --text: #f1f5f9;
+  --text-muted: #a9b4c8;
+  --accent: #7dd3fc;
+  --accent-text: #0b1020;
+  --himass: #fda4af;
+  --tanvuu: #86efac;
+  --danger: #fca5a5;
+  --danger-bg: #3b1219;
+  --focus: #fbbf24;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-2: #eef2f7;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0369a1;
+  --accent-text: #ffffff;
+  --himass: #9f1239;
+  --tanvuu: #166534;
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --focus: #b45309;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+#root {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: var(--target);
+  min-width: var(--target);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--accent);
+  color: var(--accent-text);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  min-height: var(--header-h);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) clamp(var(--space-3), 3vw, var(--space-6));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 1.35rem);
+  margin-right: auto;
+}
+
+.tab-nav {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.icon-button {
+  padding: 0;
+}
+
+/* ---------- Main ---------- */
+.app-main {
+  width: min(100%, var(--content-max));
+  margin-inline: auto;
+  padding: clamp(var(--space-3), 3vw, var(--space-6));
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.status-line {
+  color: var(--text-muted);
+}
+
+.status-line.error {
+  color: var(--danger);
+  background: var(--danger-bg);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+}
+
+.app-footer {
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Evidence grid (Ex 0.2) ---------- */
+.evidence-container {
+  container-type: inline-size;
+  container-name: evidence;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.evidence-container h2 {
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+}
+
+.filter-bar,
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.pager {
+  justify-content: center;
+}
+
+.pager output {
+  min-width: 8rem;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.grid-layout {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@container evidence (min-width: 36rem) {
+  .grid-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container evidence (min-width: 56rem) {
+  .grid-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.evidence-card article {
+  height: 100%;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.evidence-card h3 {
+  font-size: 1rem;
+}
+
+.evidence-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.tag {
+  font-weight: 700;
+}
+
+.tag-himass {
+  color: var(--himass);
+}
+
+.tag-tanvuu {
+  color: var(--tanvuu);
+}
+
+.evidence-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.evidence-stats dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.evidence-endorse {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.empty-state {
+  color: var(--text-muted);
+  padding: var(--space-6);
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
