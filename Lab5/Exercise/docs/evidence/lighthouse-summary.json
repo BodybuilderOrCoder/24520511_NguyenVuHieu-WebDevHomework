@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-11-30T17:12:34.190Z",
+  "summary": [
+    {
+      "sprint": "sprint1-dashboard",
+      "route": "/",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0,
+      "failedA11y": []
+    },
+    {
+      "sprint": "sprint2-reels",
+      "route": "/?tab=reels",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0,
+      "failedA11y": []
+    },
+    {
+      "sprint": "sprint3-chat",
+      "route": "/?tab=chat",
+      "performance": 93,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "cls": 0.08378931367007017,
+      "failedA11y": []
+    }
+  ]
+}

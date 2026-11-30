@@ -1,0 +1,196 @@
+{
+  "generatedAt": "2026-11-30T17:12:47.156Z",
+  "chrome": "Chrome/158.0.8127.37",
+  "checks": [
+    {
+      "id": "S1-1",
+      "name": "evidence grid renders page 1 of 3 with 6 cards",
+      "passed": true
+    },
+    {
+      "id": "S1-2",
+      "name": "filter resets to page 1 and only TanVuu clips remain (derived in render)",
+      "passed": true,
+      "tags": [
+        "TanVuu"
+      ]
+    },
+    {
+      "id": "S1-3",
+      "name": "ThemeToggle flips <html data-theme> dark → light → dark",
+      "passed": true
+    },
+    {
+      "id": "S2-1",
+      "name": "after rapid scrolling only the visible reel is playing (offscreen auto-pause)",
+      "passed": true,
+      "total": 14,
+      "playing": [
+        6
+      ],
+      "visible": 6
+    },
+    {
+      "id": "S2-2",
+      "name": "CLS on the reels feed ≤ 0.1 (fixed video box + object-fit: cover)",
+      "passed": true,
+      "cls": 0
+    },
+    {
+      "id": "S2-3",
+      "name": "Endorse button PATCHes and the UI shows the server counter",
+      "passed": true,
+      "before": 19,
+      "after": 20
+    },
+    {
+      "id": "S2-4",
+      "name": "50 simultaneous PATCH /endorse → counter +50 exactly (atomic $inc)",
+      "passed": true,
+      "requests": 50,
+      "ok": 50,
+      "before": 20,
+      "after": 70,
+      "durationMs": 83
+    },
+    {
+      "id": "S3-1",
+      "name": "signed out: composer disabled",
+      "passed": true
+    },
+    {
+      "id": "S3-2",
+      "name": "API rejects missing and forged tokens with 401",
+      "passed": true,
+      "missing": 401,
+      "forged": 401
+    },
+    {
+      "id": "S3-3",
+      "name": "Firebase v10+ signInWithPopup (Auth Emulator) → signed in",
+      "passed": true
+    },
+    {
+      "id": "S3-4",
+      "name": "20 messages via UI → change stream push; tab A keeps exactly 1 WebSocket",
+      "passed": true,
+      "created": 1,
+      "active": 1,
+      "urls": [
+        "ws://localhost:6001/app/lab5-local-key"
+      ]
+    },
+    {
+      "id": "S3-5",
+      "name": "second tab receives the same 20 messages live (no polling, no reload)",
+      "passed": true,
+      "tabB": 20
+    },
+    {
+      "id": "S3-6",
+      "name": "message list is an aria-live=\"polite\" region",
+      "passed": true
+    },
+    {
+      "id": "S3-7",
+      "name": "room switch closes the old socket before the new one (still 1 active)",
+      "passed": true,
+      "created": 2,
+      "active": 1
+    },
+    {
+      "id": "S3-8",
+      "name": "50-message burst in ≤ 2 s: all rendered once, still 1 active WebSocket",
+      "passed": true,
+      "posted": 50,
+      "postedInMs": 113,
+      "rendered": 50,
+      "wsCreated": 2,
+      "wsActive": 1,
+      "relay": {
+        "mode": "local-relay",
+        "activeConnections": 1,
+        "totalConnections": 3,
+        "delivered": 90
+      }
+    },
+    {
+      "id": "W-1",
+      "name": "WebMCP tools registered once with inputSchema + readOnlyHint",
+      "passed": true,
+      "tools": [
+        {
+          "name": "searchEvidenceClips",
+          "readOnlyHint": true,
+          "schema": [
+            "player"
+          ]
+        },
+        {
+          "name": "sendSupportMessage",
+          "readOnlyHint": false,
+          "schema": [
+            "roomId",
+            "message"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "W-2",
+      "name": "searchEvidenceClips returns structured telemetry from client state",
+      "passed": true,
+      "count": 7,
+      "first": {
+        "id": "6b0dae904c284979de73a873",
+        "title": "Himass handcam POV #01",
+        "stage": "PGS Groups",
+        "fps": 60,
+        "verticalRecoilDeg": 14.2,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      }
+    },
+    {
+      "id": "W-3",
+      "name": "mutating tool waits for consent; Cancel → rejected and zero POST requests",
+      "passed": true,
+      "denied": {
+        "ok": false,
+        "e": "Action canceled by user"
+      },
+      "shownAsText": "Agent draft: please review frame 1204 <b>now</b>"
+    },
+    {
+      "id": "W-4",
+      "name": "Approve → exactly one POST, message arrives via stream labelled agent-assisted",
+      "passed": true,
+      "approved": {
+        "ok": true,
+        "r": "{\"posted\":true,\"id\":\"6b0dae9ea742b58e940cd0ff\",\"roomId\":\"hen-ho\"}"
+      },
+      "badge": "agent-assisted"
+    },
+    {
+      "id": "W-5",
+      "name": "invalid tool input is rejected before any dialog or request",
+      "passed": true,
+      "invalid": "roomId must be one of: appeal-hub, hen-ho"
+    },
+    {
+      "id": "A-1",
+      "name": "375px: zero horizontal overflow on all three tabs",
+      "passed": true,
+      "evidence": 0,
+      "reels": 0,
+      "chat": 0
+    },
+    {
+      "id": "A-2",
+      "name": "Console: 0 errors and 0 warnings during the whole run",
+      "passed": true,
+      "console": []
+    }
+  ],
+  "console": []
+}

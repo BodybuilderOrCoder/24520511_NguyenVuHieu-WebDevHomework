@@ -1,0 +1,80 @@
+{
+  "tools": [
+    "searchEvidenceClips (readOnlyHint: true)",
+    "sendSupportMessage (readOnlyHint: false)"
+  ],
+  "searchEvidenceClips": {
+    "player": "tanvuu",
+    "count": 7,
+    "clips": [
+      {
+        "id": "6b0dae5fbf746ba42ffdecb2",
+        "title": "TanVuu handcam POV #01",
+        "stage": "PGS Finals",
+        "fps": 59.8,
+        "verticalRecoilDeg": 13.8,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecb4",
+        "title": "TanVuu handcam POV #02",
+        "stage": "PGS Groups",
+        "fps": 59.6,
+        "verticalRecoilDeg": 15.1,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecb6",
+        "title": "TanVuu handcam POV #03",
+        "stage": "PNC Scrims",
+        "fps": 60,
+        "verticalRecoilDeg": 14.4,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecb8",
+        "title": "TanVuu handcam POV #04",
+        "stage": "PGS Finals",
+        "fps": 60,
+        "verticalRecoilDeg": 14.2,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecba",
+        "title": "TanVuu handcam POV #05",
+        "stage": "PGS Groups",
+        "fps": 60,
+        "verticalRecoilDeg": 14.6,
+        "syncOffsetMs": 12,
+        "status": "NOMINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecbc",
+        "title": "TanVuu handcam POV #06",
+        "stage": "PNC Scrims",
+        "fps": 57.9,
+        "verticalRecoilDeg": 13.9,
+        "syncOffsetMs": 0,
+        "status": "MARGINAL"
+      },
+      {
+        "id": "6b0dae5fbf746ba42ffdecbe",
+        "title": "TanVuu handcam POV #07",
+        "stage": "PGS Finals",
+        "fps": 59.9,
+        "verticalRecoilDeg": 14,
+        "syncOffsetMs": 0,
+        "status": "NOMINAL"
+      }
+    ]
+  },
+  "cancel": {
+    "ok": false,
+    "e": "Action canceled by user"
+  },
+  "postRequestsAfterCancel": 0
+}

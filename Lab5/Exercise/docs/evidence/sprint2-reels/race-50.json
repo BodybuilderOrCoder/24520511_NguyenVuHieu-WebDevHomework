@@ -1,0 +1,7 @@
+{
+  "requests": 50,
+  "ok": 50,
+  "before": 20,
+  "after": 70,
+  "durationMs": 83
+}

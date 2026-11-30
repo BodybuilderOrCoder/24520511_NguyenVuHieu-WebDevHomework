@@ -1,0 +1,21 @@
+{
+  "messagesPushed": 20,
+  "rendered": 20,
+  "socketsCreated": 1,
+  "socketsActive": 1,
+  "sockets": [
+    {
+      "url": "ws://localhost:6001/app/lab5-local-key",
+      "open": true,
+      "framesIn": 22
+    }
+  ],
+  "relay": {
+    "mode": "local-relay",
+    "activeConnections": 1,
+    "totalConnections": 1,
+    "delivered": 20
+  },
+  "unauthorizedPost": 401,
+  "consoleErrors": []
+}

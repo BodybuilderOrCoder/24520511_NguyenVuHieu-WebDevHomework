@@ -1,0 +1,40 @@
+{
+  "after20": {
+    "created": 1,
+    "active": 1,
+    "urls": [
+      "ws://localhost:6001/app/lab5-local-key"
+    ]
+  },
+  "afterSwitch": {
+    "created": 2,
+    "active": 1
+  },
+  "burst": {
+    "posted": 50,
+    "postedInMs": 113,
+    "rendered": 50,
+    "wsCreated": 2,
+    "wsActive": 1
+  },
+  "relay": {
+    "mode": "local-relay",
+    "activeConnections": 1,
+    "totalConnections": 3,
+    "delivered": 90
+  },
+  "sockets": [
+    {
+      "url": "ws://localhost:6001/app/lab5-local-key?protocol=7&client=js&version=8.6.0&flash=false",
+      "open": false,
+      "framesIn": 22,
+      "createdAt": 1796058773666
+    },
+    {
+      "url": "ws://localhost:6001/app/lab5-local-key?protocol=7&client=js&version=8.6.0&flash=false",
+      "open": true,
+      "framesIn": 52,
+      "createdAt": 1796058780523
+    }
+  ]
+}
