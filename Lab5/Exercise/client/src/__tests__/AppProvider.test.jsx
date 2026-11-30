@@ -5,6 +5,19 @@ import { AppProvider } from '../context/AppProvider.jsx';
 import { useAppDispatch, useAppState } from '../context/appContexts.js';
 import { ThemeToggle } from '../components/ThemeToggle.jsx';
 
+// Counts real renders of ThemeToggle's body: the icon element is created fresh on every ThemeToggle render.
+const iconRenders = vi.hoisted(() => ({ count: 0 }));
+vi.mock('lucide-react', async (importOriginal) => {
+  const actual = await importOriginal();
+  return {
+    ...actual,
+    Moon: (props) => {
+      iconRenders.count += 1;
+      return <actual.Moon {...props} />;
+    },
+  };
+});
+
 function PageProbe() {
   const { currentPage, theme } = useAppState();
   const dispatch = useAppDispatch();
@@ -62,16 +75,17 @@ describe('AppProvider split context', () => {
     expect(screen.getByRole('button', { name: 'Dark theme' })).toHaveAttribute('aria-pressed', 'false');
   });
 
-  it('ThemeToggle never re-renders when only the page changes (Profiler)', async () => {
-    const commits = [];
+  it('ThemeToggle never re-renders when only the page changes', async () => {
+    const profilerPhases = [];
     function ProfiledProbe() {
       const { currentPage, theme } = useAppState();
       const dispatch = useAppDispatch();
       return (
         <>
-          <Profiler id="ThemeToggle" onRender={(id, phase) => commits.push(phase)}>
+          <Profiler id="ThemeToggle" onRender={(id, phase) => profilerPhases.push(phase)}>
             <ThemeToggle theme={theme} />
           </Profiler>
+          <p>page {currentPage}</p>
           <button type="button" onClick={() => dispatch({ type: 'SET_PAGE', page: currentPage + 1 })}>
             next page
           </button>
@@ -83,11 +97,17 @@ describe('AppProvider split context', () => {
         <ProfiledProbe />
       </AppProvider>,
     );
-    commits.length = 0;
+    iconRenders.count = 0;
+    profilerPhases.length = 0;
     const user = userEvent.setup();
     for (let i = 0; i < 3; i += 1) await user.click(screen.getByRole('button', { name: 'next page' }));
-    // memo + dispatch-only context: React skips the ThemeToggle subtree, so the Profiler records nothing.
-    expect(commits).toEqual([]);
-    expect(screen.getByRole('button', { name: 'Dark theme' })).toBeInTheDocument();
+    expect(screen.getByText('page 4')).toBeInTheDocument();
+    // The <Profiler> element itself is re-created by its parent, so it still reports 3 'update' commits
+    // (see AI_FAILURE_AUDIT AI-01) — but ThemeToggle's body never ran:
+    expect(profilerPhases).toEqual(['update', 'update', 'update']);
+    expect(iconRenders.count).toBe(0);
+    // Positive control: a theme change does re-render it.
+    await user.click(screen.getByRole('button', { name: 'Dark theme' }));
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });
