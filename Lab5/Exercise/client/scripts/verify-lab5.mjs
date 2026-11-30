@@ -195,7 +195,7 @@ try {
   const burst = { posted: 50, postedInMs: burstPostMs, rendered: await textCount(page, '.message-list .message'), wsCreated: wsA.all().length, wsActive: wsA.active().length };
   const stats = await (await fetch(`${API}/api/v2/realtime/stats`)).json();
   check('S3-8', '50-message burst in ≤ 2 s: all rendered once, still 1 active WebSocket', burst.rendered === 50 && burst.wsActive === 1 && burstPostMs <= 2000, { ...burst, relay: stats });
-  writeFileSync(path.join(evidence('sprint3-chat'), 'websockets.json'), JSON.stringify({ after20, afterSwitch, burst, relay: stats, sockets: wsA.all() }, null, 2));
+  writeFileSync(path.join(evidence('sprint3-chat'), 'websockets-verify.json'), JSON.stringify({ after20, afterSwitch, burst, relay: stats, sockets: wsA.all() }, null, 2));
 
   // ---------------- Agentic web: WebMCP tools ----------------
   const tools = await page.evaluate(() =>
