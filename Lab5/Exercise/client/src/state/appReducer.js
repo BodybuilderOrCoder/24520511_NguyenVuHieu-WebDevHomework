@@ -67,9 +67,13 @@ export function appReducer(state, action) {
     case 'SET_ROOM':
       return action.roomId === state.activeRoom ? state : { ...state, activeRoom: action.roomId, messages: [] };
 
-    case 'MESSAGES_LOADED':
+    case 'MESSAGES_LOADED': {
       // A slow response for a room the user already left must not overwrite the current room.
-      return action.roomId === state.activeRoom ? { ...state, messages: action.payload } : state;
+      if (action.roomId !== state.activeRoom) return state;
+      // Messages pushed while history was loading are kept (merged by _id), not overwritten.
+      const loaded = new Set(action.payload.map((m) => m._id));
+      return { ...state, messages: [...action.payload, ...state.messages.filter((m) => !loaded.has(m._id))] };
+    }
 
     case 'APPEND_MESSAGE': {
       const msg = action.payload;

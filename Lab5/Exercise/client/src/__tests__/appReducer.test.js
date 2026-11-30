@@ -75,6 +75,13 @@ describe('appReducer (pure)', () => {
     expect(ok.messages).toHaveLength(1);
   });
 
+  it('MESSAGES_LOADED keeps messages pushed before the history response arrived', () => {
+    const pushed = { _id: 'live', roomId: 'appeal-hub', text: 'arrived first' };
+    const s = appReducer(frozen(), { type: 'APPEND_MESSAGE', payload: pushed });
+    const next = appReducer(s, { type: 'MESSAGES_LOADED', roomId: 'appeal-hub', payload: [{ _id: 'old' }, { _id: 'live' }] });
+    expect(next.messages.map((m) => m._id)).toEqual(['old', 'live']);
+  });
+
   it('APPEND_MESSAGE de-duplicates by _id and ignores other rooms', () => {
     const msg = { _id: 'm1', roomId: 'appeal-hub', text: 'hi' };
     const once = appReducer(frozen(), { type: 'APPEND_MESSAGE', payload: msg });
