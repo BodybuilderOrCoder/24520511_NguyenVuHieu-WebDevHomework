@@ -334,3 +334,8 @@ button:disabled {
     flex: 1;
   }
 }
+
+/* Icons keep their size when a flexed button gets narrow. */
+button svg {
+  flex-shrink: 0;
+}
