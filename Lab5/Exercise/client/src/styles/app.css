@@ -295,3 +295,26 @@ button:disabled {
   border: 1px dashed var(--border);
   border-radius: var(--radius);
 }
+
+/* Text for assistive tech only (ticker summary, reels heading). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* On the full-screen reels tab the loading/error line floats above the feed, so removing it
+   never shifts the 100dvh feed (it was the source of a 0.126 CLS in Lighthouse). */
+.app-main.tab-reels .status-line {
+  position: fixed;
+  z-index: 4;
+  top: calc(var(--header-h) + var(--space-3));
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius);
+}
