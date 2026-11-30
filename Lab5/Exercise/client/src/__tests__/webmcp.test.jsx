@@ -61,7 +61,8 @@ afterEach(() => {
 
 describe('feature detection', () => {
   it('renders normally and registers nothing without WebMCP', () => {
-    vi.stubGlobal('navigator', Object.create(navigator));
+    vi.unstubAllGlobals(); // back to jsdom's navigator, which has no modelContext
+    expect('modelContext' in navigator).toBe(false);
     expect(() => mount()).not.toThrow();
     expect(mc.tools.size).toBe(0);
   });
@@ -131,8 +132,9 @@ describe('Ex 3.2 — sendSupportMessage consent gate', () => {
     expect(within(dialog).getByText('Please review frame 1204')).toBeInTheDocument();
     expect(within(dialog).getByText('Community Appeal Hub')).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
+    const outcome = expect(pending).rejects.toThrow('Action canceled by user');
     await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
-    await expect(pending).rejects.toThrow('Action canceled by user');
+    await outcome;
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
@@ -173,7 +175,8 @@ describe('Ex 3.2 — sendSupportMessage consent gate', () => {
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText(payload)).toBeInTheDocument();
     expect(dialog.querySelector('img')).toBeNull();
+    const outcome = expect(pending).rejects.toThrow('Action canceled by user');
     await act(async () => within(dialog).getByRole('button', { name: 'Cancel' }).click());
-    await expect(pending).rejects.toThrow();
+    await outcome;
   });
 });
