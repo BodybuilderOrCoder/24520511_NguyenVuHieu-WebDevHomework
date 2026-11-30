@@ -23,5 +23,9 @@ async function request(path, { signal, method = 'GET', body, token } = {}) {
 export const fetchReels = (signal) => request('/api/v2/reels', { signal });
 export const endorseReel = (id) => request(`/api/v2/reels/${encodeURIComponent(id)}/endorse`, { method: 'PATCH' });
 export const fetchMessages = (roomId, signal) => request(`/api/v2/rooms/${encodeURIComponent(roomId)}/messages`, { signal });
-export const postMessage = (roomId, text, token) =>
-  request(`/api/v2/rooms/${encodeURIComponent(roomId)}/messages`, { method: 'POST', body: { text }, token });
+export const postMessage = (roomId, text, token, via) =>
+  request(`/api/v2/rooms/${encodeURIComponent(roomId)}/messages`, {
+    method: 'POST',
+    body: via ? { text, via } : { text },
+    token,
+  });
