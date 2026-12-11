@@ -18,7 +18,8 @@
     "build": "npm run build --workspaces --if-present",
     "e2e": "playwright test",
     "ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run e2e",
-    "evidence": "node scripts/evidence.mjs"
+    "evidence": "node scripts/evidence.mjs",
+    "report": "node scripts/build-report.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
