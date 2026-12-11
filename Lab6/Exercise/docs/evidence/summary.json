@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-12-11T08:47:30.468Z",
+  "lighthouse": [
+    {
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": null,
+      "cls": 0,
+      "tbtMs": 0
+    },
+    {
+      "formFactor": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": null,
+      "cls": 0,
+      "tbtMs": 0
+    }
+  ],
+  "webVitalsDesktop": {
+    "lcpMs": 564,
+    "cls": 0
+  },
+  "guardsPassed": 11,
+  "guardsTotal": 11,
+  "snapshot": {
+    "buttons": 19,
+    "unnamedButtons": [],
+    "images": 5,
+    "unnamedImages": [],
+    "pressedToggles": 0,
+    "headings": [
+      "#JusticeForHimassTanVuu — Social Evidence Feed",
+      "Incident stories",
+      "Submit evidence",
+      "Evidence feed",
+      "Evidence Moderator",
+      "Community Reviewer",
+      "S3T Moderator",
+      "Community Reviewer",
+      "S3T Moderator"
+    ]
+  },
+  "httpChecks": {
+    "boundAddress": "127.0.0.1",
+    "foreignOrigin": 403,
+    "localhostOrigin": 200
+  }
+}

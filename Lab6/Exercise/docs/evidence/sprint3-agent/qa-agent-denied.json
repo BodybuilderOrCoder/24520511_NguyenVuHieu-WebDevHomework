@@ -1,0 +1,105 @@
+{
+  "transcript": [
+    {
+      "round": 1,
+      "steps": 3,
+      "finishReason": "tool-calls",
+      "content": [
+        {
+          "type": "tool-call",
+          "toolCallId": "call-scan",
+          "toolName": "scanSecrets",
+          "input": {
+            "dir": ".tmp/qa-demo"
+          }
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call-scan",
+          "toolName": "scanSecrets",
+          "input": {
+            "dir": ".tmp/qa-demo"
+          },
+          "output": {
+            "isError": false,
+            "structured": {
+              "scannedFiles": 1,
+              "findings": [],
+              "clean": true
+            }
+          },
+          "dynamic": false
+        },
+        {
+          "type": "tool-call",
+          "toolCallId": "call-audit",
+          "toolName": "auditWcag",
+          "input": {
+            "dir": ".tmp/qa-demo"
+          }
+        },
+        {
+          "type": "tool-result",
+          "toolCallId": "call-audit",
+          "toolName": "auditWcag",
+          "input": {
+            "dir": ".tmp/qa-demo"
+          },
+          "output": {
+            "isError": true,
+            "structured": {
+              "scannedFiles": 1,
+              "violations": [
+                {
+                  "file": ".tmp/qa-demo/LegacyPostOption.tsx",
+                  "line": 2,
+                  "rule": "clickable-non-interactive-element",
+                  "element": "<div className=\"post__option\" onClick={onLike}>Like</div>"
+                }
+              ],
+              "clean": false
+            }
+          },
+          "dynamic": false
+        },
+        {
+          "type": "tool-call",
+          "toolCallId": "call-patch",
+          "toolName": "applyPatch",
+          "input": {
+            "file": ".tmp/qa-demo/LegacyPostOption.tsx",
+            "search": "<div className=\"post__option\" onClick={onLike}>Like</div>",
+            "replace": "<button type=\"button\" className=\"post__option\" onClick={onLike}>Like</button>"
+          }
+        },
+        {
+          "type": "tool-approval-request",
+          "approvalId": "aitxt-tgPyEyfZO3L0NYIQVFEj1agA",
+          "toolCall": {
+            "type": "tool-call",
+            "toolCallId": "call-patch",
+            "toolName": "applyPatch",
+            "input": {
+              "file": ".tmp/qa-demo/LegacyPostOption.tsx",
+              "search": "<div className=\"post__option\" onClick={onLike}>Like</div>",
+              "replace": "<button type=\"button\" className=\"post__option\" onClick={onLike}>Like</button>"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "steps": 1,
+      "finishReason": "stop",
+      "content": [
+        {
+          "type": "text",
+          "text": "Patch denied by the developer — no file was changed. The clickable <div> remains and is reported for manual review."
+        }
+      ]
+    }
+  ],
+  "file": "export function LegacyPostOption({ onLike }: { onLike: () => void }) {\n  return <div className=\"post__option\" onClick={onLike}>Like</div>;\n}\n",
+  "stepLimit": 15
+}

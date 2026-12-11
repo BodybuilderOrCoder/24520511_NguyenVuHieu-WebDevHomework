@@ -1,0 +1,34 @@
+{
+  "url": "http://localhost:5173",
+  "throttling": "provided (local, unthrottled)",
+  "rows": [
+    {
+      "formFactor": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": null,
+      "cls": 0,
+      "tbtMs": 0,
+      "failedAudits": [
+        "llms-txt",
+        "ard-schema"
+      ]
+    },
+    {
+      "formFactor": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": null,
+      "cls": 0,
+      "tbtMs": 0,
+      "failedAudits": [
+        "llms-txt",
+        "ard-schema"
+      ]
+    }
+  ]
+}

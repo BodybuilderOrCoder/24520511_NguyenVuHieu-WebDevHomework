@@ -1,0 +1,198 @@
+{
+  "repository": [
+    {
+      "tool": "check_env_leaks",
+      "dir": ".",
+      "isError": true,
+      "text": "2 potential leak(s): scripts/evidence.mjs:25 hardcoded-secret-assignment; tests/e2e/helpers.ts:30 hardcoded-secret-assignment",
+      "structuredContent": {
+        "scannedFiles": 133,
+        "findings": [
+          {
+            "file": "scripts/evidence.mjs",
+            "line": 25,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "corr…(21 chars)"
+          },
+          {
+            "file": "tests/e2e/helpers.ts",
+            "line": 30,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "corr…(21 chars)"
+          }
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tool": "check_env_leaks",
+      "dir": "apps/web/dist",
+      "isError": true,
+      "text": "10 potential leak(s): apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment; apps/web/dist/assets/index-CmyXno6y.js:9 hardcoded-secret-assignment",
+      "structuredContent": {
+        "scannedFiles": 4,
+        "findings": [
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "miss…(16 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "oper…(21 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "inva…(18 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "too-…(17 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "inva…(18 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "user…(18 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "pass…(35 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "miss…(23 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "inva…(23 chars)"
+          },
+          {
+            "file": "apps/web/dist/assets/index-CmyXno6y.js",
+            "line": 9,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "secu…(26 chars)"
+          }
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tool": "audit_wcag_buttons",
+      "dir": "apps/web/src",
+      "isError": false,
+      "text": "Clean: 0 WCAG button violations in 11 components.",
+      "structuredContent": {
+        "scannedFiles": 11,
+        "violations": [],
+        "clean": true
+      }
+    }
+  ],
+  "plantedDefects": [
+    {
+      "tool": "check_env_leaks",
+      "dir": "planted",
+      "isError": true,
+      "text": "5 potential leak(s): planted/.env:1 env-file-not-gitignored; planted/src/config.ts:1 aws-access-key-id; planted/src/config.ts:2 heroku-endpoint; planted/src/config.ts:1 hardcoded-secret-assignment; planted/src/config.ts:1 hardcoded-secret-assignment",
+      "structuredContent": {
+        "scannedFiles": 2,
+        "findings": [
+          {
+            "file": "planted/.env",
+            "line": 1,
+            "rule": "env-file-not-gitignored",
+            "excerpt": ".env would be committed"
+          },
+          {
+            "file": "planted/src/config.ts",
+            "line": 1,
+            "rule": "aws-access-key-id",
+            "excerpt": "AKIA…(20 chars)"
+          },
+          {
+            "file": "planted/src/config.ts",
+            "line": 2,
+            "rule": "heroku-endpoint",
+            "excerpt": "lab6…(25 chars)"
+          },
+          {
+            "file": "planted/src/config.ts",
+            "line": 1,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "AKIA…(20 chars)"
+          },
+          {
+            "file": "planted/src/config.ts",
+            "line": 1,
+            "rule": "hardcoded-secret-assignment",
+            "excerpt": "s3t-…(29 chars)"
+          }
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tool": "audit_wcag_buttons",
+      "dir": "planted",
+      "isError": true,
+      "text": "4 violation(s): planted/src/Bad.tsx:2 clickable-non-interactive-element; planted/src/Bad.tsx:4 button-without-accessible-name; planted/src/Bad.tsx:5 role-button-not-native; planted/src/Bad.tsx:6 toggle-without-aria-pressed",
+      "structuredContent": {
+        "scannedFiles": 1,
+        "violations": [
+          {
+            "file": "planted/src/Bad.tsx",
+            "line": 2,
+            "rule": "clickable-non-interactive-element",
+            "element": "<div className=\"post__option\" onClick={like}>Like</div>"
+          },
+          {
+            "file": "planted/src/Bad.tsx",
+            "line": 4,
+            "rule": "button-without-accessible-name",
+            "element": "<button type=\"button\"><ShareIcon /></button>"
+          },
+          {
+            "file": "planted/src/Bad.tsx",
+            "line": 5,
+            "rule": "role-button-not-native",
+            "element": "<span role=\"button\" tabIndex={0}>Verify</span>"
+          },
+          {
+            "file": "planted/src/Bad.tsx",
+            "line": 6,
+            "rule": "toggle-without-aria-pressed",
+            "element": "<button type=\"button\" onClick={() => setVerified(!verified)}>Verify</button>"
+          }
+        ],
+        "clean": false
+      }
+    },
+    {
+      "tool": "check_env_leaks",
+      "dir": "../../..",
+      "isError": true,
+      "text": "Scan failed: \"../../..\" is outside the audit root",
+      "structuredContent": null
+    }
+  ]
+}

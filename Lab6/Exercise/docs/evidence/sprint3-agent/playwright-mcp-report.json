@@ -1,0 +1,27 @@
+{
+  "url": "http://localhost:5173",
+  "toolsExposed": 25,
+  "toolsUsed": [
+    "browser_navigate",
+    "browser_wait_for",
+    "browser_snapshot"
+  ],
+  "report": {
+    "buttons": 19,
+    "unnamedButtons": [],
+    "images": 5,
+    "unnamedImages": [],
+    "pressedToggles": 0,
+    "headings": [
+      "#JusticeForHimassTanVuu — Social Evidence Feed",
+      "Incident stories",
+      "Submit evidence",
+      "Evidence feed",
+      "Evidence Moderator",
+      "Community Reviewer",
+      "S3T Moderator",
+      "Community Reviewer",
+      "S3T Moderator"
+    ]
+  }
+}

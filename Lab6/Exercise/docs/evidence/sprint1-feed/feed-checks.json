@@ -1,0 +1,23 @@
+{
+  "consoleErrorsOrWarnings": [],
+  "webVitalsDesktop": {
+    "lcpMs": 564,
+    "cls": 0
+  },
+  "websocketsOpened": 1,
+  "websocketUrls": [
+    "ws://localhost:6001/app/lab6-local-key?protocol=7&client=js&version=8.6.0&flash=false"
+  ],
+  "mobileHorizontalOverflowPx": 0,
+  "smallestInteractiveTargetPx": 44,
+  "liveDelta": {
+    "uploaderCopies": 1,
+    "observerCopies": 1,
+    "observerGetPostsRequests": 1
+  },
+  "authDialog": {
+    "invalid": "true",
+    "describedby": "_r_6_-error",
+    "labelFor": "Email"
+  }
+}

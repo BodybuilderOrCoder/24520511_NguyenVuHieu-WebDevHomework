@@ -1,0 +1,44 @@
+{
+  "network": [
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/api/v2/media/sign",
+      "status": 200,
+      "contentType": "application/json",
+      "bearer": true
+    },
+    {
+      "method": "PUT",
+      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/PNjcpszmZPWRN7RgWAO7xtTTo6yw/b3cac8f7-6bb5-4911-8d7c-a11d5761fe5c.png",
+      "status": 200,
+      "contentType": "image/png",
+      "bearer": false,
+      "signedQuery": {
+        "expires": "120",
+        "signedHeaders": "content-length;content-type;host"
+      }
+    },
+    {
+      "method": "POST",
+      "url": "http://localhost:3001/api/v2/posts",
+      "status": 201,
+      "contentType": "application/json",
+      "bearer": true
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/PNjcpszmZPWRN7RgWAO7xtTTo6yw/b3cac8f7-6bb5-4911-8d7c-a11d5761fe5c.png",
+      "status": 200,
+      "contentType": null,
+      "bearer": false
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:9000/lab6-evidence/avatars/PNjcpszmZPWRN7RgWAO7xtTTo6yw.png",
+      "status": 200,
+      "contentType": null,
+      "bearer": false
+    }
+  ],
+  "avatarContentType": "multipart/form-data; boundary=----WebKitFormBoundaryZz4ZLcxXVBtXPAJn"
+}

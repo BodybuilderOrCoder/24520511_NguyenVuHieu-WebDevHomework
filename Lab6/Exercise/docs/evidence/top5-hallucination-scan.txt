@@ -1,0 +1,16 @@
+# Slide 29 top-5 hallucination scan — 2026-12-11T08:48Z
+# scope: apps/ packages/ tests/ scripts/ (excluding node_modules, dist); comments in eslint.config.js / AGENTS.md name the banned APIs on purpose
+pattern: gridfs-stream|multer-gridfs-storage|GridFSBucket -> 0 match(es)
+pattern: server\.tool\(|SSEServerTransport|@modelcontextprotocol/sdk -> 0 match(es)
+pattern: maxSteps -> 0 match(es)
+pattern: ReactDOM\.render|from ['"]form-data['"]|firebase/compat|firebase\.auth\(\) -> 3 match(es)
+   apps/web/src/lib/firebase.ts:2:// (`firebase.initializeApp`, `firebase.auth()`). All values are public VITE_* config, not secrets.
+   apps/web/src/main.tsx:7:// Ex 0.1 — React 19 root API. `ReactDOM.render` was removed in React 19 and is lint-banned.
+   apps/web/src/__tests__/main.test.tsx:12:  it('mounts with createRoot inside StrictMode and never uses ReactDOM.render', async () => {
+pattern: json: async \(\) => \[\] -> 0 match(es)
+pattern: herokuapp\.com -> 0 match(es)
+fetch mocks in tests all carry ok/status:
+   apps/web/src/__tests__/api.test.ts:2:import { jsonResponse, makePost } from './fixtures';
+   apps/web/src/__tests__/api.test.ts:13:    fetchMock.mockResolvedValue(jsonResponse({ error: 'Missing token' }, 401));
+   apps/web/src/__tests__/api.test.ts:18:    fetchMock.mockResolvedValue({ ok: false, status: 500, json: async () => Promise.reject(new SyntaxError('x')) } as unknown as Response);
+   apps/web/src/__tests__/api.test.ts:23:    fetchMock.mockResolvedValue(jsonResponse([makePost(1), { _id: 'x', mediaUrl: 'javascript:alert(1)' }, makePost(2)]));
