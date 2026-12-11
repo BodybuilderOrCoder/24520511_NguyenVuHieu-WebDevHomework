@@ -14,7 +14,7 @@ let app;
 beforeAll(async () => {
   mongo = await MongoMemoryServer.create();
   await connectDb(mongo.getUri());
-  app = createApp({ clientOrigin: 'http://localhost:5173' });
+  app = createApp({ clientOrigin: 'http://localhost:5173', voterSecret: 'test-voter-secret' });
 });
 
 afterAll(async () => {
@@ -51,10 +51,10 @@ describe('EvidenceReel schema', () => {
 describe('GET /api/v2/reels', () => {
   it('returns the seeded clips with string _id and numeric counters', async () => {
     const res = await request(app).get('/api/v2/reels').expect(200);
-    expect(res.body.length).toBeGreaterThanOrEqual(12);
-    expect(typeof res.body[0]._id).toBe('string');
-    expect(res.body[0]).toMatchObject({ fps: expect.any(Number), endorsements: expect.any(Number) });
-    expect(res.body[0]).not.toHaveProperty('__v');
+    expect(res.body.items.length).toBeGreaterThanOrEqual(12);
+    expect(typeof res.body.items[0]._id).toBe('string');
+    expect(res.body.items[0]).toMatchObject({ fps: expect.any(Number), endorsements: expect.any(Number) });
+    expect(res.body.items[0]).not.toHaveProperty('__v');
   });
 
   it('allows only the configured client origin (CORS)', async () => {
@@ -63,31 +63,10 @@ describe('GET /api/v2/reels', () => {
   });
 });
 
-describe('PATCH /api/v2/reels/:id/endorse', () => {
-  it('increments by exactly 1 and returns the updated document', async () => {
-    const reel = await EvidenceReel.findOne().lean();
-    const res = await request(app).patch(`/api/v2/reels/${reel._id}/endorse`).expect(200);
-    expect(res.body.endorsements).toBe(reel.endorsements + 1);
-  });
-
-  it('400 for an invalid ObjectId, 404 for a missing reel', async () => {
-    await request(app).patch('/api/v2/reels/not-an-id/endorse').expect(400, { error: 'Invalid reel id' });
-    await request(app).patch(`/api/v2/reels/${new mongoose.Types.ObjectId()}/endorse`).expect(404, { error: 'Reel not found' });
-  });
-
-  it('50 simultaneous endorsements increase the counter by exactly 50 (atomic $inc)', async () => {
-    const reel = await EvidenceReel.findOne().lean();
-    const results = await Promise.all(
-      Array.from({ length: 50 }, () => request(app).patch(`/api/v2/reels/${reel._id}/endorse`)),
-    );
-    expect(results.every((r) => r.status === 200)).toBe(true);
-    const after = await EvidenceReel.findById(reel._id).lean();
-    expect(after.endorsements).toBe(reel.endorsements + 50);
-  });
-});
+// Signing / endorsing moved behind the token guard and into a transaction: see hw1.test.js.
 
 describe('source hygiene (top-5 hallucination patterns)', () => {
-  const files = ['app.js', 'db.js', 'seed.js', ...readdirSync(resolve('routes')).map((f) => `routes/${f}`)];
+  const files = ['app.js', 'db.js', 'seed.js', ...['routes', 'services', 'lib'].flatMap((dir) => readdirSync(resolve(dir)).map((f) => `${dir}/${f}`))];
   const src = files.map((f) => readFileSync(resolve(f), 'utf8')).join('\n');
 
   it('no Mongoose callbacks or removed connection flags', () => {

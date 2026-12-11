@@ -30,7 +30,7 @@ beforeAll(async () => {
   // Change Streams only work on a replica set.
   replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
   await connectDb(replSet.getUri());
-  app = createApp({ clientOrigin: 'http://localhost:5173', verifyIdToken });
+  app = createApp({ clientOrigin: 'http://localhost:5173', verifyIdToken, voterSecret: 'test-voter-secret' });
 });
 
 afterAll(async () => {

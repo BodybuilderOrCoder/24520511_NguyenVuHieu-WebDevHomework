@@ -1,0 +1,15 @@
+{
+  "$schema": "../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["oxc"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "no-unused-vars": "error",
+    "no-underscore-dangle": ["warn", { "allow": ["_id"] }],
+    // Express 4 rule. Express 5 forwards rejected async handlers to the error middleware; hw1.test.js
+    // proves it (HttpError 400/404 thrown inside async handlers reach the central handler).
+    "oxc/no-async-endpoint-handlers": "off"
+  }
+}
