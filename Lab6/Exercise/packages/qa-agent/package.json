@@ -1,0 +1,21 @@
+{
+  "name": "@lab6/qa-agent",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "agent": "node --env-file-if-exists=../../.env src/run.ts",
+    "playwright-mcp-audit": "node src/playwrightMcpAudit.ts",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node ../../scripts/vitest.mjs run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "ai": "^7.1.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.87",
+    "vitest": "^5.1.2"
+  }
+}

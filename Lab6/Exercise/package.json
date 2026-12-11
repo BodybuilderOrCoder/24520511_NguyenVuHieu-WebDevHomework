@@ -1,0 +1,36 @@
+{
+  "name": "lab6-exercise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lab 6 in-class exercises: media social feed, signed direct uploads, MCP v2 audit server and bounded QA agent",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/mcp-audit-server",
+    "packages/qa-agent"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev-stack.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tests/e2e",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "e2e": "playwright test",
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build && npm run e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
