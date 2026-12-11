@@ -82,7 +82,8 @@ if (import.meta.main) {
     return answer.trim().toLowerCase() === 'y';
   };
 
-  console.log(`QA agent · model: ${modelId ?? 'offline scripted model'} · stopWhen: isStepCount(${QA_STEP_LIMIT}) · applyPatch: user-approval`);
+  // `||`, not `??`: .env.example ships `QA_AGENT_MODEL=` (empty string) for the offline default.
+  console.log(`QA agent · model: ${modelId || 'offline scripted model'} · stopWhen: isStepCount(${QA_STEP_LIMIT}) · applyPatch: user-approval`);
   const result = await runQaAgent(modelId ? { model: modelId, decide } : { decide });
   console.log(`\nFinal ${path.join('.tmp', 'qa-demo', 'LegacyPostOption.tsx')}:\n${result.file}`);
   if (evidencePath) {
