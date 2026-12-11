@@ -416,3 +416,11 @@ button svg {
     max-width: 12rem;
   }
 }
+
+/* Four tabs do not fit one row on a phone with icon + label (≈ 82px each at 375px), so they form a 2×2 grid. */
+@media (max-width: 30rem) {
+  .tab-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
