@@ -21,6 +21,7 @@ Post-mortem format (Slide 18): **(1) prompt issued · (2) faulty AI output · (3
 | AI-08 | 1.6 / 2.x | Lint / type gate catches: effect `setState`, redundant `alt`, union cast | Low | ESLint `react-hooks` v7, `jsx-a11y`, `tsc` | `4fb3bf2`, `fbbafd4`, `1bd27df` (caught before commit) |
 | AI-09 | 3.3 / 4.5 | Wrong assumptions inside AI-written tests (Host header, jsdom FormData, `Buffer` body) | Low | Test failures, `tsc` gate | `17e4bb0`, `31e4756`, `39c654b` |
 | AI-10 | 7.7 · Process | Commit type `ci` is not in the project's allowed list | Low (rule) | Project-rules review | reworded to `bc8e68c` before push |
+| AI-11 | 5.3 · 7.6 | Docs claimed "repo and `dist` clean" without reading the evidence; the scanner had 12 findings (10 false positives) | **High** (integrity) | Reviewing the rendered report | `affb450`, `08b5672` + docs |
 
 ---
 
@@ -154,6 +155,21 @@ Copied from the Lab 5 server. The string form makes the `cors` package send `Acc
 
 `ci(ex3.1): …` — `project-rules.md` allows `feat | fix | docs | perf | refactor | test | chore`. Reworded to `chore(ex3.1): …` (`bc8e68c`) before anything was pushed.
 
+### AI-11 — "Clean" written into the docs before the evidence was read ⚠
+
+**(1) Prompt.** WBS 7.6: *"README, `AI_FAILURE_AUDIT.md`, report PDF reflect real behaviour"*, after `npm run evidence`.
+
+**(2) Faulty AI output.** The implementation log and WBS 5.3 stated: *"On the real repo: `check_env_leaks .` clean, `check_env_leaks apps/web/dist` clean"*. The JSON it was summarising said otherwise:
+
+```text
+check_env_leaks  .              isError=true   2  scripts/evidence.mjs:25, tests/e2e/helpers.ts:30
+check_env_leaks  apps/web/dist  isError=true  10  MISSING_PASSWORD:`missing-password`, tokenApiHost:`securetoken.googleapis.com`, …
+```
+
+**(3) Root cause.** Two failures stacked. (a) The summary was written from the *expected* result, not from the file — the same failure as AI-02, one level up. It was caught only when the generated PDF was opened and the table contradicted the prose. (b) The scanner's `hardcoded-secret-assignment` heuristic treated any `…password…: '<16+ chars>'` as a secret, so the Firebase SDK's error-code map and an API hostname in the bundle were reported; the two repo hits were real hardcoded (Auth-Emulator-only) test passwords.
+
+**(4) Fix.** Scanner: ALL_CAPS keys (enum / error-code maps) and hostname values are not credentials; a reviewable `mcp-audit-allow: <reason>` marker on the line above exempts a deliberate test credential (like `gitleaks:allow`). The two emulator passwords carry that marker. New fixtures prove a plain passphrase (`correct-horse-battery-staple`, no digits) is **still** reported while the identifier cases are not. Docs were rewritten from the re-captured JSON: repo 0 findings in 140 files, `dist` 0 in 4 files, planted 6 findings with `isError: true`.
+
 ## Part B — Defects in the provided code contracts (verified against the installed packages)
 
 The slide contracts are themselves AI-style drafts. Each item was checked against the real package versions in `package-lock.json` before deciding (decisions in `TASK_DECOMPOSITION.md` §11).
@@ -182,4 +198,4 @@ The slide contracts are themselves AI-style drafts. Each item was checked agains
 | 4 | `ReactDOM.render`, `form-data`, `firebase/compat`, `firebase.auth()` | 0 code matches (3 hits are comments / a test title naming the banned API) |
 | 5 | `fetch` mocks without `ok` / `status` | 0 — every mock goes through `jsonResponse()` or sets `ok` + `status`; 401/500 cascades and `AbortSignal` are tested |
 
-**Lesson of this lab:** every High item above (AI-01, AI-02) passed a casual read; they were caught only because a test or an evidence row was checked against what the requirement actually demanded. Gates (tsc, lint, Vitest, Playwright, Lighthouse) caught the rest.
+**Lesson of this lab:** every High item above (AI-01, AI-02, AI-11) passed a casual read; they were caught only because a test or an evidence row was checked against what the requirement actually demanded. Gates (tsc, lint, Vitest, Playwright, Lighthouse) caught the rest.

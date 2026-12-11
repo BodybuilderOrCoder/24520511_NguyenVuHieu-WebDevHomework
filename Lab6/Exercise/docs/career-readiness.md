@@ -16,7 +16,7 @@ check that ran (`docs/evidence/`).
 | Commoditized | Where this lab goes past it |
 |---|---|
 | Untyped CRUD endpoints | Zod at every boundary (`apps/api/src/schemas.ts`, `apps/web/src/types/*.ts`), magic-byte checks, identity only from the verified token |
-| "Vibe coding" (accepting plausible output) | `AI_FAILURE_AUDIT.md` — 10 real defects, two of them High, each caught by a test, gate or review rather than by reading |
+| "Vibe coding" (accepting plausible output) | `AI_FAILURE_AUDIT.md` — 11 real defects, three of them High, each caught by a test, gate or review rather than by reading |
 | Basic `useEffect` boilerplate | Effect-free derived state, `useEffectEvent` for socket callbacks, pure updaters (AI-06) |
 
 ## The six differentiators → evidence in this repo

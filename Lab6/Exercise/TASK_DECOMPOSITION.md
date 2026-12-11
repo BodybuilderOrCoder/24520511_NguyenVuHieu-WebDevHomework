@@ -124,7 +124,7 @@
 | 3.8 | Approval proven | `applyPatch` call → `tool-approval-request`, file unchanged; denied → unchanged; approved → patched (tests) — `agent.test.ts` + `run.test.ts` through the real MCP server | [x] |
 | 3.9 | CLI run | `npm run agent` (offline scripted model, or a real model via env) prints the transcript and asks a human y/N before patching — `qa-agent-denied.log` / `qa-agent-approved.log` (offline scripted model) | [x] |
 | 3.10 | Playwright MCP snapshot | `@playwright/mcp` driven over MCP: `browser_navigate` + `browser_snapshot` on the Sprint 1 feed; snapshot saved; 0 unnamed buttons — `playwright-mcp-report.json`: 19 buttons, 5 images, 0 unnamed | [x] |
-| 3.11 | DevTools MCP (awareness) | LCP/INP/CLS + console errors captured with `chrome-devtools-mcp` / Lighthouse and saved — Lighthouse from the chrome-devtools-mcp bundle (100/100/100/100, CLS 0) + in-page LCP 564 ms; the DevTools MCP *server* and INP traces were not driven | [!] |
+| 3.11 | DevTools MCP (awareness) | LCP/INP/CLS + console errors captured with `chrome-devtools-mcp` / Lighthouse and saved — Lighthouse from the chrome-devtools-mcp bundle (100/100/100/100, CLS 0) + in-page LCP ≈ 0.5 s (`summary.json`); the DevTools MCP *server* and INP traces were not driven | [!] |
 
 ## 6. WBS — Part 3: Agent Ops, CI & Career
 
@@ -152,7 +152,7 @@
 |---|---|---|---|---|
 | 5.1 | Sprint 1 (40–75m) | #JusticeForHimassTanVuu Social Evidence Feed: `<StoriesStrip/>`, `<EvidenceUploadForm/>`, `<PostStream/>`, typed `PostProps` / `StoryProps` | Like/Verify/Share = `<button>` + `aria-pressed` / `aria-label`; `usePusherDelta` prepends with `_id` dedupe; 0 console warnings, 0 key errors — E2E + `feed-checks.json`: 0 console warnings, 1 WebSocket, live delta 1 copy per tab | [x] |
 | 5.2 | Sprint 2 (75–120m) | `POST /api/v2/media/sign` (Bearer + Zod) · `ImageUpload` with progress bar (XHR PUT) · `POST /api/v2/posts` | > 5 MB / bad MIME → 400; no token → 401; 0 storage secrets in `dist/` — `api-guards.json` 11/11; `upload-network.json` (sign 200 → PUT 200 → POST 201) | [x] |
-| 5.3 | Sprint 3 (120–155m) | MCP server with `check_env_leaks` + `audit_wcag_buttons`; `AGENTS.md`; Playwright MCP snapshot of the Sprint 1 feed | Planted secret / unlabelled button detected with `isError: true`; `structuredContent` on every result; local CI green — `mcp-tool-results.json`: repo clean, planted secret / unlabelled button → `isError: true` | [x] |
+| 5.3 | Sprint 3 (120–155m) | MCP server with `check_env_leaks` + `audit_wcag_buttons`; `AGENTS.md`; Playwright MCP snapshot of the Sprint 1 feed | Planted secret / unlabelled button detected with `isError: true`; `structuredContent` on every result; local CI green — `mcp-tool-results.json`: repo and `dist` 0 findings (after AI-11), planted secret / unlabelled button → `isError: true` | [x] |
 
 ## 8. WBS — Live Defense & AI Failure Audit (Block 5)
 
@@ -162,7 +162,7 @@
 | 6.2 | Phase 2 — bounded AI debugging | Rehearsed on injected faults: delta race (Challenge B), broken MCP schema (Challenge C) — fault table in `docs/live-defense.md` | [ ] |
 | 6.3 | Phase 3 — ownership | Can defend commit history, type choices, teardown and guards — talking points in `docs/live-defense.md` | [ ] |
 | 6.4 | Challenge A–D rehearsal | Each challenge has a matching test / code pointer — challenge → test map in `docs/live-defense.md` | [ ] |
-| 6.5 | `AI_FAILURE_AUDIT.md` | Real defects only: prompt, faulty output, root cause, verified fix + commit — 10 real entries + slide-contract review | [x] |
+| 6.5 | `AI_FAILURE_AUDIT.md` | Real defects only: prompt, faulty output, root cause, verified fix + commit — 11 real entries + slide-contract review | [x] |
 | 6.6 | Top-5 hallucination scan (Slide 29) | GridFS, MCP v1 drift, unbounded agent, `ReactDOM.render` / `form-data`, loose fetch mocks — each searched for in the code — `docs/evidence/top5-hallucination-scan.txt` | [x] |
 
 ## 9. Integration, quality gates and delivery WBS
@@ -255,7 +255,7 @@ All numbers below come from `docs/evidence/` and `docs/evidence/ci/local-ci.log`
 
 ### Part 0 / Sprint 1
 - 44 web unit tests (8 files). E2E: 0 console errors/warnings, exactly 1 WebSocket, `/posts` fetched once per page; live post appears once in both tabs (`feed-checks.json`).
-- Lighthouse (local, unthrottled): desktop and mobile 100 / 100 / 100 / 100, CLS 0; in-page LCP 564 ms. Found and fixed on the way: 1021 px overflow at 375 px (AI-04), CLS 0.193 (AI-05).
+- Lighthouse (local, unthrottled): desktop and mobile 100 / 100 / 100 / 100, CLS 0; in-page LCP ≈ 0.5 s (`summary.json`). Found and fixed on the way: 1021 px overflow at 375 px (AI-04), CLS 0.193 (AI-05).
 
 ### Part 1 / Sprint 2
 - 35 API tests (4 files) on an in-memory replica set + SigV4-verifying object store.
@@ -263,7 +263,7 @@ All numbers below come from `docs/evidence/` and `docs/evidence/ci/local-ci.log`
 - Bundle leak check: 0 findings in `dist/` (negative test: a planted secret value fails the build).
 
 ### Part 2–3 / Sprint 3
-- MCP server: 15 tests (tools, stdio purity, Streamable HTTP 403). On the real repo: `check_env_leaks .` clean, `check_env_leaks apps/web/dist` clean, `audit_wcag_buttons apps/web/src` clean; on planted defects both tools return `isError: true` with `structuredContent` (`mcp-tool-results.json`).
+- MCP server: 15 tests (tools, stdio purity, Streamable HTTP 403). Re-captured after AI-11: `check_env_leaks .` 0 findings in 140 files, `check_env_leaks apps/web/dist` 0 in 4 files, `audit_wcag_buttons apps/web/src` 0 in 11 components; planted defects → 6 leak findings and 4 WCAG violations, both `isError: true` with `structuredContent` (`mcp-tool-results.json`). The first capture reported 2 + 10 findings (AI-11).
 - QA agent: 9 tests; exactly 15 steps for a runaway model; `applyPatch` pauses for approval, denied → file unchanged, approved → whole element rewritten (AI-01, AI-03 fixed).
 - Playwright MCP `browser_snapshot` of the live feed: 19 buttons, 5 images, 0 unnamed.
 - Local CI: typecheck → lint → 103 Vitest tests → build + leak check → 13 Playwright tests, exit 0.
