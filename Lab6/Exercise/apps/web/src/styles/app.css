@@ -75,6 +75,12 @@ img {
   max-width: 1200px;
   margin-inline: auto;
 }
+.layout > *,
+.layout__columns > * {
+  /* Grid items default to min-width: auto, so the horizontally scrolling stories strip would widen the
+     whole page to the sum of its columns (1021 px overflow at 375 px, caught by the e2e test). */
+  min-width: 0;
+}
 .layout__columns {
   display: grid;
   gap: var(--space-6);
