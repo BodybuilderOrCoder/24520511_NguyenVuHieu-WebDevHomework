@@ -43,10 +43,14 @@ export async function startStack({ web = 'dev' } = {}) {
   const procs = [
     start('auth-emulator', `${FIREBASE} emulators:start --only auth --project demo-lab6`, exerciseDir, 'All emulators ready'),
     start('api', 'node --env-file-if-exists=../../.env scripts/dev-memory.ts', path.join(exerciseDir, 'apps/api'), 'API listening', apiEnv),
-    start('web', web === 'preview' ? 'npx vite preview' : 'npx vite', path.join(exerciseDir, 'apps/web'), '5173'),
   ];
   try {
     await Promise.all(procs.map((p) => p.ready));
+    // The web server starts last, so "web answers on :5173" implies the whole stack is ready
+    // (Playwright's webServer only waits for one URL).
+    const webProc = start('web', web === 'preview' ? 'npx vite preview' : 'npx vite', path.join(exerciseDir, 'apps/web'), '5173');
+    procs.push(webProc);
+    await webProc.ready;
   } catch (err) {
     procs.forEach((p) => kill(p.child));
     throw err;
