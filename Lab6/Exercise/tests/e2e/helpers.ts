@@ -27,6 +27,7 @@ export function pngBuffer(width = 64, height = 40, rgb: [number, number, number]
 /** Creates an email/password user in the Auth Emulator over REST and returns its ID token. */
 export async function emulatorUser(displayName = 'E2E Bot') {
   const email = `e2e-${Date.now()}-${Math.round(Math.random() * 1e6)}@uit.test`;
+  // mcp-audit-allow: Firebase Auth Emulator test account, never a real credential
   const password = 'correct-horse-battery';
   const signUp = await fetch(`${EMULATOR}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-api-key`, {
     method: 'POST',

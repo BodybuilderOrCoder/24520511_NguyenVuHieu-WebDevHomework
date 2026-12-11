@@ -1,3 +1,4 @@
+/* global window, document -- callbacks passed to page.evaluate / addInitScript run in the browser */
 // `npm run evidence` — captures every artefact used in the evidence report from the REAL offline stack
 // (built bundle). Run `npm run build` first. Nothing here is typed in by hand: each JSON is measured.
 import { spawnSync } from 'node:child_process';
@@ -21,6 +22,7 @@ async function emulatorUser(displayName) {
   const res = await fetch(`${URLS.emulator}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo-api-key`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    // mcp-audit-allow: Firebase Auth Emulator test account, never a real credential
     body: JSON.stringify({ email, password: 'correct-horse-battery', displayName, returnSecureToken: true }),
   });
   return (await res.json()).idToken;
@@ -50,9 +52,20 @@ try {
   desktop.on('console', (m) => ['error', 'warning'].includes(m.type()) && consoleMessages.push(`${m.type()}: ${m.text()}`));
   const sockets = [];
   desktop.on('websocket', (ws) => sockets.push(ws.url()));
+  // Field-style Core Web Vitals from the page itself (Lighthouse in this harness does not report LCP).
+  await desktop.addInitScript(() => {
+    window.__vitals = { lcp: 0, cls: 0 };
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) window.__vitals.lcp = Math.round(e.startTime);
+    }).observe({ type: 'largest-contentful-paint', buffered: true });
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries()) if (!e.hadRecentInput) window.__vitals.cls += e.value;
+    }).observe({ type: 'layout-shift', buffered: true });
+  });
   await desktop.goto(URLS.web);
   await desktop.getByRole('region', { name: 'Evidence feed' }).getByRole('article').first().waitFor();
-  await sleep(800);
+  await sleep(1500);
+  const vitals = await desktop.evaluate(() => ({ lcpMs: window.__vitals.lcp, cls: Number(window.__vitals.cls.toFixed(3)) }));
   await desktop.screenshot({ path: file(dirs.feed, 'feed-desktop-1440px.png'), fullPage: true });
 
   const like = desktop.getByRole('button', { name: /^Like evidence from/ }).first();
@@ -130,6 +143,7 @@ try {
   json(dirs.upload, 'upload-network.json', { network, avatarContentType });
   json(dirs.feed, 'feed-checks.json', {
     consoleErrorsOrWarnings: consoleMessages,
+    webVitalsDesktop: vitals,
     websocketsOpened: sockets.length,
     websocketUrls: sockets,
     mobileHorizontalOverflowPx: overflow,
@@ -241,7 +255,7 @@ try {
           accessibility: score('accessibility'),
           bestPractices: score('best-practices'),
           seo: score('seo'),
-          lcpMs: Math.round(lhr.audits['largest-contentful-paint']?.numericValue ?? 0),
+          lcpMs: lhr.audits['largest-contentful-paint']?.numericValue ? Math.round(lhr.audits['largest-contentful-paint'].numericValue) : null,
           cls: Number((lhr.audits['cumulative-layout-shift']?.numericValue ?? 0).toFixed(3)),
           tbtMs: Math.round(lhr.audits['total-blocking-time']?.numericValue ?? 0),
           failedAudits: Object.values(lhr.audits).filter((a) => a.score === 0).map((a) => a.id),
@@ -264,6 +278,7 @@ try {
   } else {
     summary.lighthouse = 'not run: chrome-devtools-mcp bundle not found (set PUPPETEER_BUNDLE)';
   }
+  summary.webVitalsDesktop = vitals;
   summary.guardsPassed = guards.filter((g) => g.pass).length;
   summary.guardsTotal = guards.length;
   summary.snapshot = snap.report;
