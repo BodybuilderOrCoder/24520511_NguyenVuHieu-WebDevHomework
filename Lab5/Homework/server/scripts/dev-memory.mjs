@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { MongoMemoryReplSet } from 'mongodb-memory-server';
 import mongoose from 'mongoose';
 import { connectDb } from '../db.js';
-import { seedReels } from '../seed.js';
+import { seedAll } from '../seed.js';
 
 const replSet = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
-const uri = replSet.getUri('lab5');
+const uri = replSet.getUri('lab5hw');
 await connectDb(uri);
-console.log(`In-memory replica set at ${uri} — seeded ${await seedReels()} reels`);
+console.log(`In-memory replica set at ${uri} — seeded ${await seedAll()} reels`);
 await mongoose.disconnect();
 
 const serverPath = fileURLToPath(new URL('../server.js', import.meta.url));

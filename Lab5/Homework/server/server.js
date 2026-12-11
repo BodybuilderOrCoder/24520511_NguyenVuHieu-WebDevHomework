@@ -1,18 +1,20 @@
 import mongoose from 'mongoose';
 import { createApp } from './app.js';
+import { loadConfig } from './config.js';
 import { connectDb } from './db.js';
 import { createBroadcaster } from './realtime/broadcaster.js';
 import { startMessageStream } from './realtime/changeStream.js';
 
-const port = Number(process.env.PORT || 3001);
+const config = loadConfig(); // exits with a clear message when MONGODB_URI / VOTER_HASH_SECRET are missing
 
-await connectDb();
+await connectDb(config.mongoUri);
 const broadcaster = await createBroadcaster();
 const stream = startMessageStream(broadcaster);
-const app = createApp({ stats: broadcaster.stats });
+const app = createApp({ ...config, stats: broadcaster.stats });
 
-const server = app.listen(port, () => {
-  console.log(`API listening on http://localhost:${port} · realtime: ${broadcaster.mode}`);
+const server = app.listen(config.port, () => {
+  const client = config.staticDir ? ' · serving client/dist' : '';
+  console.log(`API listening on http://localhost:${config.port} · realtime: ${broadcaster.mode}${client}`);
 });
 
 async function shutdown() {
