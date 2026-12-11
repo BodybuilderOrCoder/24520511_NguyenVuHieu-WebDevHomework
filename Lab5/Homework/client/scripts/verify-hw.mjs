@@ -342,7 +342,13 @@ try {
   for (const tab of ['evidence', 'reels', 'case', 'chat']) {
     await mobile.goto(`${APP}/?tab=${tab}`, { waitUntil: 'networkidle0' });
     await sleep(400);
-    overflow[tab] = await mobile.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    overflow[tab] = await mobile.evaluate(() => ({
+      page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      // Content wider than its own control (clipped label or icon) does not widen the page, so check it too.
+      clippedControls: [...document.querySelectorAll('button, select, .auth-bar')]
+        .filter((el) => el.offsetParent !== null && el.scrollWidth > el.clientWidth + 1)
+        .map((el) => (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 24)),
+    }));
     targets[tab] = await mobile.evaluate(() =>
       [...document.querySelectorAll('button, select, input, textarea, a[href]')]
         .filter((el) => el.offsetParent !== null && !el.classList.contains('skip-link'))
@@ -354,7 +360,7 @@ try {
     );
   }
   check('H3-5', '375px: every visible control on all 4 tabs is ≥ 44×44 px (WCAG 2.2 target size)', Object.values(targets).every((list) => list.length === 0), { tooSmall: targets });
-  check('H3-6', '375px: zero horizontal overflow on all 4 tabs', Object.values(overflow).every((v) => v <= 0), overflow);
+  check('H3-6', '375px: zero horizontal overflow on all 4 tabs and no control whose label/icon is clipped', Object.values(overflow).every((v) => v.page <= 0 && v.clippedControls.length === 0), overflow);
 
   const contrast = await page.evaluate(() => {
     const rgb = (c) => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
