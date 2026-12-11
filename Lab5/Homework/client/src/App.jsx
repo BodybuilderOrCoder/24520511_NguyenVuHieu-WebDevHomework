@@ -1,5 +1,6 @@
 import { ChartNoAxesColumn, Clapperboard, MessagesSquare } from 'lucide-react';
 import { ConsentDialog } from './agent/ConsentDialog.jsx';
+import { AuthBar } from './components/AuthBar.jsx';
 import { ChatWorkspace } from './components/ChatWorkspace.jsx';
 import { EvidenceGrid } from './components/EvidenceGrid.jsx';
 import { ReelsFeed } from './components/ReelsFeed.jsx';
@@ -7,6 +8,7 @@ import { ThemeToggle } from './components/ThemeToggle.jsx';
 import { useAppDispatch, useAppState } from './context/appContexts.js';
 import { useEvidenceFeed } from './hooks/useEvidenceFeed.js';
 import { useEvidenceMcp } from './hooks/useEvidenceMcp.js';
+import { useMySignatures } from './hooks/useMySignatures.js';
 import { useWebMcpChatTools } from './hooks/useWebMcpChatTools.js';
 
 const TAB_LIST = [
@@ -19,6 +21,7 @@ export default function App() {
   const { theme, activeTab } = useAppState();
   const dispatch = useAppDispatch();
   const { loading, error, retry } = useEvidenceFeed();
+  useMySignatures();
   // Agent tools stay registered on every tab (Ex 3.1 / 3.2); they are removed when App unmounts.
   useEvidenceMcp();
   useWebMcpChatTools();
@@ -43,6 +46,7 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <AuthBar />
         <ThemeToggle theme={theme} />
       </header>
 
@@ -62,7 +66,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        <p>UIT S3T Lab 5 exercise · sample telemetry for a classroom case study, not real match data.</p>
+        <p>UIT S3T Lab 5 homework · all clips, telemetry and ban timelines are sample data for a classroom case study, not real match or KRAFTON records.</p>
       </footer>
       <ConsentDialog />
     </>

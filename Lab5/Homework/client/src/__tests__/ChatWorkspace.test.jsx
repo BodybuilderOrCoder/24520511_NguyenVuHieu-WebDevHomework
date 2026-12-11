@@ -1,6 +1,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppProvider } from '../context/AppProvider.jsx';
+import { AuthBar } from '../components/AuthBar.jsx';
 import { ChatWorkspace } from '../components/ChatWorkspace.jsx';
 
 const authMock = vi.hoisted(() => ({ user: null, listeners: new Set() }));
@@ -52,6 +53,7 @@ afterEach(() => vi.unstubAllGlobals());
 const mount = () =>
   render(
     <AppProvider>
+      <AuthBar />
       <ChatWorkspace />
     </AppProvider>,
   );
@@ -74,7 +76,7 @@ describe('ChatWorkspace (Sprint 3)', () => {
     expect(screen.getByText('agent-assisted')).toBeInTheDocument();
   });
 
-  it('signed out: composer is disabled and offers Google sign-in', async () => {
+  it('signed out: composer is disabled and the global auth bar offers Google sign-in', async () => {
     mount();
     expect(screen.getByRole('textbox', { name: 'Message' })).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));

@@ -1,37 +1,15 @@
-import { LogIn, LogOut, PanelLeft, Send } from 'lucide-react';
+import { PanelLeft, Send } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useAppDispatch, useAppState } from '../context/appContexts.js';
 import { useAuthUser } from '../hooks/useAuthUser.js';
 import { useRealtimeRoom } from '../hooks/useRealtimeRoom.js';
 import { useRoomHistory } from '../hooks/useRoomHistory.js';
 import { postMessage } from '../lib/api.js';
-import { currentIdToken, signInWithGoogle, signOutUser } from '../lib/firebase.js';
+import { currentIdToken } from '../lib/firebase.js';
 import { ROOMS } from '../state/appReducer.js';
 
 const MAX = 500;
 const timeFormat = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit' });
-
-function AuthBar() {
-  const { status, user } = useAuthUser();
-  if (status === 'loading') return <p className="auth-bar">Checking sign-in…</p>;
-  if (status === 'signed-out') {
-    return (
-      <p className="auth-bar">
-        <button type="button" onClick={() => signInWithGoogle().catch(() => {})}>
-          <LogIn aria-hidden="true" size={18} /> Sign in with Google
-        </button>
-      </p>
-    );
-  }
-  return (
-    <p className="auth-bar">
-      <span>Signed in as {user.displayName || user.email}</span>
-      <button type="button" onClick={() => signOutUser()}>
-        <LogOut aria-hidden="true" size={18} /> Sign out
-      </button>
-    </p>
-  );
-}
 
 function Composer({ roomId, signedIn }) {
   const id = useId();
@@ -65,7 +43,7 @@ function Composer({ roomId, signedIn }) {
         onChange={(e) => setText(e.target.value)}
       />
       <p id={`${id}-hint`} className="composer-hint">
-        {signedIn ? `${text.length}/${MAX} characters` : 'Sign in with Google to post.'}
+        {signedIn ? `${text.length}/${MAX} characters` : 'Sign in with Google (top of the page) to post.'}
       </p>
       <button type="submit" className="chat-send-btn" disabled={!signedIn || send.pending}>
         <Send aria-hidden="true" size={18} /> Send
@@ -109,7 +87,6 @@ export function ChatWorkspace() {
           <PanelLeft aria-hidden="true" size={18} /> Rooms
         </button>
         <h2 id="chat-heading">{room.label}</h2>
-        <AuthBar />
       </header>
 
       <div className="chat-layout">
