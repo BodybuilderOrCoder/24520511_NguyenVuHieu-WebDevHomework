@@ -9,7 +9,7 @@
     },
     {
       "method": "PUT",
-      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/PNjcpszmZPWRN7RgWAO7xtTTo6yw/b3cac8f7-6bb5-4911-8d7c-a11d5761fe5c.png",
+      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/VpcaZPtQSDTMItHZ9KnvaMJFBcpC/4968dc8e-d18e-4557-8245-dda839105a84.png",
       "status": 200,
       "contentType": "image/png",
       "bearer": false,
@@ -27,18 +27,18 @@
     },
     {
       "method": "GET",
-      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/PNjcpszmZPWRN7RgWAO7xtTTo6yw/b3cac8f7-6bb5-4911-8d7c-a11d5761fe5c.png",
+      "url": "http://127.0.0.1:9000/lab6-evidence/evidence/VpcaZPtQSDTMItHZ9KnvaMJFBcpC/4968dc8e-d18e-4557-8245-dda839105a84.png",
       "status": 200,
       "contentType": null,
       "bearer": false
     },
     {
       "method": "GET",
-      "url": "http://127.0.0.1:9000/lab6-evidence/avatars/PNjcpszmZPWRN7RgWAO7xtTTo6yw.png",
+      "url": "http://127.0.0.1:9000/lab6-evidence/avatars/VpcaZPtQSDTMItHZ9KnvaMJFBcpC.png",
       "status": 200,
       "contentType": null,
       "bearer": false
     }
   ],
-  "avatarContentType": "multipart/form-data; boundary=----WebKitFormBoundaryZz4ZLcxXVBtXPAJn"
+  "avatarContentType": "multipart/form-data; boundary=----WebKitFormBoundary8nzvy2fvZlKDEHFa"
 }

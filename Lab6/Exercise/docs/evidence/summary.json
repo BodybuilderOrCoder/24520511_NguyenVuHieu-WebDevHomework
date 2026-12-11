@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:47:30.468Z",
+  "generatedAt": "2026-12-11T08:55:56.242Z",
   "lighthouse": [
     {
       "formFactor": "desktop",
@@ -23,7 +23,7 @@
     }
   ],
   "webVitalsDesktop": {
-    "lcpMs": 564,
+    "lcpMs": 532,
     "cls": 0
   },
   "guardsPassed": 11,

@@ -74,7 +74,7 @@
         },
         {
           "type": "tool-approval-request",
-          "approvalId": "aitxt-TsW4CnZ8HT4CgNT357kkrquj",
+          "approvalId": "aitxt-6arIPzgHZBshrjLZPWSGopYU",
           "toolCall": {
             "type": "tool-call",
             "toolCallId": "call-patch",
