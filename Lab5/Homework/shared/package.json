@@ -1,0 +1,23 @@
+{
+  "name": "@lab5hw/shared",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Validation, sanitisation and telemetry rules used by both the client and the API.",
+  "exports": {
+    "./appeal": "./appeal.js",
+    "./sanitize": "./sanitize.js",
+    "./telemetry": "./telemetry.js",
+    "./rooms": "./rooms.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0"
+  }
+}

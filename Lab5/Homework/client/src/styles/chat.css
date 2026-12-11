@@ -1,0 +1,232 @@
+/* Sprint 3 — chat workspace. A container query (not a viewport media query) switches the room list
+   between a side column and a collapsible drawer at 600px. */
+
+.chat-workspace-container {
+  container-type: inline-size;
+  container-name: chatWorkspace;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.chat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.chat-toolbar h2 {
+  font-size: clamp(1.1rem, 1rem + 0.6vw, 1.4rem);
+  margin-right: auto;
+}
+
+.auth-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+}
+
+.chat-layout {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.chat-drawer {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.chat-drawer button {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.drawer-toggle {
+  display: none;
+}
+
+@container chatWorkspace (max-width: 600px) {
+  .chat-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .drawer-toggle {
+    display: inline-flex;
+  }
+
+  .chat-drawer {
+    display: none;
+  }
+
+  .chat-drawer[data-open='true'] {
+    display: grid;
+  }
+}
+
+.chat-main {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.message-list {
+  list-style: none;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  height: clamp(16rem, 55dvh, 36rem);
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.message {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.message-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.message-meta strong {
+  color: var(--text);
+}
+
+.role-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0 var(--space-2);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+/* Bubble pair from Slide 32: #161F30 on #F8FAFC text ≈ 15.9:1 (dark); light theme ≈ 15:1. */
+.chat-bubble {
+  justify-self: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--bubble-bg);
+  color: var(--bubble-text);
+}
+
+:root,
+[data-theme='dark'] {
+  --bubble-bg: #161f30;
+  --bubble-text: #f8fafc;
+}
+
+[data-theme='light'] {
+  --bubble-bg: #e2e8f0;
+  --bubble-text: #0f172a;
+}
+
+.composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: end;
+}
+
+.composer label {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+
+.composer textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  min-height: var(--target);
+  resize: vertical;
+}
+
+.composer textarea:disabled {
+  opacity: 0.7;
+}
+
+.composer-hint {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.chat-send-btn,
+.drawer-toggle {
+  min-height: var(--target);
+  min-width: var(--target);
+}
+
+.chat-send-btn {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.composer-error {
+  grid-column: 1 / -1;
+  color: var(--danger);
+}
+
+/* ---------- Human-in-the-loop consent dialog (Ex 3.2) ---------- */
+.consent-dialog {
+  margin: auto;
+  width: min(32rem, calc(100% - 2rem));
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--focus);
+  border-radius: var(--radius);
+}
+
+.consent-dialog::backdrop {
+  background: rgb(2 6 23 / 0.7);
+}
+
+.consent-dialog h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.15rem;
+}
+
+.consent-text {
+  padding: var(--space-3);
+  border-left: 4px solid var(--focus);
+  background: var(--surface-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.consent-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.consent-actions .primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}

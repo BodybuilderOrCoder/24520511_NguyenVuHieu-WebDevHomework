@@ -1,0 +1,17 @@
+{
+  "name": "lab5-homework",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "test": "npm test -w shared -w server -w client",
+    "lint": "npm run lint -w client -w server -w shared",
+    "build": "npm run build -w client",
+    "start": "npm start -w server",
+    "verify": "npm run verify -w client",
+    "evidence": "npm run evidence -w client",
+    "report": "npm run report -w client"
+  },
+  "engines": { "node": ">=22.12" }
+}

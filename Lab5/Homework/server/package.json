@@ -1,0 +1,29 @@
+{
+  "name": "lab5-hw-server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env server.js",
+    "dev": "node --watch --env-file-if-exists=../.env server.js",
+    "dev:memory": "node --env-file-if-exists=../.env scripts/dev-memory.mjs",
+    "test": "node scripts/vitest.mjs run",
+    "lint": "oxlint"
+  },
+  "dependencies": {
+    "@lab5hw/shared": "*",
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "firebase-admin": "^14.5.1",
+    "helmet": "^9.0.0",
+    "mongoose": "^8.24.11",
+    "pusher": "^5.3.4",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.4.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}

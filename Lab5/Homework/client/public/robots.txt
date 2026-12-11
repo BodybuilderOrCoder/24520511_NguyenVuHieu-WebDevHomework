@@ -1,0 +1,17 @@
+# Lab 5 classroom project. Human-facing pages may be indexed; the API and agent tools are not for crawling.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# AI training crawlers: opt out of model training on this coursework.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+# Agent-readable summary of tools, endpoints and safety policy:
+# /llms.txt
