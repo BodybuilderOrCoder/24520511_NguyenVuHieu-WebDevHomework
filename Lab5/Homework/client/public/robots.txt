@@ -1,4 +1,4 @@
-# Lab 5 classroom project. Human-facing pages may be indexed; the API and agent tools are not for crawling.
+# Lab 5 homework (classroom project). Human-facing pages may be indexed; the API is not for crawling.
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -7,11 +7,17 @@ Disallow: /api/
 User-agent: GPTBot
 Disallow: /
 
+User-agent: ClaudeBot
+Disallow: /
+
 User-agent: Google-Extended
 Disallow: /
 
 User-agent: CCBot
 Disallow: /
 
-# Agent-readable summary of tools, endpoints and safety policy:
+User-agent: Applebot-Extended
+Disallow: /
+
+# Browser agents acting for a signed-in user should read the tool and safety directory first:
 # /llms.txt
