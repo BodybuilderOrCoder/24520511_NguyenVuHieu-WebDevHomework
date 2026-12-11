@@ -1,0 +1,338 @@
+{
+  "generatedAt": "2026-12-11T14:27:26.158Z",
+  "chrome": "Chrome/158.0.8127.108",
+  "readRateLimitForRun": 1000,
+  "checks": [
+    {
+      "id": "H1-1",
+      "name": "<search> toolbar is exposed as role=search \"Filter reels\" in Chrome; 14 of 14 reels",
+      "passed": true,
+      "countText": "14 of 14 reels"
+    },
+    {
+      "id": "H1-2",
+      "name": "player + zone filters are derived in render: same result as the API filter, zero extra requests",
+      "passed": true,
+      "rendered": 2,
+      "apiTotal": 2,
+      "extraRequests": 0
+    },
+    {
+      "id": "H1-3",
+      "name": "every reel shows a HUD badge and a regional variance vs its zone baseline",
+      "passed": true,
+      "first": {
+        "badge": "NOMINAL",
+        "variance": "+0.2° vs SEA baseline 14.0°"
+      },
+      "badges": [
+        "NOMINAL",
+        "MARGINAL"
+      ]
+    },
+    {
+      "id": "H1-4",
+      "name": "after rapid scrolling only the visible reel is playing",
+      "passed": true,
+      "playing": [
+        8
+      ],
+      "visible": 8
+    },
+    {
+      "id": "H1-5",
+      "name": "CLS on the reels feed ≤ 0.1 (toolbar + 9:16 cards)",
+      "passed": true,
+      "cls": 0
+    },
+    {
+      "id": "H1-6",
+      "name": "signed out → disabled; signed in → POST /signatures, counter +1, aria-pressed, still \"Signed\" after reload",
+      "passed": true,
+      "signedOut": "Sign in to sign (0)",
+      "before": 10,
+      "after": 11
+    },
+    {
+      "id": "H1-7",
+      "name": "50 parallel signs by 1 user → 1×201 + 49×409 (+1); by 50 users → +50 (transaction + unique index)",
+      "passed": true,
+      "reelId": "6b1c085093390678ee1511e3",
+      "oneUser": {
+        "requests": 50,
+        "created201": 1,
+        "conflict409": 49,
+        "before": 12,
+        "after": 13,
+        "durationMs": 177
+      },
+      "fiftyUsers": {
+        "requests": 50,
+        "created201": 50,
+        "before": 13,
+        "after": 63,
+        "durationMs": 953
+      }
+    },
+    {
+      "id": "H1-8",
+      "name": "every write route answers 401 to missing / forged Firebase tokens",
+      "passed": true,
+      "signMissing": 401,
+      "signForged": 401,
+      "appealMissing": 401,
+      "messageForged": 401
+    },
+    {
+      "id": "H2-1",
+      "name": "5 tools registered once each (3 readOnlyHint:true, 2 false), strict JSON Schemas",
+      "passed": true,
+      "tools": [
+        {
+          "name": "queryEvidenceTelemetry",
+          "readOnlyHint": true,
+          "required": [
+            "reelId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "compareBanTimeline",
+          "readOnlyHint": true,
+          "required": [
+            "reelId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "readRoomMessages",
+          "readOnlyHint": true,
+          "required": [
+            "roomId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "draftCommunityAppeal",
+          "readOnlyHint": false,
+          "required": [
+            "reelId",
+            "verifiedData"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "name": "sendSupportMessage",
+          "readOnlyHint": false,
+          "required": [
+            "roomId",
+            "message"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    {
+      "id": "H2-2",
+      "name": "queryEvidenceTelemetry returns the server summary; reel title only under \"untrusted\"",
+      "passed": true,
+      "summary": {
+        "sampleCount": 60,
+        "fpsMean": 59.96,
+        "fpsMin": 59.8,
+        "fpsStdDev": 0.07,
+        "stabilityPct": 100,
+        "recoilMeanDeg": 14.19,
+        "recoilMaxDeg": 14.6,
+        "desyncMaxMs": 1,
+        "frameDeltaP95Ms": 16.72,
+        "badge": "NOMINAL"
+      }
+    },
+    {
+      "id": "H2-3",
+      "name": "compareBanTimeline: first sample match → handcam-covers-flag with the sample at the flag",
+      "passed": true,
+      "verdict": "handcam-covers-flag",
+      "offsetMs": 4000,
+      "sampleAtFlag": {
+        "tMs": 4000,
+        "fps": 60,
+        "recoilDeg": 14.5,
+        "desyncMs": 0.2,
+        "badge": "NOMINAL"
+      }
+    },
+    {
+      "id": "H2-4",
+      "name": "readRoomMessages: chat text is sanitised, flagged and kept under \"untrusted\"",
+      "passed": true,
+      "data": {
+        "roomId": "appeal-hub",
+        "count": 1
+      },
+      "flags": [
+        "override",
+        "tool-call",
+        "link"
+      ]
+    },
+    {
+      "id": "H2-5",
+      "name": "draftCommunityAppeal rejects invalid input (unknown key) before any dialog or request",
+      "passed": true,
+      "error": "verifiedData: Unrecognized key: \"fpsMean\""
+    },
+    {
+      "id": "H2-6",
+      "name": "consent dialog shows the injection warning; Cancel → tool rejects and zero POST /appeals",
+      "passed": true,
+      "warnings": [
+        "Instruction-like text that tries to override earlier instructions."
+      ],
+      "cancelled": {
+        "ok": false,
+        "e": "Action canceled by user"
+      }
+    },
+    {
+      "id": "H2-7",
+      "name": "Approve → exactly 1 POST; draft listed as agent-drafted with a SERVER metrics snapshot and the stored flag",
+      "passed": true,
+      "staged": {
+        "staged": true,
+        "appealId": "6b1c085c1c0f0cc380cf0740",
+        "status": "draft",
+        "flags": [
+          "override"
+        ]
+      },
+      "row": "Agent: handcam covers the flagged spray agent-drafteddraft · 11 Dec 2026, 14:27:40 UTC · server snapshot 59.96 fps NOMINAL · handcam-covers-flag Flagged: override"
+    },
+    {
+      "id": "H2-8",
+      "name": "page-side limiter: read tools stop at 100 calls/minute; the blocked call sends no request",
+      "passed": true,
+      "ok": 97,
+      "error": "Rate limit: 100 read calls per minute — retry in 59 s",
+      "requestsSent": 97
+    },
+    {
+      "id": "H2-9",
+      "name": "human appeal form (same Zod schema) saves a draft that appears in My drafts",
+      "passed": true
+    },
+    {
+      "id": "H2-10",
+      "name": "/llms.txt lists all 5 tools, endpoints, rate limits and safety policy; /robots.txt served",
+      "passed": true
+    },
+    {
+      "id": "H2-11",
+      "name": "API read limiter is active on GET /api/* (policy header; 429 at 100/min proven by Supertest)",
+      "passed": true,
+      "ratelimit-policy": "\"1000-in-1min\"; q=1000; w=60; pk=:YmIwY2Q1MTM2YWU1:",
+      "ratelimit": "\"1000-in-1min\"; r=883; t=51"
+    },
+    {
+      "id": "H3-1",
+      "name": "20 messages via the UI → Change Stream push; 1 WebSocket in tab A; tab B gets all 20 live",
+      "passed": true,
+      "created": 1,
+      "active": 1,
+      "renderedA": 20,
+      "renderedB": 20
+    },
+    {
+      "id": "H3-2",
+      "name": "room switch closes the old socket and opens one new (1 active)",
+      "passed": true,
+      "created": 2,
+      "active": 1
+    },
+    {
+      "id": "H3-3",
+      "name": "50-message burst in ≤ 2 s: all rendered once, still 1 active WebSocket",
+      "passed": true,
+      "posted": 50,
+      "postedInMs": 90,
+      "rendered": 50,
+      "wsCreated": 2,
+      "wsActive": 1,
+      "relay": {
+        "mode": "local-relay",
+        "activeConnections": 1,
+        "totalConnections": 3,
+        "delivered": 90
+      }
+    },
+    {
+      "id": "H3-4",
+      "name": "@container drawer: ≤ 600px hidden behind an aria-expanded toggle; wide layout shows the room column",
+      "passed": true,
+      "closed": {
+        "expanded": "false",
+        "drawerVisible": false,
+        "toggleVisible": true
+      },
+      "opened": {
+        "expanded": "true",
+        "drawerVisible": true,
+        "toggleVisible": true
+      },
+      "desktopDrawer": {
+        "drawerVisible": true,
+        "toggleVisible": false
+      }
+    },
+    {
+      "id": "H3-5",
+      "name": "375px: every visible control on all 4 tabs is ≥ 44×44 px (WCAG 2.2 target size)",
+      "passed": true,
+      "tooSmall": {
+        "evidence": [],
+        "reels": [],
+        "case": [],
+        "chat": []
+      }
+    },
+    {
+      "id": "H3-6",
+      "name": "375px: no horizontal overflow, no clipped label/icon, no control cut off by a parent, on all 4 tabs",
+      "passed": true,
+      "evidence": {
+        "page": 0,
+        "clippedControls": [],
+        "cutByAncestor": []
+      },
+      "reels": {
+        "page": 0,
+        "clippedControls": [],
+        "cutByAncestor": []
+      },
+      "case": {
+        "page": 0,
+        "clippedControls": [],
+        "cutByAncestor": []
+      },
+      "chat": {
+        "page": 0,
+        "clippedControls": [],
+        "cutByAncestor": []
+      }
+    },
+    {
+      "id": "H3-7",
+      "name": "chat bubble text contrast ≥ 4.5:1",
+      "passed": true,
+      "bubble": 15.77
+    },
+    {
+      "id": "A-1",
+      "name": "Console: 0 errors and 0 warnings during the whole run",
+      "passed": true,
+      "console": []
+    }
+  ],
+  "console": []
+}

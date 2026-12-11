@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-11T14:19:55.650Z",
+  "mode": "production (API serves client/dist)",
+  "checks": [
+    {
+      "id": "P-0",
+      "name": "server exits with a clear error when VOTER_HASH_SECRET is missing",
+      "passed": true,
+      "exitCode": 1
+    },
+    {
+      "id": "P-1",
+      "name": "production bundle calls the API on its own origin (no localhost:3001) and holds no server secret",
+      "passed": true
+    },
+    {
+      "id": "P-2",
+      "name": "API serves index.html with CSP, COOP same-origin-allow-popups, nosniff; hashed assets immutable",
+      "passed": true,
+      "csp": "default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'none';img-src 'self' data:;object-src 'none';script-src 'self' https://apis.google.com;script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com ws://localhost:6001 http://127.0.0.1:9099;frame-src https://demo-lab5.firebaseapp.com http://127.0.0.1:9099;media-src 'self'",
+      "coop": "same-origin-allow-popups",
+      "nosniff": "nosniff",
+      "indexCache": "no-cache",
+      "assetCache": "public, max-age=31536000, immutable"
+    },
+    {
+      "id": "P-3",
+      "name": "SPA fallback for client routes, static llms.txt, JSON 404 for unknown API routes",
+      "passed": true
+    },
+    {
+      "id": "P-4",
+      "name": "Firebase signInWithPopup works under the CSP and COOP of the production server",
+      "passed": true,
+      "panelsRendered": 4
+    },
+    {
+      "id": "P-5",
+      "name": "same-origin POST + WebSocket push work in production mode",
+      "passed": true
+    },
+    {
+      "id": "P-6",
+      "name": "zero CSP violations and zero console errors/warnings across all 4 tabs",
+      "passed": true,
+      "cspViolations": [],
+      "console": []
+    }
+  ],
+  "console": [],
+  "cspViolations": []
+}

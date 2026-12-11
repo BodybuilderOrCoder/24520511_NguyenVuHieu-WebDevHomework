@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-11T14:29:42.730Z",
+  "summary": [
+    {
+      "tab": "shell-evidence",
+      "route": "/",
+      "desktop": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.001345583355222835,
+        "formFactor": "desktop",
+        "lcpMs": null,
+        "failedA11y": []
+      },
+      "mobile": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0,
+        "formFactor": "mobile",
+        "lcpMs": null,
+        "failedA11y": []
+      }
+    },
+    {
+      "tab": "hw1-reels",
+      "route": "/?tab=reels",
+      "desktop": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.002325282374573155,
+        "formFactor": "desktop",
+        "lcpMs": null,
+        "failedA11y": []
+      },
+      "mobile": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.0014137403748679476,
+        "formFactor": "mobile",
+        "lcpMs": null,
+        "failedA11y": []
+      }
+    },
+    {
+      "tab": "hw2-copilot",
+      "route": "/?tab=case",
+      "desktop": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.001345583355222835,
+        "formFactor": "desktop",
+        "lcpMs": null,
+        "failedA11y": []
+      },
+      "mobile": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.006406890618198807,
+        "formFactor": "mobile",
+        "lcpMs": null,
+        "failedA11y": []
+      }
+    },
+    {
+      "tab": "hw3-chat",
+      "route": "/?tab=chat",
+      "desktop": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0.001345583355222835,
+        "formFactor": "desktop",
+        "lcpMs": null,
+        "failedA11y": []
+      },
+      "mobile": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "cls": 0,
+        "formFactor": "mobile",
+        "lcpMs": null,
+        "failedA11y": []
+      }
+    }
+  ]
+}
