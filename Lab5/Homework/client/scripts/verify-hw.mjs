@@ -348,6 +348,19 @@ try {
       clippedControls: [...document.querySelectorAll('button, select, .auth-bar')]
         .filter((el) => el.offsetParent !== null && el.scrollWidth > el.clientWidth + 1)
         .map((el) => (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 24)),
+      // A control cut off sideways by an overflow:hidden/auto ancestor (e.g. a button sticking out of a reel card).
+      cutByAncestor: [...document.querySelectorAll('button, select, input, textarea, .reel-hud span')]
+        .filter((el) => el.offsetParent !== null)
+        .filter((el) => {
+          const r = el.getBoundingClientRect();
+          for (let a = el.parentElement; a; a = a.parentElement) {
+            if (getComputedStyle(a).overflowX === 'visible') continue;
+            const p = a.getBoundingClientRect();
+            if (r.left < p.left - 1 || r.right > p.right + 1) return true;
+          }
+          return r.left < -1 || r.right > window.innerWidth + 1;
+        })
+        .map((el) => (el.getAttribute('aria-label') || el.textContent).trim().slice(0, 24)),
     }));
     targets[tab] = await mobile.evaluate(() =>
       [...document.querySelectorAll('button, select, input, textarea, a[href]')]
@@ -360,7 +373,7 @@ try {
     );
   }
   check('H3-5', '375px: every visible control on all 4 tabs is ≥ 44×44 px (WCAG 2.2 target size)', Object.values(targets).every((list) => list.length === 0), { tooSmall: targets });
-  check('H3-6', '375px: zero horizontal overflow on all 4 tabs and no control whose label/icon is clipped', Object.values(overflow).every((v) => v.page <= 0 && v.clippedControls.length === 0), overflow);
+  check('H3-6', '375px: no horizontal overflow, no clipped label/icon, no control cut off by a parent, on all 4 tabs', Object.values(overflow).every((v) => v.page <= 0 && v.clippedControls.length === 0 && v.cutByAncestor.length === 0), overflow);
 
   const contrast = await page.evaluate(() => {
     const rgb = (c) => c.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
