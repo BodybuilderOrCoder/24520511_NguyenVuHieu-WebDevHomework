@@ -1,0 +1,60 @@
+# Lab 6 Exercise 3.1 — CI quality gates (Slide 15 / Slide 32 contract).
+# Lives at the repository root because GitHub only reads /.github/workflows (TASK_DECOMPOSITION Q8).
+name: Lab 6 Exercise CI
+
+on:
+  push:
+    paths: ['Lab6/Exercise/**', '.github/workflows/lab6-exercise-ci.yml']
+  pull_request:
+    paths: ['Lab6/Exercise/**', '.github/workflows/lab6-exercise-ci.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab6-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Lab6/Exercise
+    env:
+      CI: 'true'
+      PW_CHANNEL: '' # use Playwright's own Chromium on the runner
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: Lab6/Exercise/package-lock.json
+      - uses: actions/setup-java@v4 # Firebase Auth Emulator
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Local placeholder env (no secrets in CI)
+        run: cp .env.example .env
+      - run: npm ci
+      - name: 1. TypeScript strict check (tsc --noEmit)
+        run: npm run typecheck
+      - name: 2. ESLint (0 warnings)
+        run: npm run lint
+      - name: 3. Vitest unit and integration suites
+        run: npm test
+      - name: Build web bundle + leak check
+        run: npm run build
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: 4. Playwright E2E
+        run: npm run e2e
+      - name: Upload Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: Lab6/Exercise/playwright-report
+          retention-days: 7
