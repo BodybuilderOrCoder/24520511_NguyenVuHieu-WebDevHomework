@@ -1,0 +1,206 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Lab 6 Exercise — Evidence Report</title>
+<style>
+  @page { size: A4; margin: 16mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #0f172a; font-size: 10.5pt; margin: 0; }
+  code, pre { font-family: Consolas, monospace; font-size: 0.86em; }
+  pre { background: #0f172a; color: #e2e8f0; border-radius: 6px; padding: 8px 10px; white-space: pre-wrap; word-break: break-word; margin: 6px 0; }
+  .top { display: flex; justify-content: space-between; gap: 16px; border-bottom: 3px solid #0f172a; padding-bottom: 10px; }
+  h1 { font-size: 22pt; margin: 0 0 6px; line-height: 1.15; }
+  .meta { color: #475569; margin: 0; line-height: 1.45; }
+  .stats { align-self: start; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; text-align: right; white-space: nowrap; }
+  .intro { margin: 10px 0; line-height: 1.45; }
+  a { color: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
+  th { background: #0f172a; color: #fff; text-align: left; padding: 6px 7px; font-size: 9.5pt; }
+  td { border: 1px solid #cbd5e1; padding: 5px 7px; vertical-align: top; font-size: 9.5pt; }
+  .pill { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; border-radius: 8px; padding: 3px 8px; }
+  .ok { color: #166534; font-weight: 700; }
+  .bad { color: #b91c1c; font-weight: 700; }
+  .banner { display: flex; gap: 12px; align-items: flex-start; background: #0f172a; color: #fff; border-radius: 8px; padding: 12px 16px; margin: 14px 0 10px; break-inside: avoid; }
+  .banner h2 { margin: 0 0 4px; font-size: 14pt; }
+  .banner p { margin: 0; color: #cbd5e1; font-size: 9.5pt; }
+  .badge { background: #38bdf8; color: #0f172a; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+  .card { margin: 0 0 12px; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; padding: 10px; break-inside: avoid; }
+  .card figcaption { font-weight: 700; margin-bottom: 8px; }
+  .card img { width: 100%; display: block; border-radius: 4px; background: #0f172a; }
+  .card img.tall { max-height: 175mm; object-fit: contain; object-position: top; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; break-inside: avoid; }
+  .file { font-family: Consolas, monospace; font-size: 8.5pt; color: #475569; text-align: right; margin: 6px 0 0; }
+  h3 { font-size: 13pt; border-bottom: 2px solid #0f172a; padding-bottom: 4px; margin: 16px 0 6px; }
+  .page-break { break-before: page; }
+  .note { line-height: 1.45; }
+  .data { break-inside: avoid; }
+</style></head><body>
+
+<header class="top">
+  <div>
+    <h1>BÁO CÁO KẾT QUẢ THỰC HÀNH LAB 6<br>(EVIDENCE REPORT)</h1>
+    <p class="meta">Học phần: Phát triển ứng dụng Web — Exercise Lab 6: Media Social Architecture, AI Agents for Web Dev &amp; 2026 Career Readiness — Tổng hợp hình ảnh giao diện (Desktop, Mobile), Google Lighthouse, kiểm chứng upload ký trước (presigned), MCP server v2, ToolLoopAgent và CI gates<br>
+    Student name: Nguyễn Vũ Hiếu<br>Student ID: 24520511</p>
+  </div>
+  <p class="stats"><b>Tổng số sprint:</b> 03 (Sprint 1, 2, 3) + Agent Ops &amp; CI<br><b>Tổng số hình ảnh:</b> 8 ảnh minh chứng<br><b>Local CI:</b> 103 Vitest + 13 Playwright, exit 0</p>
+</header>
+
+<p class="intro">Em viết report dựa trên template của AI tạo ra cụ thể như này để dễ tracking và chèn hình ảnh kết quả vào cho từng mục của bài tập.<br>
+Link Github: <a href="https://github.com/BodybuilderOrCoder/24520511_NguyenVuHieu-WebDevHomework/tree/main/Lab6/Exercise">https://github.com/BodybuilderOrCoder/24520511_NguyenVuHieu-WebDevHomework/tree/main/Lab6/Exercise</a></p>
+
+<table>
+  <tr><th>Sprint</th><th>Chủ đề &amp; Kiến trúc cốt lõi</th><th>Kiểm chứng chính</th><th>Kết quả</th></tr>
+  <tr><td><b>Sprint 1</b></td><td>#JusticeForHimassTanVuu Social Evidence Feed — React 19 createRoot, TS strict + Zod, usePusherDelta (Ex 0.1, 0.2)</td><td>Lighthouse desktop / mobile</td><td><span class="pill">Perf 100 · A11y 100 · BP 100 · SEO 100</span><br><span class="pill">Perf 100 · A11y 100 · BP 100 · SEO 100</span></td></tr>
+  <tr><td><b>Sprint 2</b></td><td>Signed Direct Media Upload — Express 5 + Mongoose 8, presigned PUT R2/S3, Multer 2.5 (Ex 1.1, 1.2)</td><td>Bảng guard 401/400/403 trên stack thật</td><td><span class="pill">11/11 PASS</span></td></tr>
+  <tr><td><b>Sprint 3</b></td><td>Web-Dev Audit &amp; QA Agent — MCP server v2, ToolLoopAgent, Playwright MCP, AGENTS.md (Ex 2.1, 2.2, 3.1)</td><td>Lỗi cài sẵn → isError; snapshot a11y</td><td><span class="pill">0 button thiếu tên / 19</span></td></tr>
+</table>
+
+<section class="banner"><span class="badge">S1</span><div><h2>Sprint 1 — #JusticeForHimassTanVuu Social Evidence Feed (Ex 0.1, 0.2)</h2><p>createRoot(container).render(&lt;StrictMode&gt;), TypeScript strict + Zod v4 (PostSchema, StorySchema, auth schemas), Firebase v10+ modular qua Auth Emulator, onAuthStateChanged subscribe 1 lần; &lt;dialog&gt; native + useId; &lt;StoriesStrip/&gt;, &lt;EvidenceUploadForm/&gt;, &lt;PostStream/&gt;; Like/Verify/Share là &lt;button&gt; có aria-pressed/aria-label; usePusherDelta prepend + dedupe theo _id, teardown unbind_all/unsubscribe/disconnect</p></div></section>
+<figure class="card wide">
+    <figcaption>1. Giao diện Desktop (1440×900px) — feed seed + stories, 0 cảnh báo console, 1 WebSocket</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint1-feed/feed-desktop-1440px.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint1-feed/feed-desktop-1440px.png</p>
+  </figure>
+<div class="pair page-break">
+  <figure class="card">
+    <figcaption>2. Giao diện Mobile (375×812px) — tràn ngang 0px, target nhỏ nhất 44px</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint1-feed/feed-mobile-375px.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint1-feed/feed-mobile-375px.png</p>
+  </figure>
+  <figure class="card">
+    <figcaption>3. Google Lighthouse desktop (Perf 100, A11y 100, BP 100, SEO 100, CLS 0)</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint1-feed/lighthouse-desktop.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint1-feed/lighthouse-desktop.png</p>
+  </figure>
+</div>
+<div class="pair">
+  <figure class="card">
+    <figcaption>4. Post card sau khi bấm Like + Verify (aria-pressed="true", chữ không đổi)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint1-feed/post-card-pressed.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint1-feed/post-card-pressed.png</p>
+  </figure>
+  <figure class="card">
+    <figcaption>5. Ex 0.1 — &lt;dialog&gt; + Zod: aria-invalid="true", label "Email", aria-describedby → lỗi</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/ex0-core/auth-dialog-zod-errors.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/ex0-core/auth-dialog-zod-errors.png</p>
+  </figure>
+</div>
+<figure class="card wide">
+    <figcaption>6. Delta real-time ở tab thứ hai: bài mới xuất hiện 1 lần, tab đó chỉ gọi GET /posts 1 lần (không refetch)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint1-feed/live-delta-second-tab.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint1-feed/live-delta-second-tab.png</p>
+  </figure>
+<section class="card data">
+  <h3>Kiểm chứng Sprint 1 (docs/evidence/sprint1-feed/feed-checks.json, lighthouse-summary.json)</h3>
+  <table>
+    <tr><th>Chỉ số</th><th>Giá trị đo được</th></tr>
+    <tr><td>Console errors / warnings (E2E trên bundle build)</td><td class="ok">0</td></tr>
+    <tr><td>WebSocket mở trong phiên</td><td class="ok">1</td></tr>
+    <tr><td>Bài upload hiển thị ở tab upload / tab quan sát</td><td class="ok">1 / 1</td></tr>
+    <tr><td>Core Web Vitals đo trong trang (PerformanceObserver, desktop)</td><td class="ok">LCP 532 ms · CLS 0</td></tr>
+    <tr><td>Lighthouse mobile</td><td><span class="pill">Perf 100 · A11y 100 · BP 100 · SEO 100</span> · CLS 0</td></tr>
+  </table>
+</section>
+
+<section class="banner page-break"><span class="badge">S2</span><div><h2>Sprint 2 — Signed Direct Media Upload Pipeline (Ex 1.1, 1.2)</h2><p>POST /api/v2/media/sign (Firebase Bearer → 401, Zod jpeg/png/webp ≤ 5 MB → 400) trả presigned PUT 120 s ký cả content-type và content-length; trình duyệt PUT thẳng lên object storage (XHR có progress), sau đó POST /api/v2/posts chỉ gửi CDN URL — API kiểm tra URL thuộc prefix của uid và magic bytes. Mongoose 8 Post {authorUid, username, caption, mediaUrl} timestamps + index { createdAt: -1 }. Multer 2.5 (memory, 5 MB, fileFilter đồng bộ + magic bytes) chỉ cho avatar.</p></div></section>
+<figure class="card wide">
+    <figcaption>7. Upload thành công: preview → progress → "Evidence posted.", bài mới ở đầu feed</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint2-upload/upload-posted.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint2-upload/upload-posted.png</p>
+  </figure>
+<section class="card data">
+  <h3>Luồng mạng thực tế của lần upload (upload-network.json)</h3>
+  <table>
+    <tr><th>Method</th><th>URL</th><th>Status</th><th>Content-Type</th><th>Auth</th><th>Chữ ký</th></tr>
+    <tr><td>POST</td><td><code>http://localhost:3001/api/v2/media/sign</code></td><td>200</td><td>application/json</td><td>Bearer</td><td>—</td></tr><tr><td>PUT</td><td><code>http://127.0.0.1:9000/lab6-evidence/evidence/VpcaZPtQSDTMItHZ9KnvaMJFBcpC/4968dc8e-d18e-4557-8245-dda839105a84.png</code></td><td>200</td><td>image/png</td><td>—</td><td>X-Amz-Expires=120<br>content-length;content-type;host</td></tr><tr><td>POST</td><td><code>http://localhost:3001/api/v2/posts</code></td><td>201</td><td>application/json</td><td>Bearer</td><td>—</td></tr><tr><td>GET</td><td><code>http://127.0.0.1:9000/lab6-evidence/evidence/VpcaZPtQSDTMItHZ9KnvaMJFBcpC/4968dc8e-d18e-4557-8245-dda839105a84.png</code></td><td>200</td><td>—</td><td>—</td><td>—</td></tr><tr><td>GET</td><td><code>http://127.0.0.1:9000/lab6-evidence/avatars/VpcaZPtQSDTMItHZ9KnvaMJFBcpC.png</code></td><td>200</td><td>—</td><td>—</td><td>—</td></tr>
+  </table>
+  <p class="note">Request PUT tới object storage không mang token — bucket chỉ tin chữ ký trong URL. Avatar gửi bằng FormData native: <code>multipart/form-data; boundary=----WebKitFormBoundary8nzvy2fvZlKDEHFa</code> (boundary do trình duyệt tự đặt).</p>
+</section>
+<figure class="card">
+    <figcaption>8. Avatar upload qua Multer route bằng FormData native</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab6/Exercise/docs/evidence/sprint2-upload/avatar-formdata.png" alt="">
+    <p class="file">File: Lab6/Exercise/docs/evidence/sprint2-upload/avatar-formdata.png</p>
+  </figure>
+<section class="card data page-break">
+  <h3>Verification checklist Sprint 2 — chạy trên API + storage thật (api-guards.json)</h3>
+  <table>
+    <tr><th>Kiểm tra</th><th>Mong đợi</th><th>Thực tế</th><th>Kết quả</th></tr>
+    <tr><td>POST /media/sign without token</td><td>401</td><td>401</td><td class="ok">PASS</td></tr><tr><td>POST /media/sign forged token</td><td>401</td><td>401</td><td class="ok">PASS</td></tr><tr><td>POST /media/sign size 5 MB + 1</td><td>400</td><td>400</td><td class="ok">PASS</td></tr><tr><td>POST /media/sign image/svg+xml</td><td>400</td><td>400</td><td class="ok">PASS</td></tr><tr><td>POST /media/sign valid png</td><td>200</td><td>200</td><td class="ok">PASS</td></tr><tr><td>PUT signed URL with Content-Type text/html</td><td>403</td><td>403</td><td class="ok">PASS</td></tr><tr><td>PUT signed URL with a larger body</td><td>403</td><td>403</td><td class="ok">PASS</td></tr><tr><td>PUT signed URL exactly as signed</td><td>200</td><td>200</td><td class="ok">PASS</td></tr><tr><td>POST /posts without token</td><td>401</td><td>401</td><td class="ok">PASS</td></tr><tr><td>POST /posts foreign mediaUrl</td><td>400</td><td>400</td><td class="ok">PASS</td></tr><tr><td>POST /users/me/avatar executable renamed .png</td><td>400</td><td>400</td><td class="ok">PASS</td></tr>
+  </table>
+  <p class="note">Signed headers: <code>content-length;content-type;host</code> · expiresIn = 120s. URL hết hạn và chữ ký bị sửa được kiểm chứng trong <code>apps/api/test/storage.test.ts</code> (đồng hồ emulator tua 121 s → 403). Zero Bundle Leaks: <code>check-bundle.mjs</code> quét dist mỗi lần build — 0 kết quả (thử cài secret giả → build fail).</p>
+</section>
+
+<section class="banner"><span class="badge">S3</span><div><h2>Sprint 3 — Web-Dev Audit &amp; QA Agent (Ex 2.1, 2.2, 3.1)</h2><p>@modelcontextprotocol/server v2 (spec 2026-07-28) + zod/v4: server.registerTool với inputSchema, outputSchema, readOnlyHint; trả structuredContent, lỗi dự kiến → isError: true; stdio chỉ JSON-RPC trên stdout (log ở stderr); Streamable HTTP bind 127.0.0.1, Origin/Host lạ → 403. ToolLoopAgent (AI SDK 7) với stopWhen: isStepCount(15) và toolApproval { applyPatch: "user-approval" }; Playwright MCP browser_snapshot audit feed Sprint 1.</p></div></section>
+<section class="card data">
+  <h3>Tool MCP trên repo thật và trên lỗi cài sẵn (mcp-tool-results.json)</h3>
+  <table>
+    <tr><th>Tool</th><th>dir</th><th>isError</th><th>Số phát hiện</th><th>Nội dung trả về</th></tr>
+    <tr><td><code>check_env_leaks</code></td><td><code>.</code></td><td class="ok">false</td><td>0</td><td>Clean: 0 leaked credentials in 140 files.</td></tr><tr><td><code>check_env_leaks</code></td><td><code>apps/web/dist</code></td><td class="ok">false</td><td>0</td><td>Clean: 0 leaked credentials in 4 files.</td></tr><tr><td><code>audit_wcag_buttons</code></td><td><code>apps/web/src</code></td><td class="ok">false</td><td>0</td><td>Clean: 0 WCAG button violations in 11 components.</td></tr>
+    <tr><td><code>check_env_leaks</code></td><td><code>planted</code></td><td class="bad">true</td><td>6</td><td>6 potential leak(s): planted/.env:1 env-file-not-gitignored; planted/src/config.ts:1 aws-access-key-id; planted/src/config.ts:2 heroku-endpoint; plant</td></tr><tr><td><code>audit_wcag_buttons</code></td><td><code>planted</code></td><td class="bad">true</td><td>4</td><td>4 violation(s): planted/src/Bad.tsx:2 clickable-non-interactive-element; planted/src/Bad.tsx:4 button-without-accessible-name; planted/src/Bad.tsx:5 r</td></tr><tr><td><code>check_env_leaks</code></td><td><code>../../..</code></td><td class="bad">true</td><td>—</td><td>Scan failed: "../../.." is outside the audit root</td></tr>
+  </table>
+  <p class="note">Streamable HTTP (mcp-http-security.json): bind <code>127.0.0.1</code> · Origin https://evil.example → <b>403</b> · Origin http://localhost:5173 → <b>200</b>. Playwright MCP snapshot (playwright-mcp-report.json): 19 button, 5 ảnh, 0 button và 0 ảnh thiếu tên truy cập.</p>
+</section>
+<section class="card data">
+  <h3>ToolLoopAgent — developer từ chối patch (qa-agent-denied.log)</h3>
+  <pre>QA agent · model: offline scripted model · stopWhen: isStepCount(15) · applyPatch: user-approval
+  → scanSecrets({"dir":".tmp/qa-demo"})
+  ← scanSecrets: {"isError":false,"structured":{"scannedFiles":1,"findings":[],"clean":true}}
+  → auditWcag({"dir":".tmp/qa-demo"})
+  ← auditWcag: {"isError":true,"structured":{"scannedFiles":1,"violations":[{"file":".tmp/qa-demo/LegacyPostOption.tsx","line":2,"rule":"clickable-non-interactive-element","el
+  → applyPatch({"file":".tmp/qa-demo/LegacyPostOption.tsx","search":"&lt;div className=\"post__option\" onClick={onLike}&gt;Like&lt;/div&gt;","replace":"&lt;button type=\"button\" className=\"post__option\" onClick={onLike}&gt;Like&lt;/button&gt;"})
+  ⏸ approval for applyPatch: DENIED by developer
+  ✎ Patch denied by the developer — no file was changed. The clickable &lt;div&gt; remains and is reported for manual review.
+Final .tmp\qa-demo\LegacyPostOption.tsx:
+export function LegacyPostOption({ onLike }: { onLike: () =&gt; void }) {
+  return &lt;div className="post__option" onClick={onLike}&gt;Like&lt;/div&gt;;
+}
+Transcript written to docs/evidence/sprint3-agent/qa-agent-denied.json</pre>
+  <h3>ToolLoopAgent — developer đồng ý patch (qa-agent-approved.log)</h3>
+  <pre>QA agent · model: offline scripted model · stopWhen: isStepCount(15) · applyPatch: user-approval
+  → scanSecrets({"dir":".tmp/qa-demo"})
+  ← scanSecrets: {"isError":false,"structured":{"scannedFiles":1,"findings":[],"clean":true}}
+  → auditWcag({"dir":".tmp/qa-demo"})
+  ← auditWcag: {"isError":true,"structured":{"scannedFiles":1,"violations":[{"file":".tmp/qa-demo/LegacyPostOption.tsx","line":2,"rule":"clickable-non-interactive-element","el
+  → applyPatch({"file":".tmp/qa-demo/LegacyPostOption.tsx","search":"&lt;div className=\"post__option\" onClick={onLike}&gt;Like&lt;/div&gt;","replace":"&lt;button type=\"button\" className=\"post__option\" onClick={onLike}&gt;Like&lt;/button&gt;"})
+  ⏸ approval for applyPatch: APPROVED by developer
+  ✎ Patch applied after approval: the clickable &lt;div&gt; is now a native &lt;button type="button"&gt;. Re-run auditWcag to confirm.
+Final .tmp\qa-demo\LegacyPostOption.tsx:
+export function LegacyPostOption({ onLike }: { onLike: () =&gt; void }) {
+  return &lt;button type="button" className="post__option" onClick={onLike}&gt;Like&lt;/button&gt;;
+}
+Transcript written to docs/evidence/sprint3-agent/qa-agent-approved.json</pre>
+</section>
+
+<h3 class="page-break">Ex 3.1 — CI gates &amp; tổng kết Definition of Done</h3>
+<table>
+  <tr><th>Hạng mục</th><th>Lệnh / Công cụ</th><th>Kết quả</th></tr>
+  <tr><td>1. TypeScript strict</td><td><code>npm run typecheck</code> (tsc --noEmit, 5 project)</td><td class="ok">0 lỗi</td></tr>
+  <tr><td>2. Lint</td><td><code>npm run lint</code> — ESLint 9 (typescript-eslint strict, jsx-a11y strict, react-hooks, cấm gridfs / ReactDOM.render / form-data / MCP v1 / maxSteps / Heroku)</td><td class="ok">0 warning</td></tr>
+  <tr><td>3. Vitest — web</td><td>Vitest + RTL + jsdom</td><td class="ok">44 pass</td></tr>
+  <tr><td>3. Vitest — api</td><td>Supertest + mongodb-memory-server replica set + SigV4 emulator</td><td class="ok">35 pass</td></tr>
+  <tr><td>3. Vitest — mcp-audit-server</td><td>MCP client v2 qua stdio + Streamable HTTP</td><td class="ok">15 pass</td></tr>
+  <tr><td>3. Vitest — qa-agent</td><td>MockLanguageModelV4 + MCP server thật</td><td class="ok">9 pass</td></tr>
+  <tr><td>Build + bundle leak check</td><td><code>npm run build</code></td><td class="ok">0 secret trong dist</td></tr>
+  <tr><td>4. Playwright E2E</td><td><code>npm run e2e</code> trên bundle build</td><td class="ok">13 pass</td></tr>
+  <tr><td>Toàn bộ pipeline</td><td><code>npm run ci</code> (docs/evidence/ci/local-ci.log) — workflow GitHub Actions: <code>.github/workflows/lab6-exercise-ci.yml</code></td><td class="ok">exit 0</td></tr>
+  <tr><td>Zero committed secrets</td><td><code>git log -p</code> scan (git-history-secret-scan.txt)</td><td class="ok">0 dòng, .env chưa từng commit</td></tr>
+  <tr><td>Top-5 hallucination (Slide 29)</td><td>top5-hallucination-scan.txt</td><td class="ok">0 trong code</td></tr>
+  <tr><td>Ex 3.2 — 2026 skills</td><td><code>docs/career-readiness.md</code></td><td>6 differentiators → file + test</td></tr>
+</table>
+
+<p class="note"><b>Ghi chú trung thực:</b> Cloudflare R2, Pusher Channels và Firebase project thật chưa được chạy vì không có key; cùng code path đã chạy với object store cục bộ có kiểm tra chữ ký SigV4 thật, relay giao thức Pusher và Firebase Auth Emulator. Workflow GitHub Actions mới chạy ở local bằng <code>npm run ci</code>, chưa chạy trên GitHub vì chưa push. QA agent dùng model scripted offline (không cần API key); muốn dùng LLM thật cần đặt <code>QA_AGENT_MODEL</code> + <code>AI_GATEWAY_API_KEY</code>. Chrome DevTools MCP mới được dùng qua Lighthouse đóng gói trong đó; Lighthouse trong harness này không trả LCP nên LCP được đo trực tiếp trong trang (532 ms). Lighthouse chạy local không throttle. Phần tập dượt live defense (docs/live-defense.md) do em tự luyện.</p>
+
+<h3>AI Failure Audit (chi tiết trong <code>AI_FAILURE_AUDIT.md</code>)</h3>
+<table>
+  <tr><th>ID</th><th>Lỗi do AI tạo ra</th><th>Phát hiện bằng</th><th>Cách sửa</th></tr>
+  <tr><td>AI-01</td><td>Patch "self-healing" chỉ đổi thẻ mở &lt;div&gt; → &lt;button&gt; …&lt;/div&gt; (JSX sai), test do AI viết lại assert kết quả sai</td><td>Đọc lại expectation của test</td><td>Auditor trả cả element, patch đổi cả 2 thẻ; test assert không còn &lt;/div&gt;</td></tr>
+  <tr><td>AI-02</td><td>Bảng evidence ghi cứng actual = 200 cho request không được đo</td><td>Tự review trước khi chạy</td><td>Dùng status thật của response</td></tr>
+  <tr><td>AI-03</td><td>AI SDK 7: <code>response.messages</code> chỉ là bước cuối → agent mất lịch sử sau approval, chạy lại audit</td><td>Transcript CLI</td><td><code>result.responseMessages</code> + test hồi quy</td></tr>
+  <tr><td>AI-04</td><td>Grid item min-width: auto → tràn ngang 1021px ở 375px</td><td>Playwright E2E</td><td><code>min-width: 0</code></td></tr>
+  <tr><td>AI-05</td><td>Stories / auth bar tải muộn → CLS 0.193, Performance 64</td><td>Lighthouse + PerformanceObserver</td><td>Placeholder cố định chiều cao → CLS 0, Perf 100</td></tr>
+  <tr><td>AI-06</td><td>Side effect (setLiveCount) trong state updater</td><td>Review code</td><td>Ref các _id đã thấy, updater thuần</td></tr>
+  <tr><td>AI-07</td><td><code>cors({ origin: string })</code> gửi header cho mọi origin</td><td>Supertest</td><td>Dạng mảng allow-list</td></tr>
+  <tr><td>AI-08</td><td>setState trong effect, alt thừa chữ "image", ép kiểu union</td><td>ESLint react-hooks v7, jsx-a11y, tsc</td><td>Sửa trước khi commit</td></tr>
+  <tr><td>AI-09</td><td>Giả định sai trong test: fetch bỏ header Host, FormData của jsdom, Buffer làm body</td><td>Test fail, gate tsc</td><td>node:http, shim test-only, Uint8Array</td></tr>
+  <tr><td>AI-10</td><td>Commit type <code>ci</code> ngoài danh sách cho phép</td><td>Review project-rules</td><td>Đổi thành <code>chore</code> trước khi push</td></tr>
+  <tr><td>AI-11</td><td>Tài liệu ghi "repo và dist sạch" trước khi đọc evidence; thực tế scanner báo 12 phát hiện (10 là false positive từ bảng mã lỗi Firebase)</td><td>Đọc lại report PDF</td><td>Bỏ qua key ALL_CAPS và hostname, marker <code>mcp-audit-allow</code> cho mật khẩu emulator; viết lại tài liệu từ JSON mới (0 / 0)</td></tr>
+</table>
+
+</body></html>
