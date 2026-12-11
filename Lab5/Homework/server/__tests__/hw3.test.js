@@ -52,7 +52,7 @@ describe('scoped Change Stream', () => {
     const [channel, event, payload] = trigger.mock.calls[0];
     expect([channel, event]).toEqual(['room-hen-ho', 'chat-message']);
     expect(payload).not.toHaveProperty('senderUid');
-    expect(Object.keys(payload).sort()).toEqual(['_id', 'createdAt', 'roomId', 'role', 'senderName', 'text']);
+    expect(Object.keys(payload).sort()).toEqual(['_id', 'createdAt', 'role', 'roomId', 'senderName', 'text']);
     await stream.close();
   });
 });

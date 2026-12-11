@@ -1,4 +1,24 @@
 import { Message } from '../models/Message.js';
+import { ROOM_IDS } from '../rooms.js';
+
+/**
+ * HW3 scoped pipeline: inserts into the two public rooms only, and only the fields clients may see
+ * (senderUid never leaves the database through the stream).
+ */
+export const MESSAGE_STREAM_PIPELINE = [
+  { $match: { operationType: 'insert', 'fullDocument.roomId': { $in: ROOM_IDS } } },
+  {
+    $project: {
+      operationType: 1,
+      'fullDocument._id': 1,
+      'fullDocument.roomId': 1,
+      'fullDocument.text': 1,
+      'fullDocument.senderName': 1,
+      'fullDocument.role': 1,
+      'fullDocument.createdAt': 1,
+    },
+  },
+];
 
 /**
  * Ex 2.2 — MongoDB Change Stream → broadcaster. Only `insert` events are forwarded, with `_id` as a
@@ -25,7 +45,7 @@ export function startMessageStream(broadcaster, { log = console.warn, retryMs = 
   };
 
   const open = () => {
-    stream = Message.watch([{ $match: { operationType: 'insert' } }], resumeAfter ? { resumeAfter } : {});
+    stream = Message.watch(MESSAGE_STREAM_PIPELINE, resumeAfter ? { resumeAfter } : {});
     // A change stream only sees events after its cursor exists; `ready` resolves once the driver has it.
     controller.ready = new Promise((resolve) => {
       if (stream.cursor?.id !== undefined) resolve();

@@ -1,3 +1,4 @@
+import { sanitizeText } from '@lab5hw/shared/sanitize';
 import { Router } from 'express';
 import { Message } from '../models/Message.js';
 import { ROOM_IDS } from '../rooms.js';
@@ -21,8 +22,10 @@ export function createMessagesRouter(requireAuth) {
   // Write path: token first, then explicit field picking. The broadcast happens in the Change Stream,
   // not here, so every client (including this one) receives the same event exactly once.
   router.post('/api/v2/rooms/:roomId/messages', requireAuth, async (req, res) => {
-    const { text, via } = req.body ?? {};
-    if (typeof text !== 'string' || !text.trim() || text.trim().length > MAX_TEXT) {
+    const { text: raw, via } = req.body ?? {};
+    // Zero-width / bidi / control characters are removed before the length check and the insert.
+    const text = sanitizeText(raw);
+    if (typeof raw !== 'string' || !text || text.length > MAX_TEXT) {
       return res.status(400).json({ error: `text must be 1-${MAX_TEXT} characters` });
     }
     const doc = await Message.create({
