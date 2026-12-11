@@ -3,7 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "workspaces": ["shared", "server", "client"],
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
   "scripts": {
     "test": "npm test -w shared -w server -w client",
     "lint": "npm run lint -w client -w server -w shared",
@@ -13,5 +17,13 @@
     "evidence": "npm run evidence -w client",
     "report": "npm run report -w client"
   },
-  "engines": { "node": ">=22.12" }
+  "engines": {
+    "node": ">=22.12"
+  },
+  "overrides": {
+    "mongoose": {
+      "mongodb": "^7.10.0",
+      "bson": "^7.0.0"
+    }
+  }
 }
