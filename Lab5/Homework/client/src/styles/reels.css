@@ -159,11 +159,21 @@
   height: 100%;
 }
 
-/* HW1: the toolbar takes part of the height, so the card keeps 9:16 from whatever height is left. */
-#root:has(.app-main.tab-reels) .reel-card {
-  width: auto;
-  max-width: 100%;
-  aspect-ratio: 9 / 16;
+/* HW1: on wider screens the toolbar takes part of the height, so the card keeps 9:16 from whatever height
+   is left. A phone is already portrait: there the card simply fills the width (cover crops the sides). */
+@media (min-width: 40.01rem) {
+  #root:has(.app-main.tab-reels) .reel-card {
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 9 / 16;
+  }
+}
+
+@media (max-width: 40rem) {
+  #root:has(.app-main.tab-reels) .reel-card {
+    width: 100%;
+  }
+
 }
 
 /* ---------- HW1: filter toolbar, HUD variance, signature note ---------- */
@@ -218,4 +228,44 @@ select {
 .toolbar-group {
   border: 0;
   min-width: 0;
+}
+
+/* Phones: two compact rows (players, then stage + zone). Kept last so it overrides the flex toolbar above.
+   Labels and the count stay available to screen readers. */
+@media (max-width: 40rem) {
+  .reels-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'players players'
+      'stage zone';
+    gap: var(--space-2);
+  }
+
+  .reels-toolbar .toolbar-group {
+    grid-area: players;
+  }
+
+  .reels-toolbar select:first-of-type {
+    grid-area: stage;
+  }
+
+  .reels-toolbar select:last-of-type {
+    grid-area: zone;
+  }
+
+  .reels-toolbar select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .reels-toolbar label,
+  .reels-toolbar .toolbar-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
