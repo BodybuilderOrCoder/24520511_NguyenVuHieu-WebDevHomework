@@ -48,7 +48,10 @@ function auditSource(fileName: string, source: string): Omit<WcagViolation, 'fil
       const tag = node.tagName.getText(sf);
       const attrs = attributes(node);
       const line = sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1;
-      const element = node.getText(sf).replace(/\s+/g, ' ').slice(0, 120);
+      // Report the WHOLE element (opening tag → closing tag) when it is short, so a fixer can rewrite both
+      // tags in one edit; a lone opening tag would invite a patch that leaves a mismatched </div>.
+      const whole = ts.isJsxOpeningElement(node) && ts.isJsxElement(node.parent) ? node.parent : node;
+      const element = whole.getText(sf).replace(/\s+/g, ' ').slice(0, 200);
 
       if ((NON_INTERACTIVE.has(tag) || (tag === 'a' && !attrs.has('href'))) && attrs.has('onClick')) {
         out.push({ line, rule: 'clickable-non-interactive-element', element });

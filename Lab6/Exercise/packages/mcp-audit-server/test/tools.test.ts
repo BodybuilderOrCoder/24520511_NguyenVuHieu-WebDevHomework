@@ -42,6 +42,8 @@ describe('audit_wcag_buttons logic (TypeScript AST)', () => {
       [5, 'role-button-not-native'],
       [6, 'toggle-without-aria-pressed'],
     ]);
+    // whole element (both tags) so a fixer never leaves a mismatched closing tag
+    expect(result.violations[0]?.element).toBe('<div className="post__option" onClick={like}>Like</div>');
   });
 
   it('accepts text buttons, aria-label icon buttons, expression labels and aria-pressed toggles', async () => {
