@@ -25,11 +25,11 @@ test.describe('Sprint 2 verification checklist against the running API + storage
     const png = pngBuffer();
     const sign = await request.post(`${API}/api/v2/media/sign`, { headers: { Authorization: `Bearer ${idToken}` }, data: { mimeType: 'image/png', size: png.length } });
     const { uploadUrl } = (await sign.json()) as { uploadUrl: string };
-    const wrongType = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'text/html' }, body: png });
+    const wrongType = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'text/html' }, body: new Uint8Array(png) });
     expect(wrongType.status).toBe(403);
-    const bigger = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: Buffer.concat([png, png]) });
+    const bigger = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: new Uint8Array(Buffer.concat([png, png])) });
     expect(bigger.status).toBe(403);
-    const exact = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: png });
+    const exact = await fetch(uploadUrl, { method: 'PUT', headers: { 'Content-Type': 'image/png' }, body: new Uint8Array(png) });
     expect(exact.status).toBe(200);
   });
 
