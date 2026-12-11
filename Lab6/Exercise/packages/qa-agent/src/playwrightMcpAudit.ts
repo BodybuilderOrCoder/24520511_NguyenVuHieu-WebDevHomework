@@ -15,7 +15,8 @@ const textOf = (result: { content?: unknown }) =>
     .join('\n');
 
 export async function playwrightMcpSnapshot(url: string) {
-  const cli = createRequire(import.meta.url).resolve('@playwright/mcp/cli.js');
+  // The package only exports its main entry; cli.js sits next to it.
+  const cli = path.join(path.dirname(createRequire(import.meta.url).resolve('@playwright/mcp')), 'cli.js');
   const browser = process.env.PW_CHANNEL ?? 'chrome';
   const client = new Client({ name: 'lab6-a11y-audit', version: '1.0.0' });
   await client.connect(
