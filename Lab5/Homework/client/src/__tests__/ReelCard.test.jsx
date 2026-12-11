@@ -1,11 +1,15 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AppProvider } from '../context/AppProvider.jsx';
 import { useAppState } from '../context/appContexts.js';
 import { ReelCard } from '../components/ReelCard.jsx';
 import { ReelsFeed } from '../components/ReelsFeed.jsx';
 
-const clip = { _id: 'r1', title: 'Himass handcam POV #01', tag: 'himass', stage: 'PGS Groups', videoUrl: '/clips/clip-01.webm', fps: 60, verticalRecoilDeg: 14.2, syncOffsetMs: 0, endorsements: 4 };
+vi.mock('../lib/firebase.js', () => ({ auth: {}, currentIdToken: vi.fn(async () => 'id-token-abc') }));
+const authMock = vi.hoisted(() => ({ user: null }));
+vi.mock('firebase/auth', () => ({ onAuthStateChanged: (auth, cb) => (cb(authMock.user), () => {}) }));
+
+const clip = { _id: 'r1', title: 'Himass handcam POV #01', tag: 'himass', stage: 'PGS Groups', zone: 'SEA', matchId: 'PGS26-M01', videoUrl: '/clips/clip-01.webm', fps: 60, verticalRecoilDeg: 14.2, syncOffsetMs: 0, endorsements: 4 };
 
 let observers;
 class FakeIO {
@@ -34,10 +38,10 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-const renderCard = () =>
+const renderCard = (props = {}) =>
   render(
     <AppProvider init={{ evidenceList: [clip] }}>
-      <ReelCard clip={clip} />
+      <ReelCard clip={clip} uid={null} signed={false} {...props} />
     </AppProvider>,
   );
 
@@ -99,41 +103,107 @@ describe('ReelCard — IntersectionObserver playback', () => {
   });
 });
 
-describe('ReelCard — endorse (Sprint 2)', () => {
-  function Count() {
-    return <p>store: {useAppState().evidenceList[0].endorsements}</p>;
+describe('ReelCard — idempotent appeal signature (HW1)', () => {
+  function Store() {
+    const { evidenceList, signatures } = useAppState();
+    return <p>store: {evidenceList[0].endorsements} · signed {signatures.reelIds.join(',') || 'none'}</p>;
   }
-
-  it('PATCHes the endorse endpoint and stores the server value', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...clip, endorsements: 5 }) });
-    vi.stubGlobal('fetch', fetchMock);
+  const renderSigned = (props) =>
     render(
       <AppProvider init={{ evidenceList: [clip] }}>
-        <ReelCard clip={clip} />
-        <Count />
+        <ReelCard clip={clip} signed={false} {...props} />
+        <Store />
       </AppProvider>,
     );
-    await userEvent.click(screen.getByRole('button', { name: /Endorse/ }));
-    expect(fetchMock).toHaveBeenCalledWith('http://localhost:3001/api/v2/reels/r1/endorse', expect.objectContaining({ method: 'PATCH' }));
-    expect(await screen.findByText('store: 5')).toBeInTheDocument();
+
+  it('signed out: the button is disabled and says why', () => {
+    renderCard();
+    const button = screen.getByRole('button', { name: /Sign in to sign/ });
+    expect(button).toBeDisabled();
+    expect(button).toHaveTextContent('(4)');
   });
 
-  it('shows an alert when the endorse request fails', async () => {
+  it('POSTs /signatures with the Firebase token and stores the server counter', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ...clip, endorsements: 5 }) });
+    vi.stubGlobal('fetch', fetchMock);
+    renderSigned({ uid: 'u1' });
+    await userEvent.click(screen.getByRole('button', { name: /Sign appeal/ }));
+    expect(fetchMock).toHaveBeenCalledWith(
+      'http://localhost:3001/api/v2/reels/r1/signatures',
+      expect.objectContaining({ method: 'POST', headers: expect.objectContaining({ Authorization: 'Bearer id-token-abc' }) }),
+    );
+    expect(await screen.findByText('store: 5 · signed r1')).toBeInTheDocument();
+  });
+
+  it('409 (already signed elsewhere) marks it signed without changing the counter', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 409, json: async () => ({ error: 'Already signed' }) }));
+    renderSigned({ uid: 'u1' });
+    await userEvent.click(screen.getByRole('button', { name: /Sign appeal/ }));
+    expect(await screen.findByText('store: 4 · signed r1')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('You already signed this appeal');
+  });
+
+  it('a signed reel shows aria-pressed="true" and cannot be signed again', () => {
+    renderCard({ uid: 'u1', signed: true });
+    const button = screen.getByRole('button', { name: /Signed/ });
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    expect(button).toBeDisabled();
+  });
+
+  it('other errors are announced as an alert', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 404, json: async () => ({ error: 'Reel not found' }) }));
-    renderCard();
-    await userEvent.click(screen.getByRole('button', { name: /Endorse/ }));
+    renderCard({ uid: 'u1' });
+    await userEvent.click(screen.getByRole('button', { name: /Sign appeal/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Reel not found');
   });
 });
 
-describe('ReelsFeed', () => {
-  it('renders one ReelCard per clip in a labelled feed', () => {
+describe('ReelsFeed — derived filters (HW1)', () => {
+  const list = [
+    clip,
+    { ...clip, _id: 'r2', title: 'TanVuu handcam POV #01', tag: 'tanvuu', stage: 'PGS Finals', zone: 'KR' },
+    { ...clip, _id: 'r3', title: 'Himass handcam POV #02', tag: 'himass', stage: 'PGS Finals', zone: 'EU' },
+  ];
+  const renderFeed = () =>
     render(
-      <AppProvider init={{ evidenceList: [clip, { ...clip, _id: 'r2', title: 'TanVuu handcam POV #01', tag: 'tanvuu' }] }}>
+      <AppProvider init={{ evidenceList: list }}>
         <ReelsFeed />
       </AppProvider>,
     );
-    expect(screen.getByRole('feed', { name: 'Handcam reels' })).toBeInTheDocument();
-    expect(screen.getAllByRole('article')).toHaveLength(2);
+  const titles = () => within(screen.getByRole('feed', { name: 'Handcam reels' })).getAllByRole('heading').map((h) => h.textContent);
+
+  it('renders one ReelCard per clip in a labelled feed', () => {
+    renderFeed();
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+  });
+
+  it('player buttons, stage and zone selects filter the feed during render', async () => {
+    renderFeed();
+    const toolbar = screen.getByRole('search', { name: 'Filter reels' });
+    await userEvent.click(within(toolbar).getByRole('button', { name: 'Himass' }));
+    expect(within(toolbar).getByRole('button', { name: 'Himass' })).toHaveAttribute('aria-pressed', 'true');
+    expect(titles()).toEqual(['Himass handcam POV #01', 'Himass handcam POV #02']);
+    await userEvent.selectOptions(within(toolbar).getByLabelText('Stage'), 'PGS Finals');
+    expect(titles()).toEqual(['Himass handcam POV #02']);
+    await userEvent.selectOptions(within(toolbar).getByLabelText('Server zone'), 'KR');
+    expect(screen.getByText('No reels match these filters.')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('0 of 3 reels');
+  });
+
+  it('marks reels the signed-in user already signed', () => {
+    authMock.user = { uid: 'u1', displayName: 'Viewer' };
+    render(
+      <AppProvider init={{ evidenceList: list, signatures: { uid: 'u1', reelIds: ['r2'] } }}>
+        <ReelsFeed />
+      </AppProvider>,
+    );
+    expect(screen.getAllByRole('button', { name: /Signed/ })).toHaveLength(1);
+    authMock.user = null;
+  });
+
+  it('filtering is derived: ReelsFeed has no useEffect', async () => {
+    const { readFileSync } = await import('node:fs');
+    const src = readFileSync('src/components/ReelsFeed.jsx', 'utf8');
+    expect(src).not.toMatch(/\buseEffect\s*\(|import[^;]*\buseEffect\b/);
   });
 });

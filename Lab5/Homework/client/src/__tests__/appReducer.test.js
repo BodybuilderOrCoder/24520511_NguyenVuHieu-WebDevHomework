@@ -1,4 +1,4 @@
-import { appReducer, initialState } from '../state/appReducer.js';
+import { appReducer, initialState, TABS } from '../state/appReducer.js';
 
 const clip = (id, tag = 'himass', extra = {}) => ({ _id: id, title: `Clip ${id}`, tag, endorsements: 0, ...extra });
 
@@ -55,13 +55,6 @@ describe('appReducer (pure)', () => {
     expect(appReducer(frozen(), { type: 'SET_PAGE', page: 0 }).currentPage).toBe(1);
   });
 
-  it('REEL_UPDATED replaces only the matching clip by _id', () => {
-    const s = deepFreeze({ ...structuredClone(initialState), evidenceList: [clip('a'), clip('b')] });
-    const next = appReducer(s, { type: 'REEL_UPDATED', payload: clip('b', 'himass', { endorsements: 7 }) });
-    expect(next.evidenceList[1].endorsements).toBe(7);
-    expect(next.evidenceList[0]).toBe(s.evidenceList[0]);
-  });
-
   it('SET_ROOM switches room and clears messages', () => {
     const s = deepFreeze({ ...structuredClone(initialState), messages: [{ _id: 'm1', roomId: 'appeal-hub' }] });
     const next = appReducer(s, { type: 'SET_ROOM', roomId: 'hen-ho' });
@@ -88,5 +81,48 @@ describe('appReducer (pure)', () => {
     expect(once.messages).toEqual([msg]);
     expect(appReducer(once, { type: 'APPEND_MESSAGE', payload: msg })).toBe(once);
     expect(appReducer(once, { type: 'APPEND_MESSAGE', payload: { ...msg, _id: 'm2', roomId: 'hen-ho' } })).toBe(once);
+  });
+});
+
+describe('appReducer — HW1 / HW2 additions (pure)', () => {
+  const s0 = { ...initialState, evidenceList: [clip('a', 'himass'), clip('b', 'tanvuu')] };
+
+  it('has the case tab and empty HW state', () => {
+    expect(TABS).toEqual(['evidence', 'reels', 'case', 'chat']);
+    expect(initialState.reelFilter).toEqual({ player: '', stage: '', zone: '' });
+    expect(initialState.signatures).toEqual({ uid: null, reelIds: [] });
+    expect(initialState.appealsVersion).toBe(0);
+  });
+
+  it('SET_REEL_FILTER changes one known key only', () => {
+    const next = appReducer(s0, { type: 'SET_REEL_FILTER', key: 'zone', value: 'KR' });
+    expect(next.reelFilter).toEqual({ player: '', stage: '', zone: 'KR' });
+    expect(s0.reelFilter.zone).toBe('');
+    expect(appReducer(s0, { type: 'SET_REEL_FILTER', key: 'endorsements', value: 1 })).toBe(s0);
+  });
+
+  it('SIGNATURES_LOADED stores the owner uid with the ids', () => {
+    const next = appReducer(s0, { type: 'SIGNATURES_LOADED', uid: 'u1', reelIds: ['a'] });
+    expect(next.signatures).toEqual({ uid: 'u1', reelIds: ['a'] });
+  });
+
+  it('REEL_SIGNED replaces the clip by _id and records the signature once', () => {
+    const loaded = appReducer(s0, { type: 'SIGNATURES_LOADED', uid: 'u1', reelIds: [] });
+    const next = appReducer(loaded, { type: 'REEL_SIGNED', uid: 'u1', payload: clip('b', 'tanvuu', { endorsements: 7 }) });
+    expect(next.evidenceList[1].endorsements).toBe(7);
+    expect(next.evidenceList[0]).toBe(loaded.evidenceList[0]);
+    expect(next.signatures.reelIds).toEqual(['b']);
+    const again = appReducer(next, { type: 'REEL_ALREADY_SIGNED', uid: 'u1', reelId: 'b' });
+    expect(again.signatures.reelIds).toEqual(['b']);
+  });
+
+  it('a signature event for another user resets the list to that user', () => {
+    const loaded = appReducer(s0, { type: 'SIGNATURES_LOADED', uid: 'u1', reelIds: ['a'] });
+    const next = appReducer(loaded, { type: 'REEL_ALREADY_SIGNED', uid: 'u2', reelId: 'b' });
+    expect(next.signatures).toEqual({ uid: 'u2', reelIds: ['b'] });
+  });
+
+  it('APPEAL_STAGED bumps the version so "My drafts" reloads', () => {
+    expect(appReducer(s0, { type: 'APPEAL_STAGED' }).appealsVersion).toBe(1);
   });
 });
