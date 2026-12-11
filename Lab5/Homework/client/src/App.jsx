@@ -63,7 +63,7 @@ export default function App() {
             </button>
           </p>
         )}
-        {activeTab === 'evidence' && <EvidenceGrid />}
+        {activeTab === 'evidence' && <EvidenceGrid loading={loading} />}
         {activeTab === 'reels' && <ReelsFeed />}
         {activeTab === 'case' && (
           <Suspense fallback={<p className="status-line">Loading case file…</p>}>

@@ -79,4 +79,14 @@ describe('EvidenceGrid — zero-effect derived pagination', () => {
     expect(src).not.toMatch(/useState\(\s*['"]{2}\s*\)/);
     expect(src).toMatch(/key=\{clip\._id\}/);
   });
+
+  it('while the archive loads it shows card-sized placeholders, not the empty message (no layout jump)', () => {
+    const { container } = render(
+      <AppProvider init={{ evidenceList: [] }}>
+        <EvidenceGrid loading />
+      </AppProvider>,
+    );
+    expect(container.querySelectorAll('.evidence-placeholder')).toHaveLength(6);
+    expect(screen.queryByText('No clips match this filter.')).not.toBeInTheDocument();
+  });
 });

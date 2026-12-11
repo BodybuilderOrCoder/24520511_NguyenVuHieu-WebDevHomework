@@ -12,7 +12,8 @@ export const PLAYER_FILTERS = [
  * Ex 0.2 — every view value below is derived during render. No useEffect copies a slice into state,
  * so there is never an intermediate render showing a stale page.
  */
-export function EvidenceGrid() {
+/** @param {{ loading?: boolean }} props — App's archive request is still in flight. */
+export function EvidenceGrid({ loading = false }) {
   const { evidenceList, filterTag, currentPage, pageSize } = useAppState();
   const dispatch = useAppDispatch();
 
@@ -43,7 +44,15 @@ export function EvidenceGrid() {
         ))}
       </nav>
 
-      {visibleItems.length === 0 ? (
+      {loading && evidenceList.length === 0 ? (
+        // Placeholders with the card's size while the archive loads, so the pager below never jumps (CLS).
+        <ul className="grid-layout" aria-hidden="true">
+          {Array.from({ length: pageSize }, (_, i) => (
+            // eslint-disable-next-line react/no-array-index-key -- static placeholders
+            <li key={i} className="evidence-card evidence-placeholder" />
+          ))}
+        </ul>
+      ) : visibleItems.length === 0 ? (
         <p className="empty-state">No clips match this filter.</p>
       ) : (
         <ul className="grid-layout" aria-label="Evidence clips">

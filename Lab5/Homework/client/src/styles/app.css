@@ -340,3 +340,79 @@ button:disabled {
 button svg {
   flex-shrink: 0;
 }
+
+/* ---------- HW3 layout stability (CLS) ---------- */
+/* The auth bar has the same height while "Checking sign-in…" and once the buttons appear. */
+.auth-bar {
+  min-height: var(--target);
+}
+
+/* The footer starts below the fold, so content that arrives later never moves it inside the viewport. */
+.app-main:not(.tab-reels) {
+  position: relative;
+  min-height: 100dvh;
+}
+
+/* Loading lines float over the content instead of taking space that disappears when data arrives. */
+.app-main:not(.tab-reels) > .status-line:not(.error),
+.chat-main > .status-line:not(.error) {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-2);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.chat-main {
+  position: relative;
+}
+
+.verdict {
+  min-height: 4.5em;
+}
+
+.evidence-placeholder {
+  min-height: 10.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* The tab bar sits right after the title and the auth bar takes the free space on its right, so a longer
+   "Signed in as …" never moves the tabs sideways. */
+.app-header h1 {
+  margin-right: 0;
+}
+
+.app-header .auth-bar {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+
+.auth-name {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 40rem) {
+  .app-header h1 {
+    margin-right: auto;
+  }
+
+  .app-header .auth-bar {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+  }
+
+  .auth-name {
+    max-width: 12rem;
+  }
+}

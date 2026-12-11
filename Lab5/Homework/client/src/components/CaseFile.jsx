@@ -50,9 +50,11 @@ function ReelAnalysis({ clips, reelId, onSelect }) {
   const id = useId();
   const { loading, data, error } = useResource(reelId, (signal) => Promise.all([fetchTelemetry(reelId, signal), fetchBanComparison(reelId, signal)]));
   const [telemetry, comparison] = data ?? [];
+  // The card keeps the same structure while loading ("—" values), so its height never jumps (CLS 0).
   const s = telemetry?.summary;
+  const v = (value, unit = '') => (s ? `${value}${unit}` : '—');
   return (
-    <section className="case-card" aria-labelledby="analysis-heading">
+    <section className="case-card" aria-labelledby="analysis-heading" aria-busy={loading}>
       <h3 id="analysis-heading">Telemetry vs ban log</h3>
       <label htmlFor={`${id}-reel`}>Reel</label>
       <select id={`${id}-reel`} value={reelId ?? ''} onChange={(e) => onSelect(e.target.value)}>
@@ -62,20 +64,18 @@ function ReelAnalysis({ clips, reelId, onSelect }) {
           </option>
         ))}
       </select>
-      {loading && <p className="status-line">Loading telemetry…</p>}
-      {error && <p className="status-line error" role="alert">Could not load telemetry: {error}</p>}
-      {s && (
-        <>
-          <dl className="case-stats">
-            <div><dt>Mean</dt><dd>{s.fpsMean} fps</dd></div>
-            <div><dt>Stability</dt><dd>{s.stabilityPct}%</dd></div>
-            <div><dt>Recoil</dt><dd>{s.recoilMeanDeg}° (max {s.recoilMaxDeg}°)</dd></div>
-            <div><dt>Desync max</dt><dd>{s.desyncMaxMs} ms</dd></div>
-            <div><dt>Frame Δ p95</dt><dd>{s.frameDeltaP95Ms} ms</dd></div>
-            <div><dt>Badge</dt><dd>{s.badge}</dd></div>
-          </dl>
-          <p className={`verdict verdict-${comparison.verdict}`}>{verdictText(comparison)}</p>
-        </>
+      <dl className="case-stats">
+        <div><dt>Mean</dt><dd>{v(s?.fpsMean, ' fps')}</dd></div>
+        <div><dt>Stability</dt><dd>{v(s?.stabilityPct, '%')}</dd></div>
+        <div><dt>Recoil</dt><dd>{s ? `${s.recoilMeanDeg}° (max ${s.recoilMaxDeg}°)` : '—'}</dd></div>
+        <div><dt>Desync max</dt><dd>{v(s?.desyncMaxMs, ' ms')}</dd></div>
+        <div><dt>Frame Δ p95</dt><dd>{v(s?.frameDeltaP95Ms, ' ms')}</dd></div>
+        <div><dt>Badge</dt><dd>{v(s?.badge)}</dd></div>
+      </dl>
+      {error ? (
+        <p className="verdict status-line error" role="alert">Could not load telemetry: {error}</p>
+      ) : (
+        <p className={`verdict${comparison ? ` verdict-${comparison.verdict}` : ''}`}>{comparison ? verdictText(comparison) : 'Loading telemetry…'}</p>
       )}
     </section>
   );
@@ -84,7 +84,8 @@ function ReelAnalysis({ clips, reelId, onSelect }) {
 const EMPTY = { title: '', summary: '', points: '' };
 const FIELD_ORDER = ['title', 'summary', 'evidencePoints'];
 
-function AppealDraftForm({ clip, signedIn }) {
+function AppealDraftForm({ clip, authStatus }) {
+  const signedIn = authStatus === 'signed-in';
   const dispatch = useAppDispatch();
   const id = useId();
   const refs = { title: useRef(null), summary: useRef(null), evidencePoints: useRef(null) };
@@ -154,7 +155,7 @@ function AppealDraftForm({ clip, signedIn }) {
       {field('title', 'Title', 'input', { value: values.title, onChange: set('title') })}
       {field('summary', 'Summary', 'textarea', { value: values.summary, onChange: set('summary'), rows: 3 })}
       {field('evidencePoints', 'Evidence points (one per line)', 'textarea', { value: values.points, onChange: set('points'), rows: 3 })}
-      {!signedIn && <p className="form-hint">Sign in with Google to save a draft.</p>}
+      {authStatus === 'signed-out' && <p className="form-hint">Sign in with Google to save a draft.</p>}
       <button type="submit" className="primary" disabled={!signedIn || send.pending}>
         <Save aria-hidden="true" size={18} /> Save draft
       </button>
@@ -219,10 +220,11 @@ export function CaseFile() {
   return (
     <section className="case-container" aria-labelledby="case-heading">
       <h2 id="case-heading">Case file</h2>
+      {/* Fixed-height cards first, cards that grow after loading last: growth only pushes content below. */}
       <div className="case-grid">
-        <BanTimeline />
         <ReelAnalysis clips={evidenceList} reelId={reelId} onSelect={setSelected} />
-        <AppealDraftForm clip={clip} signedIn={status === 'signed-in'} />
+        <AppealDraftForm clip={clip} authStatus={status} />
+        <BanTimeline />
         <MyAppeals uid={user?.uid ?? null} version={appealsVersion} />
       </div>
     </section>
