@@ -20,13 +20,18 @@ function StoryCard({ story }: StoryProps) {
   );
 }
 
-/** Sprint 1 — high-density incident log strip. A horizontal list on wide screens, swipeable on mobile. */
-export function StoriesStrip({ stories, failed }: { stories: readonly Story[]; failed: boolean }) {
+/**
+ * Sprint 1 — high-density incident log strip. A horizontal list on wide screens, swipeable on mobile.
+ * While loading it renders fixed-height placeholders so the feed below never jumps (Lighthouse CLS).
+ */
+export function StoriesStrip({ stories, failed, loading }: { stories: readonly Story[]; failed: boolean; loading: boolean }) {
   return (
-    <section className="stories" aria-labelledby="stories-heading">
+    <section className="stories" aria-labelledby="stories-heading" aria-busy={loading}>
       <h2 id="stories-heading">Incident stories</h2>
       {failed && <p role="alert">Incident stories are unavailable right now.</p>}
       <ul className="stories__list">
+        {loading &&
+          [0, 1, 2].map((n) => <li key={`story-skeleton-${n}`} className="story story--skeleton" aria-hidden="true" />)}
         {stories.map((story) => (
           <li key={story._id}>
             <StoryCard story={story} />

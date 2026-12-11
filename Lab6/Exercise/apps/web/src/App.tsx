@@ -12,7 +12,7 @@ import { useStories } from './hooks/useStories';
 export default function App() {
   const { user, ready } = useAuthUser();
   const feed = useSocialFeed();
-  const { stories, failed } = useStories();
+  const { stories, failed, loading: storiesLoading } = useStories();
   const [authOpen, setAuthOpen] = useState(false);
 
   return (
@@ -28,7 +28,7 @@ export default function App() {
         <AuthBar user={user} ready={ready} onSignIn={() => setAuthOpen(true)} />
       </header>
       <main id="main-content" className="layout">
-        <StoriesStrip stories={stories} failed={failed} />
+        <StoriesStrip stories={stories} failed={failed} loading={storiesLoading} />
         <div className="layout__columns">
           <div className="layout__side">
             <EvidenceUploadForm signedIn={Boolean(user)} onPosted={feed.addLocalPost} onRequestSignIn={() => setAuthOpen(true)} />
