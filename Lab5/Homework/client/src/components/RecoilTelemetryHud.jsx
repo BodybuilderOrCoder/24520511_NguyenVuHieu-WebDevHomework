@@ -22,7 +22,7 @@ export function RecoilTelemetryHud({ telemetry, zone }) {
       <span>sync {syncOffsetMs} ms</span>
       {regionalVariance !== null && (
         <span className="hud-variance">
-          {signed(regionalVariance)}° vs {zone} baseline {ZONES[zone].baselineRecoilDeg}°
+          {signed(regionalVariance)}° vs {zone} baseline {ZONES[zone].baselineRecoilDeg.toFixed(1)}°
         </span>
       )}
     </section>

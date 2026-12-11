@@ -9,7 +9,11 @@
     "preview": "vite preview",
     "lint": "oxlint",
     "test": "node scripts/vitest.mjs run",
-    "test:watch": "node scripts/vitest.mjs"
+    "test:watch": "node scripts/vitest.mjs",
+    "verify": "node scripts/verify-hw.mjs",
+    "verify:prod": "node scripts/verify-prod.mjs",
+    "evidence": "node scripts/evidence-hw.mjs",
+    "report": "node scripts/build-report.mjs"
   },
   "dependencies": {
     "@lab5hw/shared": "*",

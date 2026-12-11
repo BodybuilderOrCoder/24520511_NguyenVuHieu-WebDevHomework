@@ -22,7 +22,7 @@ describe('RecoilTelemetryHud (Slide 30)', () => {
     expect(region).toHaveTextContent('recoil 14.6°');
     expect(region).toHaveTextContent('sync 12 ms');
     const delta = calcZoneDelta(14.6, 'KR');
-    expect(region).toHaveTextContent(`+${delta.toFixed(1)}° vs KR baseline ${ZONES.KR.baselineRecoilDeg}°`);
+    expect(region).toHaveTextContent(`+${delta.toFixed(1)}° vs KR baseline ${ZONES.KR.baselineRecoilDeg.toFixed(1)}°`);
   });
 
   it('a negative variance keeps its sign and an unknown zone shows no variance', () => {
