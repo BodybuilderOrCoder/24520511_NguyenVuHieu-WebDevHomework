@@ -179,7 +179,8 @@ describe('ReelsFeed — derived filters (HW1)', () => {
 
   it('player buttons, stage and zone selects filter the feed during render', async () => {
     renderFeed();
-    const toolbar = screen.getByRole('search', { name: 'Filter reels' });
+    // jsdom's role map does not know <search> yet (Chrome maps it to role=search; checked in npm run verify).
+    const toolbar = document.querySelector('search[aria-label="Filter reels"]');
     await userEvent.click(within(toolbar).getByRole('button', { name: 'Himass' }));
     expect(within(toolbar).getByRole('button', { name: 'Himass' })).toHaveAttribute('aria-pressed', 'true');
     expect(titles()).toEqual(['Himass handcam POV #01', 'Himass handcam POV #02']);

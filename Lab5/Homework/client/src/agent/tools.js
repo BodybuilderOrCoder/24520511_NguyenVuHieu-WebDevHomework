@@ -1,4 +1,4 @@
-import { fpsBadge } from '../components/ReelCard.jsx';
+import { fpsBadge } from '@lab5hw/shared/telemetry';
 import { postMessage } from '../lib/api.js';
 import { ROOMS } from '../state/appReducer.js';
 import { confirmWithHuman } from './consentStore.js';

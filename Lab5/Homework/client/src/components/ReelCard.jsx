@@ -1,19 +1,21 @@
-import { Pause, Play, ThumbsUp, Volume2, VolumeX } from 'lucide-react';
+import { Check, Pause, Play, Signature, Volume2, VolumeX } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useAppDispatch } from '../context/appContexts.js';
-import { endorseReel } from '../lib/api.js';
+import { signReel } from '../lib/api.js';
+import { currentIdToken } from '../lib/firebase.js';
+import { RecoilTelemetryHud } from './RecoilTelemetryHud.jsx';
 import { TelemetryTicker } from './TelemetryTicker.jsx';
 
-/** HUD badge thresholds (Slide 30): NOMINAL 60fps ± 1%, MARGINAL 55–59, DESYNC < 55. */
-export const fpsBadge = (fps) => (fps >= 59.4 ? 'NOMINAL' : fps >= 55 ? 'MARGINAL' : 'DESYNC');
-
-export function ReelCard({ clip }) {
+/**
+ * @param {{ clip: import('../state/appReducer.js').Clip, uid: string | null, signed: boolean }} props
+ */
+export function ReelCard({ clip, uid, signed }) {
   const dispatch = useAppDispatch();
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [endorse, setEndorse] = useState({ pending: false, error: null });
+  const [sign, setSign] = useState({ pending: false, error: null, note: null });
 
   // Viewport auto-play engine. One observer per card, disconnected on unmount.
   useEffect(() => {
@@ -51,18 +53,24 @@ export function ReelCard({ clip }) {
     setMuted(!muted);
   };
 
-  const onEndorse = async () => {
-    setEndorse({ pending: true, error: null });
+  // HW1 idempotent signature: the server counter is the only source of truth (no optimistic +1).
+  const onSign = async () => {
+    setSign({ pending: true, error: null, note: null });
     try {
-      const updated = await endorseReel(clip._id);
-      dispatch({ type: 'REEL_UPDATED', payload: updated });
-      setEndorse({ pending: false, error: null });
+      const updated = await signReel(clip._id, await currentIdToken());
+      dispatch({ type: 'REEL_SIGNED', uid, payload: updated });
+      setSign({ pending: false, error: null, note: null });
     } catch (err) {
-      setEndorse({ pending: false, error: err.message });
+      if (err.status === 409) {
+        dispatch({ type: 'REEL_ALREADY_SIGNED', uid, reelId: clip._id });
+        setSign({ pending: false, error: null, note: 'You already signed this appeal' });
+      } else {
+        setSign({ pending: false, error: err.message, note: null });
+      }
     }
   };
 
-  const badge = fpsBadge(clip.fps);
+  const signLabel = !uid ? 'Sign in to sign' : signed ? 'Signed' : 'Sign appeal';
   return (
     <article ref={containerRef} className="reel-card" aria-labelledby={`reel-${clip._id}`}>
       <video
@@ -81,13 +89,8 @@ export function ReelCard({ clip }) {
         <track kind="captions" src={clip.videoUrl.replace(/\.webm$/, '.vtt')} srcLang="en" label="English" />
       </video>
       <div className="reel-overlay">
-        <TelemetryTicker items={[`${clip.fps} fps`, `recoil ${clip.verticalRecoilDeg}°`, `sync ${clip.syncOffsetMs} ms`, clip.stage]} />
-        <section className="reel-hud" aria-label="Recoil telemetry">
-          <span className={`hud-badge hud-${badge.toLowerCase()}`}>{badge}</span>
-          <span>{clip.fps} fps</span>
-          <span>recoil {clip.verticalRecoilDeg}°</span>
-          <span>sync {clip.syncOffsetMs} ms</span>
-        </section>
+        <TelemetryTicker items={[`${clip.fps} fps`, `recoil ${clip.verticalRecoilDeg}°`, `sync ${clip.syncOffsetMs} ms`, clip.stage, `${clip.zone} · ${clip.matchId}`]} />
+        <RecoilTelemetryHud telemetry={clip} zone={clip.zone} />
         <h3 id={`reel-${clip._id}`} className="reel-title">
           {clip.title}
         </h3>
@@ -98,13 +101,22 @@ export function ReelCard({ clip }) {
           <button type="button" aria-pressed={muted} aria-label="Mute" onClick={toggleMute}>
             {muted ? <VolumeX aria-hidden="true" size={20} /> : <Volume2 aria-hidden="true" size={20} />}
           </button>
-          <button type="button" className="endorse-button" disabled={endorse.pending} onClick={onEndorse}>
-            <ThumbsUp aria-hidden="true" size={18} /> Endorse ({clip.endorsements})
+          <button
+            type="button"
+            className="endorse-button"
+            aria-pressed={signed}
+            disabled={!uid || signed || sign.pending}
+            onClick={onSign}
+          >
+            {signed ? <Check aria-hidden="true" size={18} /> : <Signature aria-hidden="true" size={18} />} {signLabel} ({clip.endorsements})
           </button>
         </div>
-        {endorse.error && (
+        {sign.note && (
+          <output className="reel-note">{sign.note}</output>
+        )}
+        {sign.error && (
           <p className="reel-error" role="alert">
-            {endorse.error}
+            {sign.error}
           </p>
         )}
       </div>
