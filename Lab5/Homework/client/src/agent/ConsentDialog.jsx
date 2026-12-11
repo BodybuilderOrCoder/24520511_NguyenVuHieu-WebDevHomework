@@ -1,4 +1,4 @@
-import { ShieldAlert } from 'lucide-react';
+import { ShieldAlert, TriangleAlert } from 'lucide-react';
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { getConsentSnapshot, subscribeConsent } from './consentStore.js';
 
@@ -24,25 +24,50 @@ function OpenConsent({ request }) {
       <h2 id="consent-title">
         <ShieldAlert aria-hidden="true" size={20} /> {request.title}
       </h2>
-      <p id="consent-desc">
-        A browser AI agent wants to post this message as you in <strong>{request.roomLabel}</strong>:
-      </p>
-      {/* A text node: markup or instructions inside the message are never interpreted. */}
-      <blockquote className="consent-text">{request.text}</blockquote>
+      <p id="consent-desc">{request.intro}</p>
+      {/* Every value is a React text node: markup or instructions inside it are never interpreted. */}
+      <dl className="consent-fields">
+        {request.fields.map((field) => (
+          <div key={field.label}>
+            <dt>{field.label}</dt>
+            <dd className="consent-text">
+              {Array.isArray(field.value) ? (
+                <ul>
+                  {field.value.map((item, i) => (
+                    // eslint-disable-next-line react/no-array-index-key -- static list, never reordered
+                    <li key={i}>{item}</li>
+                  ))}
+                </ul>
+              ) : (
+                field.value
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {request.warnings.length > 0 && (
+        <ul className="consent-warnings" aria-label="Warnings">
+          {request.warnings.map((warning) => (
+            <li key={warning}>
+              <TriangleAlert aria-hidden="true" size={16} /> {warning}
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="consent-actions">
         <button type="button" onClick={() => request.resolve(false)}>
           Cancel
         </button>
         <button type="button" className="primary" onClick={() => request.resolve(true)}>
-          Approve and post
+          {request.confirmLabel}
         </button>
       </div>
     </dialog>
   );
 }
 
-/** Human-in-the-loop gate for every mutating WebMCP tool (Ex 3.2). */
+/** Human-in-the-loop gate for every mutating WebMCP tool (HW2). */
 export function ConsentDialog() {
   const request = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getConsentSnapshot);
-  return request ? <OpenConsent key={request.roomLabel + request.text} request={request} /> : null;
+  return request ? <OpenConsent key={request.id} request={request} /> : null;
 }

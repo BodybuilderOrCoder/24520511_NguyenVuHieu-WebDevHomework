@@ -1,17 +1,23 @@
 /**
  * Tiny external store for the human consent prompt. A mutating tool awaits `requestConsent()`;
  * <ConsentDialog> renders the pending request and resolves it with true/false.
+ *
+ * @typedef {{ label: string, value: string | string[] }} ConsentField
+ * @typedef {{ title: string, intro: string, fields: ConsentField[], warnings?: string[], confirmLabel: string }} ConsentRequest
  */
 let pending = null;
+let nextId = 1;
 const listeners = new Set();
 const emit = () => listeners.forEach((listener) => listener());
 
-/** @param {{ title: string, roomLabel: string, text: string }} request @returns {Promise<boolean>} */
+/** @param {ConsentRequest} request @returns {Promise<boolean>} */
 export function requestConsent(request) {
   pending?.resolve(false); // a new request supersedes an unanswered one
   return new Promise((resolve) => {
     const entry = {
+      warnings: [],
       ...request,
+      id: nextId++,
       resolve: (approved) => {
         if (pending === entry) {
           pending = null;

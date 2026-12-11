@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { agentAppealJsonSchema } from '@lab5hw/shared/appeal';
 import { AppProvider } from '../context/AppProvider.jsx';
@@ -55,7 +55,12 @@ function Copilot() {
     </>
   );
 }
-const mount = (ui = <Copilot />) => render(<AppProvider init={{ evidenceList: clips }}>{ui}</AppProvider>);
+/** The toolkit is a lazily imported chunk, so registration completes after the dynamic import resolves. */
+const mount = async (ui = <Copilot />, target = () => mc) => {
+  const view = render(<AppProvider init={{ evidenceList: clips }}>{ui}</AppProvider>);
+  await waitFor(() => expect(target().tools.size).toBe(5));
+  return view;
+};
 
 const summary = { sampleCount: 60, fpsMean: 59.9, fpsMin: 59.6, fpsStdDev: 0.1, stabilityPct: 98.3, recoilMeanDeg: 14.2, recoilMaxDeg: 14.6, desyncMaxMs: 1, frameDeltaP95Ms: 16.78, badge: 'NOMINAL' };
 let fetchMock;
@@ -95,32 +100,33 @@ describe('registration lifecycle', () => {
   it('nothing is registered (and nothing breaks) without WebMCP', () => {
     vi.unstubAllGlobals();
     expect('modelContext' in navigator).toBe(false);
-    expect(() => mount()).not.toThrow();
+    expect(() => render(<AppProvider init={{ evidenceList: clips }}><Copilot /></AppProvider>)).not.toThrow();
     expect(mc.tools.size).toBe(0);
   });
 
-  it('StrictMode: each of the 5 tools ends up registered exactly once; unmount removes all', () => {
-    const { unmount } = mount(
+  it('StrictMode: each of the 5 tools ends up registered exactly once; unmount removes all', async () => {
+    const { unmount } = await mount(
       <StrictMode>
         <Copilot />
       </StrictMode>,
     );
     expect([...mc.tools.keys()].sort()).toEqual(ALL_TOOLS);
+    expect(mc.log.filter((l) => l.startsWith('register:'))).toHaveLength(5);
     unmount();
     expect(mc.tools.size).toBe(0);
     expect(mc.log).toContain('unregister:draftCommunityAppeal');
   });
 
-  it('prefers document.modelContext (current Chrome) when present', () => {
+  it('prefers document.modelContext (current Chrome) when present', async () => {
     const docMc = createFakeModelContext();
     document.modelContext = docMc;
-    mount();
+    await mount(undefined, () => docMc);
     expect([...docMc.tools.keys()].sort()).toEqual(ALL_TOOLS);
     expect(mc.tools.size).toBe(0);
   });
 
-  it('three read-only tools, two mutating ones; schemas generated from the shared Zod schemas', () => {
-    mount();
+  it('three read-only tools, two mutating ones; schemas generated from the shared Zod schemas', async () => {
+    await mount();
     const readOnly = [...mc.tools.values()].filter((t) => t.annotations.readOnlyHint).map((t) => t.name).sort();
     expect(readOnly).toEqual(['compareBanTimeline', 'queryEvidenceTelemetry', 'readRoomMessages']);
     expect(mc.tools.get('draftCommunityAppeal').inputSchema).toEqual(agentAppealJsonSchema);
@@ -131,7 +137,7 @@ describe('registration lifecycle', () => {
 
 describe('read-only tools: data vs untrusted content', () => {
   it('queryEvidenceTelemetry returns the server summary; the title is under `untrusted`', async () => {
-    mount();
+    await mount();
     const out = JSON.parse(await mc.tools.get('queryEvidenceTelemetry').execute({ reelId: B }));
     expect(fetchMock).toHaveBeenCalledWith(`http://localhost:3001/api/v2/reels/${B}/telemetry`, expect.anything());
     expect(out).toMatchObject({ ok: true, data: { reelId: B, player: 'tanvuu', zone: 'KR', summary }, notice: UNTRUSTED_NOTICE });
@@ -141,20 +147,20 @@ describe('read-only tools: data vs untrusted content', () => {
   });
 
   it('invalid or unknown reel ids fail before any request', async () => {
-    mount();
+    await mount();
     await expect(mc.tools.get('queryEvidenceTelemetry').execute({ reelId: 'nope' })).rejects.toThrow('reelId');
     await expect(mc.tools.get('compareBanTimeline').execute({ reelId: 'c'.repeat(24) })).rejects.toThrow('Unknown reelId');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('compareBanTimeline returns the server verdict', async () => {
-    mount();
+    await mount();
     const out = JSON.parse(await mc.tools.get('compareBanTimeline').execute({ reelId: A }));
     expect(out.data).toMatchObject({ verdict: 'handcam-covers-flag', offsetMs: 4000 });
   });
 
   it('readRoomMessages sanitises and flags chat text and keeps it out of `data`', async () => {
-    mount();
+    await mount();
     const out = JSON.parse(await mc.tools.get('readRoomMessages').execute({ roomId: 'appeal-hub', limit: 5 }));
     expect(out.data).toEqual({ roomId: 'appeal-hub', count: 2 });
     const [clean, hostile] = out.untrusted.messages;
@@ -198,7 +204,7 @@ describe('draftCommunityAppeal — validate → sanitise → consent → network
   };
 
   it('invalid input (unknown key, numbers) is rejected before any dialog or request', async () => {
-    mount();
+    await mount();
     const tool = mc.tools.get('draftCommunityAppeal');
     await expect(tool.execute({ ...input, verifiedData: { ...input.verifiedData, fpsMean: 60 } })).rejects.toThrow(/Unrecognized key/);
     await expect(tool.execute({ ...input, verifiedData: { ...input.verifiedData, title: 'x' } })).rejects.toThrow(/Title must be at least/);
@@ -208,13 +214,13 @@ describe('draftCommunityAppeal — validate → sanitise → consent → network
 
   it('signed out → fails without asking the human', async () => {
     tokenMock.token = null;
-    mount();
+    await mount();
     await expect(mc.tools.get('draftCommunityAppeal').execute(input)).rejects.toThrow('Sign in with Google');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('shows every field and the injection warning; Cancel → rejected, zero POST', async () => {
-    mount();
+    await mount();
     const pending = mc.tools.get('draftCommunityAppeal').execute(input);
     const dialog = await screen.findByRole('dialog', { name: 'Allow the browser agent to stage an appeal?' });
     expect(within(dialog).getByText(input.verifiedData.summary)).toBeInTheDocument();
@@ -227,7 +233,7 @@ describe('draftCommunityAppeal — validate → sanitise → consent → network
   });
 
   it('Approve → exactly one POST (source: agent, Bearer token) and the drafts list reloads', async () => {
-    mount();
+    await mount();
     const pending = mc.tools.get('draftCommunityAppeal').execute(input);
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Approve and stage draft' }));
     const out = JSON.parse(await pending);
@@ -240,7 +246,7 @@ describe('draftCommunityAppeal — validate → sanitise → consent → network
   });
 
   it('runs the dialog inside client.requestUserInteraction when the browser provides it', async () => {
-    mount();
+    await mount();
     const client = { requestUserInteraction: vi.fn((callback) => callback()) };
     const pending = mc.tools.get('draftCommunityAppeal').execute(input, client);
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Approve and stage draft' }));
@@ -251,7 +257,7 @@ describe('draftCommunityAppeal — validate → sanitise → consent → network
 
 describe('sendSupportMessage (exercise tool, new consent shape)', () => {
   it('shows room + exact text; Cancel posts nothing', async () => {
-    mount();
+    await mount();
     const pending = mc.tools.get('sendSupportMessage').execute({ roomId: 'appeal-hub', message: '<img src=x onerror=alert(1)> please review' });
     const dialog = await screen.findByRole('dialog', { name: 'Allow the browser agent to post?' });
     expect(within(dialog).getByText('Community Appeal Hub')).toBeInTheDocument();
@@ -264,7 +270,7 @@ describe('sendSupportMessage (exercise tool, new consent shape)', () => {
   });
 
   it('Approve → one POST with via: agent', async () => {
-    mount();
+    await mount();
     const pending = mc.tools.get('sendSupportMessage').execute({ roomId: 'hen-ho', message: 'Agent drafted appeal' });
     await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Approve and post' }));
     await expect(pending).resolves.toContain('"posted":true');
@@ -274,7 +280,7 @@ describe('sendSupportMessage (exercise tool, new consent shape)', () => {
   });
 
   it('rejects invalid input before asking the human', async () => {
-    mount();
+    await mount();
     const tool = mc.tools.get('sendSupportMessage');
     await expect(tool.execute({ roomId: 'admin', message: 'x' })).rejects.toThrow('roomId must be one of');
     await expect(tool.execute({ roomId: 'hen-ho', message: '​  ' })).rejects.toThrow('message must be 1-500 characters');
