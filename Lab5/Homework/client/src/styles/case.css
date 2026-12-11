@@ -1,0 +1,202 @@
+/* HW2 — case file (human side of the agent tools). */
+.case-container {
+  container-type: inline-size;
+  container-name: caseFile;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.case-container h2 {
+  font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+}
+
+.case-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@container caseFile (min-width: 52rem) {
+  .case-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.case-card {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.case-card h3 {
+  font-size: 1.05rem;
+}
+
+.disclaimer,
+.form-hint,
+.draft-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.timeline {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  border-left: 3px solid var(--border);
+  padding-left: var(--space-3);
+}
+
+.timeline li {
+  display: grid;
+  gap: 0 var(--space-2);
+}
+
+.timeline time {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.timeline-ban span:first-of-type {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.match-id {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.case-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+}
+
+.case-stats dt {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.verdict {
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+}
+
+.form-field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.form-field label {
+  font-weight: 600;
+}
+
+.case-card input,
+.case-card textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: var(--target);
+  padding: var(--space-2) var(--space-3);
+}
+
+.case-card [aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.field-error {
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+.form-ok {
+  color: var(--tanvuu);
+  font-weight: 600;
+}
+
+.appeal-form .primary,
+.consent-actions .primary {
+  justify-self: start;
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+
+.draft-list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.draft-list li {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.draft-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.draft-flags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--danger);
+  font-size: 0.9rem;
+}
+
+/* Consent dialog fields and warnings (generalised for every mutating tool). */
+.consent-fields {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.consent-fields dt {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.consent-fields ul {
+  padding-left: var(--space-4);
+}
+
+.consent-warnings {
+  list-style: none;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.consent-warnings li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}

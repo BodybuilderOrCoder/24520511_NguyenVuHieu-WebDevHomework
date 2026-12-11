@@ -3,6 +3,7 @@
 
 @import './reels.css';
 @import './chat.css';
+@import './case.css';
 
 :root {
   --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
