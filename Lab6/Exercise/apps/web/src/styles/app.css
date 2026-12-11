@@ -35,6 +35,9 @@ img {
 
 .skip-link {
   position: absolute;
+  min-height: var(--target);
+  display: inline-flex;
+  align-items: center;
   left: var(--space-2);
   top: -100px;
   background: var(--color-primary);
@@ -192,6 +195,9 @@ h2 {
   display: grid;
   gap: var(--space-2);
   height: 100%;
+  /* Same reserved height for the loading placeholder and the real card: no layout shift (CLS). */
+  min-height: 15rem;
+  align-content: start;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -204,6 +210,15 @@ h2 {
 }
 .story--critical {
   border-top-color: var(--color-danger);
+}
+.story--skeleton {
+  background: var(--color-skeleton);
+  border-top-color: var(--color-skeleton);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.story > button {
+  align-self: end;
+  justify-self: start;
 }
 .story__player {
   font-weight: 700;
@@ -368,6 +383,8 @@ progress {
 
 /* ---------- Auth ---------- */
 .auth-bar {
+  /* "Checking session…" and the Sign in button occupy the same height, so the header never grows. */
+  min-height: var(--target);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
