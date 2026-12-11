@@ -40,7 +40,7 @@ describe('MCP v2 server over stdio (Ex 2.1 / Sprint 3)', () => {
     const result = await client.callTool({ name: 'check_env_leaks', arguments: { dir: 'planted' } });
     expect(result.isError).toBe(true);
     expect(result.structuredContent).toMatchObject({ clean: false });
-    expect((result.structuredContent as { findings: unknown[] }).findings.length).toBeGreaterThanOrEqual(4);
+    expect((result.structuredContent as { findings: unknown[] }).findings.length).toBeGreaterThanOrEqual(5);
   });
 
   it('planted unlabelled button → isError true', async () => {

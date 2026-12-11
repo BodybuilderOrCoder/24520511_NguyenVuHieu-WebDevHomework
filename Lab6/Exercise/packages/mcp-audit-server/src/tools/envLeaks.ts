@@ -25,6 +25,12 @@ const RULES: { rule: string; pattern: RegExp }[] = [
 
 // Values that are obviously not credentials (templates, env lookups, test placeholders).
 const PLACEHOLDER = /example|placeholder|changeme|not[-_]?real|dummy|your[-_]|xxxx|\$\{|process\.env|import\.meta\.env|<[^>]+>/i;
+// ALL_CAPS keys are enum / error-code maps (`MISSING_PASSWORD: 'missing-password'` in the Firebase bundle),
+// and a hostname is an address, not a credential.
+const ENUM_KEY = /^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\s*[:=]/;
+const HOSTNAME = /^(?:[a-z0-9-]+\.)+[a-z]{2,}$/;
+// Explicit, reviewable exemption on the same or the previous line (like `gitleaks:allow`), with a reason.
+const ALLOW_MARKER = /mcp-audit-allow:\s*\S/;
 
 const TEXT_FILE = /\.(?:[cm]?[jt]sx?|json|ya?ml|md|html|txt|toml|ini|cfg|conf|properties|sh|ps1)$/i;
 const DOTENV = /^\.env(?:\..+)?$/;
@@ -54,8 +60,11 @@ export async function scanEnvLeaks(root: string, dir: string) {
     for (const { rule, pattern } of RULES) {
       for (const match of text.matchAll(pattern)) {
         const value = match[1] ?? match[0];
-        if (rule === 'hardcoded-secret-assignment' && PLACEHOLDER.test(match[0])) continue;
-        findings.push({ file: rel, line: lineOf(text, match.index), rule, excerpt: mask(value) });
+        if (rule === 'hardcoded-secret-assignment' && (PLACEHOLDER.test(match[0]) || ENUM_KEY.test(match[0]) || HOSTNAME.test(value))) continue;
+        const line = lineOf(text, match.index);
+        const lines = text.split('\n');
+        if (ALLOW_MARKER.test(lines[line - 1] ?? '') || ALLOW_MARKER.test(lines[line - 2] ?? '')) continue;
+        findings.push({ file: rel, line, rule, excerpt: mask(value) });
       }
     }
   }

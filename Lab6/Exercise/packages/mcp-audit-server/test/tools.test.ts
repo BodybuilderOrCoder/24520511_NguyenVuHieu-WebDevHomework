@@ -10,7 +10,8 @@ describe('check_env_leaks logic', () => {
     const result = await scanEnvLeaks(root, 'planted');
     expect(result.clean).toBe(false);
     expect(result.findings.map((f) => f.rule).sort()).toEqual(
-      ['aws-access-key-id', 'env-file-not-gitignored', 'hardcoded-secret-assignment', 'hardcoded-secret-assignment', 'heroku-endpoint'].sort(),
+      // incl. a plain passphrase without digits: the identifier filters must not hide it
+      ['aws-access-key-id', 'env-file-not-gitignored', 'hardcoded-secret-assignment', 'hardcoded-secret-assignment', 'hardcoded-secret-assignment', 'heroku-endpoint'].sort(),
     );
     const serialized = JSON.stringify(result);
     expect(serialized).not.toContain(FAKE_AWS_KEY);
@@ -18,7 +19,7 @@ describe('check_env_leaks logic', () => {
     expect(result.findings.find((f) => f.rule === 'aws-access-key-id')).toMatchObject({ file: 'planted/src/config.ts', line: 1 });
   });
 
-  it('reports a clean tree when secrets come from env lookups', async () => {
+  it('reports a clean tree for env lookups, ALL_CAPS error-code maps, hostnames and allow-marked test credentials', async () => {
     const root = await makeFixtureRoot();
     expect(await scanEnvLeaks(root, 'clean')).toMatchObject({ clean: true, findings: [] });
   });
