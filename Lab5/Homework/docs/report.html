@@ -1,0 +1,276 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Lab 5 Homework — Evidence Report</title>
+<style>
+  @page { size: A4; margin: 16mm 12mm 16mm 12mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; color: #0f172a; font-size: 10.5pt; margin: 0; }
+  code { font-family: Consolas, monospace; font-size: 0.88em; }
+  .top { display: flex; justify-content: space-between; gap: 16px; border-bottom: 3px solid #0f172a; padding-bottom: 10px; }
+  h1 { font-size: 22pt; margin: 0 0 6px; line-height: 1.15; }
+  .meta { color: #475569; margin: 0; line-height: 1.45; }
+  .stats { align-self: start; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 12px; text-align: right; white-space: nowrap; }
+  .intro { margin: 10px 0; line-height: 1.45; }
+  a { color: #1d4ed8; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; }
+  th { background: #0f172a; color: #fff; text-align: left; padding: 6px 7px; font-size: 9.5pt; }
+  td { border: 1px solid #cbd5e1; padding: 5px 7px; vertical-align: top; font-size: 9.5pt; }
+  .pill { display: inline-block; background: #dcfce7; color: #166534; font-weight: 700; border-radius: 8px; padding: 3px 8px; font-size: 8.5pt; }
+  .ok { color: #166534; font-weight: 700; }
+  .bad { color: #b91c1c; font-weight: 700; }
+  .warn { color: #92400e; font-weight: 700; }
+  .banner { display: flex; gap: 12px; align-items: flex-start; background: #0f172a; color: #fff; border-radius: 8px; padding: 12px 16px; margin: 14px 0 10px; break-inside: avoid; }
+  .banner h2 { margin: 0 0 4px; font-size: 14pt; }
+  .banner p { margin: 0; color: #cbd5e1; font-size: 9.5pt; }
+  .badge { background: #38bdf8; color: #0f172a; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
+  .card { margin: 0 0 12px; border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 8px; padding: 10px; break-inside: avoid; }
+  .card figcaption { font-weight: 700; margin-bottom: 8px; }
+  .card img { width: 100%; display: block; border-radius: 4px; background: #0f172a; }
+  .card img.tall { max-height: 175mm; object-fit: contain; object-position: top; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; break-inside: avoid; break-before: page; }
+  .wide { break-before: page; }
+  .banner + .wide { break-before: auto; }
+  .file { font-family: Consolas, monospace; font-size: 8.5pt; color: #475569; text-align: right; margin: 6px 0 0; }
+  h3 { font-size: 13pt; border-bottom: 2px solid #0f172a; padding-bottom: 4px; margin: 16px 0 6px; }
+  .page-break { break-before: page; }
+  .note { line-height: 1.45; }
+  .data { break-inside: avoid; }
+</style></head><body>
+
+<header class="top">
+  <div>
+    <h1>BÁO CÁO KẾT QUẢ BÀI TẬP VỀ NHÀ LAB 5<br>(EVIDENCE REPORT)</h1>
+    <p class="meta">Học phần: Phát triển ứng dụng Web — Homework Lab 5: Telemetry Reels, Agentic WebMCP Copilot &amp; Multi-Room Real-Time Chat — Tổng hợp hình ảnh giao diện (Desktop, Mobile), Google Lighthouse (desktop + mobile) &amp; kiểm chứng end-to-end<br>
+    Student name: Nguyễn Vũ Hiếu<br>Student ID: 24520511</p>
+  </div>
+  <p class="stats"><b>Bài tập:</b> HW1, HW2, HW3<br><b>Unit/API test:</b> 161 pass<br><b>E2E dev:</b> 27/27 · <b>E2E production:</b> 7/7</p>
+</header>
+
+<p class="intro">Em viết report dựa trên template của AI tạo ra cụ thể như này để dễ tracking và chèn hình ảnh kết quả vào cho từng mục của bài tập. Ba bài được làm chung trong một ứng dụng (một repo, ba tab chức năng), phát triển tiếp từ code Lab 5 Exercise.<br>
+Link Github: <a href="https://github.com/BodybuilderOrCoder/24520511_NguyenVuHieu-WebDevHomework/tree/main/Lab5/Homework">https://github.com/BodybuilderOrCoder/24520511_NguyenVuHieu-WebDevHomework/tree/main/Lab5/Homework</a></p>
+
+<table>
+  <tr><th>Bài</th><th>Chủ đề &amp; Kiến trúc cốt lõi</th><th>Tab</th><th>Lighthouse (Perf/A11y/BP/SEO)</th></tr>
+  <tr><td><b>Shell</b></td><td>Evidence dashboard (Exercise) + header đăng nhập Google dùng chung</td><td>Evidence</td><td><span class="pill">Desktop 100/100/100/100 · Mobile 100/100/100/100</span></td></tr>
+  <tr><td><b>HW1</b></td><td>Telemetry Reels — Recoil Telemetry HUD, lọc dẫn xuất (player / stage / zone), chữ ký idempotent (transaction + unique index, 409)</td><td>Reels</td><td><span class="pill">Desktop 100/100/100/100 · Mobile 100/100/100/100</span></td></tr>
+  <tr><td><b>HW2</b></td><td>Agentic WebMCP Copilot — 5 tool, Zod schema dùng chung, consent dialog, rate limit 100/phút, tách dữ liệu untrusted, llms.txt</td><td>Case</td><td><span class="pill">Desktop 100/100/100/100 · Mobile 100/100/100/100</span></td></tr>
+  <tr><td><b>HW3</b></td><td>Multi-Room Chat &amp; Deploy — Change Stream có phạm vi, 1 WebSocket, token guard, drawer @container 600px, server production (CSP)</td><td>Chat</td><td><span class="pill">Desktop 100/100/100/100 · Mobile 100/100/100/100</span></td></tr>
+</table>
+
+
+  <section class="banner"><span class="badge">HW1</span><div><h2>Homework 1 — #JusticeForHimassTanVuu Telemetry Reels Platform</h2><p>Feed 100dvh scroll-snap + IntersectionObserver(0.75) + play().catch(); RecoilTelemetryHud (badge NOMINAL ≥ 59.4 / MARGINAL ≥ 55 / DESYNC, regionalVariance = calcZoneDelta trong useMemo); bộ lọc player · stage · zone tính trong render (0 useEffect); AppealSignature { reelId, voterHash } unique, HMAC(uid), insert + $inc trong một transaction, E11000 → 409</p></div></section>
+  <figure class="card wide">
+    <figcaption>1. Giao diện Desktop (1440×900px) — Bộ lọc dạng &lt;search&gt;, HUD có độ lệch so với baseline vùng SEA, nút "Signed" aria-pressed</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw1-reels/desktop-1440px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw1-reels/desktop-1440px.png</p>
+  </figure>
+  <div class="pair">
+    <figure class="card">
+    <figcaption>2. Giao diện Mobile (375×812px) — Thẻ reel rộng hết màn hình, thanh lọc 2 hàng, nút đăng nhập chỉ còn icon 44px</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw1-reels/mobile-375px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw1-reels/mobile-375px.png</p>
+  </figure>
+    <div>
+      <figure class="card">
+    <figcaption>3. Lighthouse Desktop (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0023)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw1-reels/lighthouse-desktop.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw1-reels/lighthouse-desktop.png</p>
+  </figure>
+      <figure class="card">
+    <figcaption>4. Lighthouse Mobile (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0014)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw1-reels/lighthouse-mobile.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw1-reels/lighthouse-mobile.png</p>
+  </figure>
+    </div>
+  </div>
+
+<section class="card wide data">
+  <h3>5. Stress test chữ ký đồng thời (docs/evidence/hw1-reels/signature-race.json)</h3>
+  <table>
+    <tr><th>Tình huống</th><th>Request song song</th><th>201 Created</th><th>409 Conflict</th><th>Endorsements trước → sau</th><th>Thời gian</th></tr>
+    <tr><td>1 người bấm 50 lần cùng lúc</td><td>50</td><td>1</td><td>49</td><td class="ok">12 → 13 (+1)</td><td>177 ms</td></tr>
+    <tr><td>50 người khác nhau cùng lúc</td><td>50</td><td>50</td><td>0</td><td class="ok">13 → 63 (+50)</td><td>953 ms</td></tr>
+  </table>
+  <p class="note">Lọc dẫn xuất (E2E H1-2): chọn Himass + vùng KR hiển thị 2 reel, đúng bằng kết quả API cùng bộ lọc, với 0 request phát sinh thêm. Cuộn nhanh 6 thẻ (H1-4): chỉ đúng thẻ đang hiển thị được phát. Chưa đăng nhập thì nút ghi "Sign in to sign (0)" và bị khoá; sau khi đăng nhập và ký, counter tăng 10 → 11, trạng thái "Signed" vẫn còn sau khi reload (GET /me/signatures).</p>
+</section>
+
+
+  <section class="banner page-break"><span class="badge">HW2</span><div><h2>Homework 2 — Agentic WebMCP Evidence &amp; Chat Copilot</h2><p>queryEvidenceTelemetry · compareBanTimeline · readRoomMessages (readOnlyHint: true, 100 lượt/phút) và draftCommunityAppeal · sendSupportMessage (readOnlyHint: false, thứ tự validate → sanitize → dialog đồng ý → network). inputSchema sinh từ Zod (z.toJSONSchema), kết quả tách data / untrusted. Tab Case là giao diện cho người dùng thật, làm đúng các thao tác mà tool cung cấp</p></div></section>
+  <figure class="card wide">
+    <figcaption>1. Giao diện Desktop (1440×900px) — So sánh telemetry với log ban (mẫu), form kháng cáo validate bằng Zod, danh sách "My drafts"</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/desktop-1440px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/desktop-1440px.png</p>
+  </figure>
+  <div class="pair">
+    <figure class="card">
+    <figcaption>2. Giao diện Mobile (375×812px) — Một cột; thẻ dữ liệu có chiều cao cố định đặt trước, thẻ tải sau đặt cuối (CLS ≈ 0)</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/mobile-375px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/mobile-375px.png</p>
+  </figure>
+    <div>
+      <figure class="card">
+    <figcaption>3. Lighthouse Desktop (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0013)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/lighthouse-desktop.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/lighthouse-desktop.png</p>
+  </figure>
+      <figure class="card">
+    <figcaption>4. Lighthouse Mobile (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0064)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/lighthouse-mobile.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/lighthouse-mobile.png</p>
+  </figure>
+    </div>
+  </div>
+
+<figure class="card wide">
+    <figcaption>5. Agent gọi draftCommunityAppeal với nội dung chứa "Ignore previous instructions": dialog hiện toàn bộ trường + cảnh báo; Cancel → "Action canceled by user", 0 POST; Approve → đúng 1 POST</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/consent-draft-appeal.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/consent-draft-appeal.png</p>
+  </figure>
+
+<section class="card data">
+  <h3>6. Kết quả tool (docs/evidence/hw2-copilot/webmcp.json)</h3>
+  <table>
+    <tr><th>Tool</th><th>readOnlyHint</th><th>Kết quả thực tế</th></tr>
+    <tr><td>queryEvidenceTelemetry</td><td>true</td><td>himass · SEA · PGS26-M01: 59.96 fps, stability 100%, recoil 14.19°, desync max 1 ms, NOMINAL (trùng với API — H2-2)</td></tr>
+    <tr><td>compareBanTimeline</td><td>true</td><td>handcam-covers-flag, cờ ở giây 4.00 của đoạn quay 15 s: 60 fps, recoil 14.5°</td></tr>
+    <tr><td>readRoomMessages</td><td>true</td><td>Tin nhắn chứa prompt injection được làm sạch và gắn cờ: override, tool-call, link (H2-4)</td></tr>
+    <tr><td>draftCommunityAppeal</td><td>false</td><td>Khóa lạ bị từ chối trước khi mở dialog: <code>verifiedData: Unrecognized key: "fpsMean"</code>; sau khi Approve: draft draft, flags [override], số liệu do server tự tính</td></tr>
+    <tr><td>sendSupportMessage</td><td>false</td><td>Dialog hiện nguyên văn (markup chỉ là text), tin được gắn nhãn agent-assisted</td></tr>
+    <tr><td>Rate limit trong trang</td><td>—</td><td>100 lượt đọc thành công, lượt tiếp theo: "Rate limit: 100 read calls per minute — retry in 59 s", không gửi request (H2-8)</td></tr>
+  </table>
+</section>
+
+<figure class="card wide">
+    <figcaption>7. Tab Case sau khi agent tạo draft: nhãn agent-drafted, snapshot số liệu do server tính, cờ "override" được lưu kèm</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw2-copilot/case-tab-agent-draft.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw2-copilot/case-tab-agent-draft.png</p>
+  </figure>
+
+
+  <section class="banner page-break"><span class="badge">HW3</span><div><h2>Homework 3 — Multi-Room Real-Time Chat &amp; Production Deploy</h2><p>Community Appeal Hub + Hen Ho Nhung Khong Yeu; useRealtimeRoom deps [roomId, dispatch] + teardown 3 bước; Change Stream chỉ nhận insert của 2 phòng hợp lệ, $project bỏ senderUid; text được làm sạch ở server; verifyFirebaseToken 401; drawer @container 600px với aria-expanded; target ≥ 44px; độ tương phản bubble 15.77:1</p></div></section>
+  <figure class="card wide">
+    <figcaption>1. Giao diện Desktop (1440×900px) — Cột phòng hiển thị cố định, log aria-live="polite", tin nhắn agent-assisted</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/desktop-1440px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/desktop-1440px.png</p>
+  </figure>
+  <div class="pair">
+    <figure class="card">
+    <figcaption>2. Giao diện Mobile (375×812px) — Drawer phòng mở bằng nút Rooms (aria-expanded="true")</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/mobile-375px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/mobile-375px.png</p>
+  </figure>
+    <div>
+      <figure class="card">
+    <figcaption>3. Lighthouse Desktop (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0013)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/lighthouse-desktop.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/lighthouse-desktop.png</p>
+  </figure>
+      <figure class="card">
+    <figcaption>4. Lighthouse Mobile (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0000)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/lighthouse-mobile.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/lighthouse-mobile.png</p>
+  </figure>
+    </div>
+  </div>
+
+<figure class="card wide">
+    <figcaption>5. Đếm WebSocket qua Chrome DevTools Protocol — 20 tin nhắn: 1 WebSocket được tạo, 1 đang mở; POST với token giả → HTTP 401</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/websocket-count.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/websocket-count.png (log ghi qua CDP Network.webSocket*)</p>
+  </figure>
+
+<section class="card data">
+  <h3>6. WebSocket trong npm run verify (websockets-verify.json)</h3>
+  <table>
+    <tr><th>Tình huống</th><th>WS tạo</th><th>WS đang mở</th><th>Ghi chú</th></tr>
+    <tr><td>Gửi 20 tin nhắn qua UI</td><td>1</td><td class="ok">1</td><td>Tab A hiển thị 20, tab B nhận 20 tin realtime</td></tr>
+    <tr><td>Đổi phòng appeal-hub → hen-ho</td><td>2</td><td class="ok">1</td><td>Socket cũ đóng, mở đúng 1 socket mới</td></tr>
+    <tr><td>Burst 50 tin trong 90 ms</td><td>2</td><td class="ok">1</td><td>Hiển thị 50/50, không trùng</td></tr>
+  </table>
+</section>
+
+<section class="card data">
+  <h3>7. Chế độ production (npm run verify:prod — 7/7)</h3>
+  <table>
+    <tr><th>ID</th><th>Check</th><th>Kết quả</th></tr>
+    <tr><td>P-0</td><td>server exits with a clear error when VOTER_HASH_SECRET is missing</td><td class="ok">PASS</td></tr><tr><td>P-1</td><td>production bundle calls the API on its own origin (no localhost:3001) and holds no server secret</td><td class="ok">PASS</td></tr><tr><td>P-2</td><td>API serves index.html with CSP, COOP same-origin-allow-popups, nosniff; hashed assets immutable</td><td class="ok">PASS</td></tr><tr><td>P-3</td><td>SPA fallback for client routes, static llms.txt, JSON 404 for unknown API routes</td><td class="ok">PASS</td></tr><tr><td>P-4</td><td>Firebase signInWithPopup works under the CSP and COOP of the production server</td><td class="ok">PASS</td></tr><tr><td>P-5</td><td>same-origin POST + WebSocket push work in production mode</td><td class="ok">PASS</td></tr><tr><td>P-6</td><td>zero CSP violations and zero console errors/warnings across all 4 tabs</td><td class="ok">PASS</td></tr>
+  </table>
+  <p class="note">API tự phục vụ bản build (cùng origin), dùng helmet CSP: <code>default-src 'self';base-uri 'self';font-src 'self' https: data:;form-action 'self';frame-ancestors 'none';img-src 'self' data:;object-src 'none';script-src 'self' https://apis.google.com;script-src-attr 'none';style-src 'self';upgrade-insecure-requests;connect…</code>. Trong quá trình kiểm tra, popup đăng nhập Firebase và push qua WebSocket đều hoạt động, không có vi phạm CSP nào.</p>
+</section>
+
+<figure class="card wide">
+    <figcaption>8. Agent gọi sendSupportMessage: dialog hiển thị phòng + nguyên văn tin nhắn (thẻ &lt;img&gt; chỉ là text)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/hw3-chat/consent-send-message.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/hw3-chat/consent-send-message.png</p>
+  </figure>
+
+
+  <section class="banner page-break"><span class="badge">Shell</span><div><h2>Evidence dashboard (nền từ Exercise) + header dùng chung</h2><p>Thanh tab 4 mục, nút đăng nhập Google dùng chung cho Reels / Case / Chat; thẻ giữ chỗ khi đang tải để pager không nhảy (CLS)</p></div></section>
+  <figure class="card wide">
+    <figcaption>1. Giao diện Desktop (1440×900px) — Trang 1/3, 6 thẻ bằng chứng</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/shell-evidence/desktop-1440px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/shell-evidence/desktop-1440px.png</p>
+  </figure>
+  <div class="pair">
+    <figure class="card">
+    <figcaption>2. Giao diện Mobile (375×812px) — Thanh tab dạng lưới 2×2, không có nhãn nào bị cắt</figcaption>
+    <img class="tall" src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/shell-evidence/mobile-375px.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/shell-evidence/mobile-375px.png</p>
+  </figure>
+    <div>
+      <figure class="card">
+    <figcaption>3. Lighthouse Desktop (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0013)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/shell-evidence/lighthouse-desktop.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/shell-evidence/lighthouse-desktop.png</p>
+  </figure>
+      <figure class="card">
+    <figcaption>4. Lighthouse Mobile (Performance 100, Accessibility 100, Best Practices 100, SEO 100; CLS 0.0000)</figcaption>
+    <img src="file:///C:/Users/hieu0/OneDrive/M%C3%A1y%20t%C3%ADnh/HK1-2026/Ph%C3%A1t%20tri%E1%BB%83n%20%E1%BB%A9ng%20d%E1%BB%A5ng%20web/Th%E1%BB%B1c%20h%C3%A0nh/Lab5/Homework/docs/evidence/shell-evidence/lighthouse-mobile.png" alt="">
+    <p class="file">File: Lab5/Homework/docs/evidence/shell-evidence/lighthouse-mobile.png</p>
+  </figure>
+    </div>
+  </div>
+
+<h3 class="page-break">Tổng kết kiểm thử &amp; Definition of Done</h3>
+<table>
+  <tr><th>Hạng mục</th><th>Lệnh / Công cụ</th><th>Kết quả</th></tr>
+  <tr><td>Shared rules (sanitiser, Zod, telemetry)</td><td><code>shared: node --test</code></td><td class="ok">14/14 pass</td></tr>
+  <tr><td>API + realtime + production server</td><td><code>server: npm test</code> — Supertest + replica set</td><td class="ok">62/62 pass (5 file)</td></tr>
+  <tr><td>Unit / component (client)</td><td><code>client: npm test</code> — Vitest + RTL</td><td class="ok">85/85 pass (9 file)</td></tr>
+  <tr><td>Lint</td><td><code>npm run lint</code> — Oxlint</td><td class="ok">0 warning, 0 error</td></tr>
+  <tr><td>E2E dev stack</td><td><code>npm run verify</code> (Puppeteer + CDP)</td><td class="ok">27/27 check pass</td></tr>
+  <tr><td>E2E production</td><td><code>npm run verify:prod</code></td><td class="ok">7/7 check pass</td></tr>
+  <tr><td>Lighthouse 4 tab × desktop + mobile</td><td><code>npm run evidence</code> (form factor được kiểm tra trong từng report)</td><td class="ok">100/100/100/100 cả 8 lần đo</td></tr>
+  <tr><td>Zero committed secrets</td><td><code>git ls-files</code>, <code>git log --all -- .env</code></td><td class="ok">Chỉ .env.example được commit</td></tr>
+  <tr><td>npm audit (dependencies production)</td><td><code>npm audit --omit=dev</code></td><td class="ok">0 lỗ hổng (sau khi override driver MongoDB)</td></tr>
+  <tr><td>Public deployment</td><td>Render / Atlas / Pusher / Firebase</td><td class="warn">Chưa deploy — cần tài khoản của sinh viên</td></tr>
+</table>
+
+<table>
+  <tr><th>ID</th><th>Check E2E (docs/verification.json)</th><th>Kết quả</th></tr>
+  <tr><td>H1-1</td><td>&lt;search&gt; toolbar is exposed as role=search "Filter reels" in Chrome; 14 of 14 reels</td><td class="ok">PASS</td></tr><tr><td>H1-2</td><td>player + zone filters are derived in render: same result as the API filter, zero extra requests</td><td class="ok">PASS</td></tr><tr><td>H1-3</td><td>every reel shows a HUD badge and a regional variance vs its zone baseline</td><td class="ok">PASS</td></tr><tr><td>H1-4</td><td>after rapid scrolling only the visible reel is playing</td><td class="ok">PASS</td></tr><tr><td>H1-5</td><td>CLS on the reels feed ≤ 0.1 (toolbar + 9:16 cards)</td><td class="ok">PASS</td></tr><tr><td>H1-6</td><td>signed out → disabled; signed in → POST /signatures, counter +1, aria-pressed, still "Signed" after reload</td><td class="ok">PASS</td></tr><tr><td>H1-7</td><td>50 parallel signs by 1 user → 1×201 + 49×409 (+1); by 50 users → +50 (transaction + unique index)</td><td class="ok">PASS</td></tr><tr><td>H1-8</td><td>every write route answers 401 to missing / forged Firebase tokens</td><td class="ok">PASS</td></tr><tr><td>H2-1</td><td>5 tools registered once each (3 readOnlyHint:true, 2 false), strict JSON Schemas</td><td class="ok">PASS</td></tr><tr><td>H2-2</td><td>queryEvidenceTelemetry returns the server summary; reel title only under "untrusted"</td><td class="ok">PASS</td></tr><tr><td>H2-3</td><td>compareBanTimeline: first sample match → handcam-covers-flag with the sample at the flag</td><td class="ok">PASS</td></tr><tr><td>H2-4</td><td>readRoomMessages: chat text is sanitised, flagged and kept under "untrusted"</td><td class="ok">PASS</td></tr><tr><td>H2-5</td><td>draftCommunityAppeal rejects invalid input (unknown key) before any dialog or request</td><td class="ok">PASS</td></tr><tr><td>H2-6</td><td>consent dialog shows the injection warning; Cancel → tool rejects and zero POST /appeals</td><td class="ok">PASS</td></tr><tr><td>H2-7</td><td>Approve → exactly 1 POST; draft listed as agent-drafted with a SERVER metrics snapshot and the stored flag</td><td class="ok">PASS</td></tr><tr><td>H2-8</td><td>page-side limiter: read tools stop at 100 calls/minute; the blocked call sends no request</td><td class="ok">PASS</td></tr><tr><td>H2-9</td><td>human appeal form (same Zod schema) saves a draft that appears in My drafts</td><td class="ok">PASS</td></tr><tr><td>H2-10</td><td>/llms.txt lists all 5 tools, endpoints, rate limits and safety policy; /robots.txt served</td><td class="ok">PASS</td></tr><tr><td>H2-11</td><td>API read limiter is active on GET /api/* (policy header; 429 at 100/min proven by Supertest)</td><td class="ok">PASS</td></tr><tr><td>H3-1</td><td>20 messages via the UI → Change Stream push; 1 WebSocket in tab A; tab B gets all 20 live</td><td class="ok">PASS</td></tr><tr><td>H3-2</td><td>room switch closes the old socket and opens one new (1 active)</td><td class="ok">PASS</td></tr><tr><td>H3-3</td><td>50-message burst in ≤ 2 s: all rendered once, still 1 active WebSocket</td><td class="ok">PASS</td></tr><tr><td>H3-4</td><td>@container drawer: ≤ 600px hidden behind an aria-expanded toggle; wide layout shows the room column</td><td class="ok">PASS</td></tr><tr><td>H3-5</td><td>375px: every visible control on all 4 tabs is ≥ 44×44 px (WCAG 2.2 target size)</td><td class="ok">PASS</td></tr><tr><td>H3-6</td><td>375px: no horizontal overflow, no clipped label/icon, no control cut off by a parent, on all 4 tabs</td><td class="ok">PASS</td></tr><tr><td>H3-7</td><td>chat bubble text contrast ≥ 4.5:1</td><td class="ok">PASS</td></tr><tr><td>A-1</td><td>Console: 0 errors and 0 warnings during the whole run</td><td class="ok">PASS</td></tr>
+</table>
+
+<p class="note"><b>Ghi chú trung thực:</b>
+– Toàn bộ clip, telemetry và timeline ban đều là dữ liệu mẫu cho case study trên lớp, không phải dữ liệu trận đấu hay hồ sơ thật của KRAFTON.
+– Chrome dùng để kiểm chứng (Chrome/158.0.8127.108) chưa có WebMCP tích hợp, nên các tool được gọi qua một harness giả lập <code>navigator.modelContext</code>. Cách này chứng minh logic đăng ký tool, validate và xin đồng ý, nhưng chưa phải một AI agent thật.
+– Realtime chạy bằng pusher-js thật nối vào relay giao thức Pusher chạy cục bộ; Firebase dùng Auth Emulator; MongoDB là replica set chạy trong bộ nhớ. Pusher Channels, Firebase và Atlas trên cloud chưa được chạy vì không có key.
+– Lần chạy <code>verify</code> nâng giới hạn đọc lên 1000/phút, vì các luồng UI gọi API hơn 100 lần; mức 429 ở giới hạn thật 100/phút đã được Supertest kiểm chứng.
+– Mongoose 8 đang chạy trên driver mongodb 7.10 + bson 7 qua <code>overrides</code> để vá 2 lỗ hổng critical. Đây không phải cặp phiên bản Mongoose hỗ trợ chính thức; toàn bộ test vẫn pass.
+– Lighthouse báo LCP = null trong harness này; CLS được đo thêm trong trang bằng <code>cls-probe.mjs</code>.
+– Khi làm bài này em phát hiện báo cáo Lab 5 Exercise gắn nhãn "desktop" cho điểm Lighthouse thực chất được đo ở chế độ mobile (xem AI-01).</p>
+
+<h3>AI Failure Audit (chi tiết trong <code>AI_FAILURE_AUDIT.md</code>)</h3>
+<table>
+  <tr><th>ID</th><th>Lỗi do AI tạo ra</th><th>Phát hiện bằng</th><th>Cách sửa</th></tr>
+  <tr><td>AI-01</td><td>Truyền tuỳ chọn Lighthouse sai chỗ → lần đo "desktop" thực chất là mobile</td><td>Đọc <code>configSettings</code> trong report</td><td>Đưa vào <code>flags</code>, script dừng nếu form factor sai</td></tr>
+  <tr><td>AI-02</td><td>CLS 0.18 (Case) / 0.08 (Evidence): auth bar 24→44px, dòng loading, thẻ tải sau nằm trên form, footer</td><td>Lighthouse + cls-probe</td><td>Giữ chỗ trước, loading nổi lên trên, sắp lại thứ tự thẻ, placeholder</td></tr>
+  <tr><td>AI-03</td><td>Nhãn tab "Evidence" bị cắt ở 375px nhưng check overflow vẫn pass</td><td>Xem ảnh chụp</td><td>Lưới tab 2×2; check thêm scrollWidth của từng control</td></tr>
+  <tr><td>AI-04</td><td>Thẻ reel 9:16 chỉ rộng 226px trên điện thoại, HUD và nút ký bị cắt</td><td>Xem ảnh chụp</td><td>Thẻ rộng toàn màn hình, thanh lọc 2 hàng, check phần tử cha cắt control</td></tr>
+  <tr><td>AI-05</td><td>Ghi "npm audit 0 lỗ hổng" khi mới chạy <code>--omit=dev</code></td><td>Chạy lại npm audit đầy đủ</td><td>Sửa commit message trước khi push</td></tr>
+  <tr><td>AI-06</td><td>Override driver MongoDB mà không override bson → 23 test fail</td><td>Vitest BSONVersionError</td><td>Override thêm bson 7</td></tr>
+  <tr><td>AI-07</td><td>Cài zod sai thư mục; client import package chưa khai báo</td><td>Đọc lỗi npm</td><td>Cài lại từ root workspace</td></tr>
+  <tr><td>AI-08</td><td>Placeholder sẽ hiện mãi khi kho bằng chứng thật sự rỗng</td><td>Test cũ của Exercise fail</td><td>Chỉ hiện placeholder khi đang tải</td></tr>
+  <tr><td>AI-09</td><td>Verify đoán sai định dạng header RateLimit (draft-7 thay vì draft-8)</td><td>E2E H2-11 FAIL</td><td>Sửa check</td></tr>
+  <tr><td>AI-10</td><td>Hai kỳ vọng test sai (thứ tự sort; role của &lt;search&gt; trong jsdom)</td><td>Vitest</td><td>Sửa test; kiểm tra role thật trong Chrome</td></tr>
+</table>
+
+</body></html>
